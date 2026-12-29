@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>市场超融合培训笔记（小白版）</title>
+<link rel="icon" href="data:,">
+<script>
+(function(){var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+document.documentElement.setAttribute("data-theme",d?"dark":"light");})();
+</script>
+<style>
+:root{
+  --fs:17px;
+  --bg:#f4f7f9; --surface:#ffffff; --sidebar:#ffffff;
+  --text:#1c2b33; --muted:#5d7180; --faint:#8ba0ad;
+  --accent:#1f6f8b; --accent-strong:#155a72; --accent-soft:#e2eef3;
+  --border:#d9e3ea; --border-soft:#e7eef2;
+  --code-bg:#edf2f5;
+  --quote-bg:#eef4f7; --quote-border:#7fb0c2;
+  --internal-bg:#fdf3dd; --internal-border:#d9a441; --internal-text:#57400f; --internal-tag:#9a6d14;
+  --mark:#ffe58a; --mark-cur:#ffb84d;
+  --node-fill:#e6f0f5; --node-stroke:#2f7d95; --node-text:#16303c;
+  --edge:#5b7d8c; --elabel-bg:#ffffff;
+  --shadow:0 10px 34px rgba(21,50,66,.16);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#0f151a; --surface:#161f26; --sidebar:#121a20;
+  --text:#e0eaf0; --muted:#96aab7; --faint:#6d8291;
+  --accent:#63b5d1; --accent-strong:#8fc9de; --accent-soft:#1c303c;
+  --border:#27363f; --border-soft:#1f2c34;
+  --code-bg:#1c2831;
+  --quote-bg:#17242d; --quote-border:#3f6b7e;
+  --internal-bg:#2d2310; --internal-border:#a97e2f; --internal-text:#eed9ab; --internal-tag:#e3bc66;
+  --mark:#7a5f16; --mark-cur:#b97e1e;
+  --node-fill:#1d323f; --node-stroke:#5aa7c2; --node-text:#dcebf2;
+  --edge:#8fb4c4; --elabel-bg:#161f26;
+  --shadow:0 10px 34px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent-soft)}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;background:transparent}
+#progressBar{height:100%;width:0;background:var(--accent);transition:width .12s linear}
+
+/* sidebar */
+#sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:304px;z-index:60;
+  background:var(--sidebar);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+}
+.side-head{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-title{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--text)}
+.side-controls{display:flex;align-items:center;gap:2px}
+.ctl-btn{
+  min-width:36px;height:36px;padding:0 7px;border-radius:8px;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;font-size:13px;
+}
+.ctl-btn:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.ctl-btn:disabled{opacity:.35;cursor:default;background:none}
+.ctl-btn .a-small{font-size:12px}.ctl-btn .a-big{font-size:16px}
+.search-box{padding:2px 16px 10px;position:relative}
+.search-box input{
+  width:100%;height:40px;padding:0 38px 0 36px;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--text);font-size:14px;outline:none;
+}
+.search-box input::-webkit-search-cancel-button,.search-box input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+.search-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-box .search-icon{position:absolute;left:28px;top:50%;transform:translateY(-58%);color:var(--faint);pointer-events:none}
+#searchClear{
+  position:absolute;right:22px;top:2px;width:36px;height:36px;border-radius:8px;color:var(--muted);
+  display:none;align-items:center;justify-content:center;font-size:16px;
+}
+#searchClear:hover{background:var(--accent-soft)}
+.search-box.has-query #searchClear{display:inline-flex}
+.search-nav{
+  margin:0 16px 10px;padding:7px 10px;border-radius:9px;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--accent-strong);
+}
+.search-nav[hidden]{display:none}
+.search-nav .nav-btns{display:flex;gap:2px}
+.search-nav button{min-width:36px;height:32px;border-radius:7px;color:var(--accent-strong);font-size:14px}
+.search-nav button:hover{background:var(--surface)}
+.toc{flex:1;overflow-y:auto;padding:2px 10px 16px;overscroll-behavior:contain}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc-chapter{margin:1px 0}
+.toc-chapter.hidden,.toc-secs li.hidden{display:none}
+.toc-row{display:flex;align-items:flex-start;border-radius:9px}
+.toc-row:hover{background:var(--accent-soft)}
+.toc-toggle{
+  flex:0 0 32px;width:32px;height:38px;display:flex;align-items:center;justify-content:center;
+  color:var(--faint);border-radius:8px;
+}
+.toc-toggle svg{transition:transform .18s ease}
+.toc-chapter.open .toc-toggle svg,.toc-chapter.search-open .toc-toggle svg{transform:rotate(90deg)}
+.toc-ch{
+  flex:1;padding:8px 8px 8px 0;font-size:14px;line-height:1.45;font-weight:600;color:var(--text);
+  border-radius:9px;min-height:38px;display:flex;align-items:center;
+}
+.toc-ch.active{color:var(--accent-strong)}
+.toc-secs{display:none;margin:0 0 6px 32px;padding-left:10px;border-left:1px solid var(--border-soft)}
+.toc-chapter.open .toc-secs,.toc-chapter.search-open .toc-secs{display:block}
+.toc-sec{
+  display:flex;align-items:center;min-height:36px;padding:6px 9px;font-size:13.5px;line-height:1.45;
+  color:var(--muted);border-radius:8px;
+}
+.toc-sec:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.toc-sec.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:600}
+.side-foot{
+  padding:11px 18px calc(11px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--border-soft);font-size:12.5px;line-height:1.6;color:var(--muted);
+}
+.side-foot .dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--internal-border);margin-right:6px;vertical-align:-1px}
+
+/* mobile topbar + drawer backdrop */
+.topbar{display:none}
+.backdrop{
+  position:fixed;inset:0;z-index:55;background:rgba(10,22,29,.45);opacity:0;pointer-events:none;
+  transition:opacity .22s ease;
+}
+body.drawer-open .backdrop{opacity:1;pointer-events:auto}
+
+/* main */
+main{margin-left:304px;padding:34px 30px 70px}
+article{max-width:824px;margin:0 auto;font-size:var(--fs);line-height:1.88}
+article p{margin:.72em 0}
+article .lead{color:var(--muted);font-size:.97em}
+.doc-title{font-size:1.9em;line-height:1.35;margin:.2em 0 .55em;font-weight:800;letter-spacing:.01em}
+h1.chapter{
+  font-size:1.58em;line-height:1.42;font-weight:800;margin:2.5em 0 .8em;padding-top:1.05em;
+  border-top:2px solid var(--accent);scroll-margin-top:26px;
+}
+h2{font-size:1.24em;line-height:1.5;font-weight:700;margin:1.9em 0 .6em;color:var(--accent-strong);scroll-margin-top:26px}
+h2.index-title{margin-top:1.5em}
+h3{font-size:1.06em;line-height:1.55;font-weight:700;margin:1.55em 0 .5em;scroll-margin-top:26px}
+article ul,article ol{margin:.6em 0;padding-left:1.45em}
+article li{margin:.34em 0}
+article li::marker{color:var(--accent)}
+strong{font-weight:700}
+code{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.88em;
+  background:var(--code-bg);padding:.12em .38em;border-radius:5px;
+}
+hr.sep{border:none;border-top:1px solid var(--border);margin:2.2em 0}
+
+/* chapter index grid */
+.index-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:.4em 0 1em}
+.index-card{
+  display:flex;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--border);
+  border-radius:11px;background:var(--surface);color:var(--text);font-size:.9em;line-height:1.5;font-weight:600;
+  transition:border-color .15s ease,background .15s ease;
+}
+.index-card:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+
+/* tables */
+.table-wrap{
+  overflow-x:auto;margin:1.05em 0;border:1px solid var(--border);border-radius:12px;
+  background:var(--surface);-webkit-overflow-scrolling:touch;
+}
+table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.65}
+th,td{padding:9px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-soft)}
+thead th{background:var(--accent-soft);color:var(--accent-strong);font-weight:700;white-space:nowrap;border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:var(--bg)}
+
+/* blockquotes */
+blockquote{margin:1.05em 0;padding:13px 17px;border-radius:11px;font-size:.95em}
+blockquote p{margin:.4em 0}
+blockquote.note{background:var(--quote-bg);border-left:3px solid var(--quote-border)}
+blockquote.internal{
+  background:var(--internal-bg);border:1px solid var(--internal-border);color:var(--internal-text);
+}
+.internal-tag{color:var(--internal-tag);font-weight:800}
+
+/* diagrams */
+.diagram{
+  position:relative;margin:1.25em 0;padding:20px 14px 14px;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;text-align:center;
+}
+.diagram svg.mmd{max-width:100%;height:auto;cursor:zoom-in}
+.diagram-zoom{
+  position:absolute;top:9px;right:9px;display:inline-flex;align-items:center;gap:4px;
+  min-height:36px;padding:0 11px;border-radius:9px;border:1px solid var(--border);
+  background:var(--bg);color:var(--muted);font-size:13px;
+}
+.diagram-zoom:hover{color:var(--accent-strong);border-color:var(--accent)}
+.mmd-node{fill:var(--node-fill);stroke:var(--node-stroke);stroke-width:1.3}
+.mmd-diamond{fill:var(--internal-bg);stroke:var(--internal-border)}
+.mmd-text{font-size:14px;fill:var(--node-text);text-anchor:middle;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+.mmd-edge{fill:none;stroke:var(--edge);stroke-width:1.4}
+.mmd-arrow{fill:var(--edge)}
+.mmd-elabel rect{fill:var(--elabel-bg);stroke:var(--border)}
+.mmd-elabel text{font-size:13px;fill:var(--muted);text-anchor:middle;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+
+mark.search-hit{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+mark.search-hit.current{background:var(--mark-cur);outline:1.5px solid var(--internal-border)}
+
+.doc-foot{
+  max-width:824px;margin:64px auto 0;padding-top:22px;border-top:1px solid var(--border);
+  color:var(--faint);font-size:13.5px;text-align:center;line-height:1.9;
+}
+.doc-foot a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px}
+
+#toTop{
+  position:fixed;right:20px;z-index:50;width:44px;height:44px;border-radius:50%;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{color:var(--accent-strong);border-color:var(--accent)}
+
+/* zoom overlay */
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(8,18,24,.72);display:flex;flex-direction:column}
+#zoom[hidden]{display:none}
+.zoom-bar{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:12px 16px;
+}
+.zoom-bar button{
+  min-width:42px;height:42px;padding:0 13px;border-radius:10px;background:rgba(255,255,255,.12);
+  color:#fff;font-size:15px;display:inline-flex;align-items:center;justify-content:center;
+}
+.zoom-bar button:hover{background:rgba(255,255,255,.24)}
+.zoom-stage{flex:1;overflow:auto;padding:8px 18px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.zoom-inner{margin:0 auto;background:var(--surface);border-radius:14px;padding:22px 16px}
+.zoom-inner svg.mmd{display:block;width:100%;height:auto}
+
+@media (max-width:960px){
+  #sidebar{
+    width:min(86vw,330px);transform:translateX(-102%);visibility:hidden;
+    transition:transform .26s ease,visibility 0s linear .26s;
+    box-shadow:var(--shadow);z-index:70;
+  }
+  body.drawer-open #sidebar{transform:translateX(0);visibility:visible;transition:transform .26s ease}
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;height:54px;display:flex;align-items:center;gap:4px;
+    padding:0 8px;background:var(--sidebar);border-bottom:1px solid var(--border);
+  }
+  .topbar .tb-btn{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .topbar .tb-btn:hover{background:var(--accent-soft);color:var(--accent-strong)}
+  .topbar .tb-title{
+    flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  main{margin-left:0;padding:78px 18px 64px}
+  h1.chapter,h2,h3{scroll-margin-top:68px}
+  .index-grid{grid-template-columns:1fr}
+  .diagram{padding:16px 6px 10px}
+  article{line-height:1.85}
+}
+
+/* beginner edition: summary / customer-question / Q&A */
+p.summary{
+  margin:1.3em 0;padding:14px 18px;border-radius:12px;
+  background:var(--accent-soft);color:var(--accent-strong);font-size:.98em;
+}
+blockquote.ask{border-left:3px solid var(--quote-border)}
+.qa{
+  margin:1em 0;padding:15px 18px 13px;border:1px solid var(--border);
+  border-radius:13px;background:var(--surface);
+}
+.qa .qa-q{margin:0 0 .45em;color:var(--accent-strong)}
+.qa .qa-a{margin:0}
+@media (max-width:960px){
+  .table-wrap{overflow-x:visible}
+  .table-wrap table{min-width:0!important;font-size:.86em}
+  thead th{white-space:normal}
+  th,td{padding:8px 10px;overflow-wrap:anywhere}
+  .qa{padding:13px 15px 11px}
+}
+@media print{
+  #sidebar,.topbar,.progress,#toTop,.diagram-zoom,#zoom,.backdrop{display:none!important}
+  main{margin:0;padding:0}
+  body{background:#fff}
+  .table-wrap{overflow:visible}
+  table{min-width:0!important;font-size:12px}
+  blockquote.internal,.diagram,.index-card{break-inside:avoid}
+  h1.chapter{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="progress"><div id="progressBar"></div></div>
+
+<aside id="sidebar" aria-label="目录导航">
+  <div class="side-head">
+    <span class="side-title">目录</span>
+    <div class="side-controls">
+      <button type="button" class="ctl-btn" id="expandAll" title="展开全部章节" aria-label="展开全部章节">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 13l5 5 5-5"/></svg>
+      </button>
+      <button type="button" class="ctl-btn" id="collapseAll" title="收起全部章节" aria-label="收起全部章节">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9l5-5 5 5M7 18l5-5 5 5"/></svg>
+      </button>
+      <button type="button" class="ctl-btn" id="fontDown" title="减小字号" aria-label="减小字号"><span class="a-small">A</span>−</button>
+      <button type="button" class="ctl-btn" id="fontUp" title="增大字号" aria-label="增大字号"><span class="a-big">A</span>+</button>
+      <button type="button" class="ctl-btn theme-toggle" title="切换深色 / 浅色" aria-label="切换深色或浅色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="search-box" id="searchBox">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="search" id="searchInput" placeholder="搜索全文或目录…" autocomplete="off" aria-label="搜索全文或目录">
+    <button type="button" id="searchClear" aria-label="清除搜索">✕</button>
+  </div>
+  <div class="search-nav" id="searchNav" hidden>
+    <span id="searchCount"></span>
+    <span class="nav-btns">
+      <button type="button" id="searchPrev" aria-label="上一个匹配">↑ 上一个</button>
+      <button type="button" id="searchNext" aria-label="下一个匹配">下一个 ↓</button>
+    </span>
+  </div>
+  <nav class="toc" id="toc" aria-label="章节目录">
+    <ul>
+<li class="toc-chapter" data-chapter="s3"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s3" data-target="s3">第 1 课 企业机房原来长什么样</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s4"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s4" data-target="s4">第 2 课 虚拟化解决了什么</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s5"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s5" data-target="s5">第 3 课 超融合是什么</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s6"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s6" data-target="s6">第 4 课 数据存在哪，机器坏了怎么办</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s7"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s7" data-target="s7">第 5 课 扩容和日常运维</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s8"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s8" data-target="s8">第 6 课 深信服超融合由什么组成</a></div><ul class="toc-secs"><li><a class="toc-sec" href="#s9" data-target="s9">aSV：管算的，相当于餐厅的厨师团队</a></li><li><a class="toc-sec" href="#s10" data-target="s10">aSAN：管存的，相当于把各家冰箱拼成一个大冷库</a></li><li><a class="toc-sec" href="#s11" data-target="s11">aNET：管网的，相当于楼里的走廊和门禁</a></li><li><a class="toc-sec" href="#s12" data-target="s12">aSEC：管安的，相当于大楼自带的安保系统</a></li><li><a class="toc-sec" href="#s13" data-target="s13">SCP：总管家，一个界面管全部</a></li><li><a class="toc-sec" href="#s14" data-target="s14">全栈超融合和普通超融合有什么区别</a></li><li><a class="toc-sec" href="#s15" data-target="s15">通算和智算，说人话</a></li><li><a class="toc-sec" href="#s16" data-target="s16">容器和智能体承载，说人话</a></li></ul></li>
+<li class="toc-chapter" data-chapter="s17"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s17" data-target="s17">第 7 课 四大价值翻译成人话</a></div><ul class="toc-secs"><li><a class="toc-sec" href="#s18" data-target="s18">稳定可靠：业务别停</a></li><li><a class="toc-sec" href="#s19" data-target="s19">性能卓越：跑得快，关键业务不被拖慢</a></li><li><a class="toc-sec" href="#s20" data-target="s20">安全有效：别出事，出了事能恢复</a></li><li><a class="toc-sec" href="#s21" data-target="s21">智能便捷：省钱省人，运维不靠专家硬扛</a></li></ul></li>
+<li class="toc-chapter" data-chapter="s22"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s22" data-target="s22">第 8 课 6+3 场景是客户的六种处境</a></div><ul class="toc-secs"><li><a class="toc-sec" href="#s23" data-target="s23">处境一：利旧，没钱买新机器</a></li><li><a class="toc-sec" href="#s24" data-target="s24">处境二：替 V，VMware 用不下去了</a></li><li><a class="toc-sec" href="#s25" data-target="s25">处境三：信创，政策要求国产化</a></li><li><a class="toc-sec" href="#s26" data-target="s26">处境四：全栈资源池，业务变复杂了</a></li><li><a class="toc-sec" href="#s27" data-target="s27">处境五：灾备，怕机房出事</a></li><li><a class="toc-sec" href="#s28" data-target="s28">处境六：智能体承载，AI 要上生产</a></li><li><a class="toc-sec" href="#s29" data-target="s29">三个平台方案：建设形态怎么选</a></li></ul></li>
+<li class="toc-chapter" data-chapter="s30"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s30" data-target="s30">第 9 课 怎么跟客户聊：先听懂，再讲价值</a></div><ul class="toc-secs"><li><a class="toc-sec" href="#s31" data-target="s31">商机五步法，人话版</a></li><li><a class="toc-sec" href="#s32" data-target="s32">FAB 人话版：每句话分三层说</a></li><li><a class="toc-sec" href="#s33" data-target="s33">提问的四个方向</a></li><li><a class="toc-sec" href="#s34" data-target="s34">忌讳清单</a></li></ul></li>
+<li class="toc-chapter" data-chapter="s35"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s35" data-target="s35">第 10 课 客户常问 13 题速答</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s36"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s36" data-target="s36">附录一 人话小词典</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s37"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s37" data-target="s37">附录二 数字别乱报</a></div><ul class="toc-secs"></ul></li>
+<li class="toc-chapter" data-chapter="s38"><div class="toc-row"><button type="button" class="toc-toggle" aria-label="展开或收起本课目录" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="toc-ch" href="#s38" data-target="s38">附录三 案例一句话速查</a></div><ul class="toc-secs"></ul></li>
+    </ul>
+  </nav>
+  <div class="side-foot">小白版：先建立画面，再记术语。数字对外引用前，先看附录二核对口径。</div>
+</aside>
+<div class="backdrop" id="backdrop"></div>
+
+<header class="topbar">
+  <button type="button" class="tb-btn" id="menuBtn" aria-label="打开目录">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
+  <span class="tb-title" id="topbarTitle">市场超融合培训笔记（小白版）</span>
+  <button type="button" class="tb-btn theme-toggle" aria-label="切换深色或浅色模式">
+    <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+  </button>
+</header>
+
+<main>
+<article id="article">
+<h1 class="doc-title" id="s1">市场超融合培训笔记（小白版）</h1>
+<p class="lead">这版不按课件顺序，按小白理解的顺序讲：先懂机房原来什么样，再懂虚拟化和超融合，最后懂深信服怎么组成、凭什么卖、客户处在什么处境该讲什么。术语出现就解释，不用查词典。</p>
+<p class="lead">一句话先记住：超融合是把机房从「分开买、分开管」变成「一套软件、一池资源、一个界面」；深信服的卖点是把安全和智能运维也内建进去，并有大量生产环境案例兜底。</p>
+<h2 class="index-title" id="s2">目录</h2>
+<nav class="index-grid" aria-label="课程目录"><a class="index-card" href="#s3">第 1 课 企业机房原来长什么样</a><a class="index-card" href="#s4">第 2 课 虚拟化解决了什么</a><a class="index-card" href="#s5">第 3 课 超融合是什么</a><a class="index-card" href="#s6">第 4 课 数据存在哪，机器坏了怎么办</a><a class="index-card" href="#s7">第 5 课 扩容和日常运维</a><a class="index-card" href="#s8">第 6 课 深信服超融合由什么组成</a><a class="index-card" href="#s17">第 7 课 四大价值翻译成人话</a><a class="index-card" href="#s22">第 8 课 6+3 场景是客户的六种处境</a><a class="index-card" href="#s30">第 9 课 怎么跟客户聊：先听懂，再讲价值</a><a class="index-card" href="#s35">第 10 课 客户常问 13 题速答</a><a class="index-card" href="#s36">附录一 人话小词典</a><a class="index-card" href="#s37">附录二 数字别乱报</a><a class="index-card" href="#s38">附录三 案例一句话速查</a></nav>
+<hr class="sep">
+<p>这五课只解决一个问题：超融合到底是什么，为什么企业需要它。不背参数，不念术语，先把画面建立起来。每一课最后都有一句话总结和一句客户常问的话，学完能接得住，就过关。</p>
+<h1 class="chapter" id="s3">第 1 课 企业机房原来长什么样</h1>
+<p>先想一家工厂。ERP、车间报工、财务、考勤，这些系统都要跑在电脑上，企业版的电脑叫服务器，一排排放在机房里。</p>
+<p>传统机房里有三样东西，各管一摊：</p>
+<ul><li>服务器负责算：处理订单、算报表，像餐厅的厨师。</li><li>存储设备负责存：数据、文件、数据库都放这里，像餐厅的仓库。</li><li>网络设备负责连：让服务器之间、服务器和员工电脑之间能说话，像外卖员和传菜通道。</li></ul>
+<p>这叫三层架构，意思就是计算、存储、网络分三层、分开买。开餐厅要分别找厨师、租仓库、雇外卖员，三拨人、三份合同，机房也一样，三个厂商、三套设备。</p>
+<p>痛点就出在这里：</p>
+<p>第一，分开买。预算要拆三份，采购流程走三遍，哪样先到货都开不了工，要等齐。</p>
+<p>第二，分开扩。业务涨了，算力不够要加服务器，存不下要扩存储，网络堵了要换网络设备，每次扩容都要协调三方，还常常要停机，车间三班倒，停机窗口最难约。</p>
+<p>第三，分开管。管服务器的一拨人，管存储的一拨人，管网络的又一拨人，界面不同、告警不同，出了问题先开会。</p>
+<p>第四，互相推诿。报工系统慢了，服务器厂商说算力没问题，存储厂商说读写正常，网络厂商说带宽没满，客户夹在中间，问题拖几天没人认领。</p>
+<p>记住这个画面，后面所有内容都是在解决这四个痛点。</p>
+<p class="summary"><strong>本课一句话总结</strong>：传统机房是算、存、连分开买、分开扩、分开管，慢、贵、还容易扯皮。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「我们机房跑了这么多年也没出大事，为什么要动它？」</p><p>答法：不动完全可以，超融合不是推倒重来。它的价值在下一次扩容、下一批设备到期、下一个新系统上线时才显出来：那时不用再三样分开买，一套平台加机器就行。先了解，到了那个节点再决策，不迟。</p></blockquote>
+<h1 class="chapter" id="s4">第 2 课 虚拟化解决了什么</h1>
+<p>还是餐厅的比方。以前一个厨师只做一道菜，一台服务器只跑一个系统，忙的时候忙死，闲的时候闲死，机器利用率很低。</p>
+<p>虚拟化就是把一台物理服务器切成几台虚拟机。虚拟机就是软件模拟出来的电脑，有自己的系统和应用，跑起来和真电脑没区别。像把大户型隔成几个单间出租，一套房住几户，房子利用率一下就上去了。一台服务器跑 ERP、报工、财务三个系统，就是这么来的。</p>
+<p>虚拟化解决的是算的问题：机器不浪费了，新系统上线不用买新机器，切一台虚拟机就行，快了很多。</p>
+<p>但没解决的更多：存储还是单独一套设备，网络还是单独一套，备份、安全、监控还是各管各的。单间隔好了，水电燃气物业还是老样子。机器坏了，上面几个系统一起停；扩容还是要三样协调。</p>
+<p>所以客户说「我们已经做了虚拟化」，他说得对，也只对了一部分。他解决的是利用率，没解决整套机房怎么扩、怎么保、怎么管。</p>
+<p class="summary"><strong>本课一句话总结</strong>：虚拟化让一台机器跑多个系统，解决了浪费，没解决存储、网络和管理分散的问题。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「我们已经虚拟化了，再上超融合不是重复建设吗？」</p><p>答法：先认可，虚拟化这一步做得好，机器没浪费。然后区分：虚拟化管的是一台机器怎么分着用，超融合管的是整套机房怎么一起管，存储、网络、安全、备份、运维全进来。如果这些现在没压力，确实不用动；如果扩容难、故障恢复慢、几套系统几拨人管已经开始头疼，那才是超融合要解决的，存量机器还能纳管利旧，不是推倒重来。</p></blockquote>
+<h1 class="chapter" id="s5">第 3 课 超融合是什么</h1>
+<p>超融合一句话：把计算、存储、网络、安全全部做成软件，装在普通服务器上。</p>
+<p>还用餐厅比方：以前厨师、仓库、外卖员是三拨人；现在一个全能型员工，炒菜、管仓库、送外卖全会。几台这样的服务器组队，资源全打通，变成一个大池子，算力、存储、网络都从池子里分。这个池子叫资源池，意思就是所有机器的资源合在一起统一分配，谁需要分给谁。</p>
+<p>扩容像乐高加积木：再加一台同样的服务器，算力、存储、网络一起涨，插上电、加入集群就能用。集群就是几台机器组队对外像一台大机器。以前扩容是三样分别采购协调，现在是加一块积木。</p>
+<p>和三层架构对比，人话版：</p>
+<div class="table-wrap"><table style="min-width:620px"><thead><tr><th>对比项</th><th>传统三层架构</th><th>超融合</th></tr></thead><tbody><tr><td>买什么</td><td>服务器、存储、网络三样分开买</td><td>普通服务器加一套软件</td></tr><tr><td>扩容</td><td>三样分别扩，要协调，常停机</td><td>加一台机器，三样一起涨</td></tr><tr><td>管理</td><td>三套界面，几拨人</td><td>一个界面，一套团队</td></tr><tr><td>出故障</td><td>三个厂商互相推诿</td><td>一个平台兜底，先恢复再说</td></tr><tr><td>旧设备</td><td>到期就淘汰</td><td>评估后能利旧继续用</td></tr></tbody></table></div>
+<figure class="diagram" data-diagram="1"><svg class="mmd" viewBox="0 0 480 456" width="480" height="456" role="img" aria-label="从传统机房到超融合的演进流程图"><defs><marker id="mmd1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mmd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="mmd-edge" d="M 240 92 C 240 114, 240 114, 240 136" marker-end="url(#mmd1-arrow)"/><path class="mmd-edge" d="M 240 216 C 240 238, 240 238, 240 260" marker-end="url(#mmd1-arrow)"/><path class="mmd-edge" d="M 240 340 C 240 362, 240 362, 240 384" marker-end="url(#mmd1-arrow)"/><rect class="mmd-node" x="131" y="12" width="219" height="80" rx="9"/><text class="mmd-text"><tspan x="240" y="37">传统机房</tspan><tspan x="240" y="57">服务器算 / 存储存 / 网络连</tspan><tspan x="240" y="77">分开买分开管</tspan></text><rect class="mmd-node" x="161" y="136" width="158" height="80" rx="9"/><text class="mmd-text"><tspan x="240" y="161">虚拟化</tspan><tspan x="240" y="181">一台机器跑多个系统</tspan><tspan x="240" y="201">解决利用率</tspan></text><rect class="mmd-node" x="161" y="260" width="158" height="80" rx="9"/><text class="mmd-text"><tspan x="240" y="285">超融合</tspan><tspan x="240" y="305">算存网安全做成软件</tspan><tspan x="240" y="325">几台组队成一个池子</tspan></text><rect class="mmd-node" x="175" y="384" width="130" height="60" rx="9"/><text class="mmd-text"><tspan x="240" y="409">扩容加一台机器</tspan><tspan x="240" y="429">像乐高加积木</tspan></text></svg><button type="button" class="diagram-zoom" aria-label="放大查看流程图"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>放大</span></button></figure>
+<p>注意一个边界：超融合管的是基础设施，就是系统跑的底座。ERP 本身好不好用、报表逻辑对不对，那是应用层的事，平台不包。把边界说清，客户反而更信任你。</p>
+<p class="summary"><strong>本课一句话总结</strong>：超融合把算、存、连、安全做成软件装进普通服务器，几台组队成池，扩容就是加机器。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「听起来就是把几样东西塞进一台机器，性能扛得住生产系统吗？」</p><p>答法：不是硬塞，是软件统一调度，几台机器的资源合起来用，关键业务还能优先保障。扛不扛得住不用听我讲，拿您一个真实生产系统小范围试用，实测高峰性能和故障切换，数据说话。</p></blockquote>
+<h1 class="chapter" id="s6">第 4 课 数据存在哪，机器坏了怎么办</h1>
+<p>这是小白最该问、客户最关心的问题，分四层讲清。</p>
+<p>第一层，副本。数据不是只存在一台机器上，而是自动复制几份，分散存在不同机器里。像重要文件复印三份放三个办公室，烧了一个还有两份。一台机器硬盘坏了，其他机器上还有完整数据，业务照常跑，坏的盘换掉后系统自动把副本补齐。</p>
+<p>第二层，高可用，英文缩写 HA。意思就是一台机器出故障，系统自动把上面的业务挪到健康的机器上继续跑，不用人半夜爬起来处理。更进一步，平台能提前发现机器亚健康，比如温度持续偏高、内存报错增多，没坏透但快出事了，就提前把业务悄悄搬走，业务根本感知不到。这叫从被动救火变成主动避险。</p>
+<p>第三层，快照和备份。快照是给系统在某个时刻拍张照片，升级失败、中了勒索病毒，能退回拍照那一刻。备份是把数据另外存一份，防的是数据被删、被改。两者区别：快照求快，备份求全，重要系统两个都要。</p>
+<p>第四层，容灾。前面三层防的是单台机器、单块硬盘出事。整个机房断电、着火、被水淹，副本全在一个机房里也没用，这就要在另一个地点再备一套，叫容灾。超融合不怕单台机器坏，怕机房级灾难，那是容灾方案解决的，讲的时候要分清，别把话说满。</p>
+<figure class="diagram" data-diagram="2"><svg class="mmd" viewBox="0 0 460 500" width="460" height="500" role="img" aria-label="数据保护四层流程图"><defs><marker id="mmd2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mmd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="mmd-edge" d="M 230 72 C 230 94, 230 94, 230 116" marker-end="url(#mmd2-arrow)"/><path class="mmd-edge" d="M 230 176 C 230 198, 230 198, 230 220" marker-end="url(#mmd2-arrow)"/><path class="mmd-edge" d="M 230 280 C 230 302, 230 302, 230 324" marker-end="url(#mmd2-arrow)"/><path class="mmd-edge" d="M 230 384 C 230 406, 230 406, 230 428" marker-end="url(#mmd2-arrow)"/><rect class="mmd-node" x="158" y="12" width="144" height="60" rx="9"/><text class="mmd-text"><tspan x="230" y="37">数据自动复制几份</tspan><tspan x="230" y="57">分散存在不同机器</tspan></text><rect class="mmd-node" x="151" y="116" width="158" height="60" rx="9"/><text class="mmd-text"><tspan x="230" y="141">一台机器坏了</tspan><tspan x="230" y="161">业务自动挪走继续跑</tspan></text><rect class="mmd-node" x="158" y="220" width="144" height="60" rx="9"/><text class="mmd-text"><tspan x="230" y="245">机器快坏了</tspan><tspan x="230" y="265">提前发现提前搬走</tspan></text><rect class="mmd-node" x="158" y="324" width="144" height="60" rx="9"/><text class="mmd-text"><tspan x="230" y="349">系统出问题</tspan><tspan x="230" y="369">快照退回拍照时刻</tspan></text><rect class="mmd-node" x="165" y="428" width="130" height="60" rx="9"/><text class="mmd-text"><tspan x="230" y="453">整个机房出事</tspan><tspan x="230" y="473">靠异地容灾接管</tspan></text></svg><button type="button" class="diagram-zoom" aria-label="放大查看流程图"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>放大</span></button></figure>
+<p class="summary"><strong>本课一句话总结</strong>：数据多份分散存，机器坏了业务自动挪走，快照能退回，机房级灾难靠容灾。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「机器坏了业务真的不停吗？」</p><p>答法：分情况说实话。提前发现亚健康搬走的，业务无感知；突然宕机的，业务会在别的机器上自动拉起，有短暂中断，时长取决于系统，试用时可以现场拔电实测给您看。整个机房断电不在这个承诺里，那要上容灾。把话说到这个份上，客户反而信你。</p></blockquote>
+<h1 class="chapter" id="s7">第 5 课 扩容和日常运维</h1>
+<p>这一课讲超融合用起来是什么感觉，四个场景。</p>
+<p>加节点。节点就是集群里的一台服务器。业务涨了，加一台新服务器，插电联网，点几下加入集群，资源池自动变大，业务不用停。以前扩容要立项、采购三样、约停机窗口，现在像给乐高加积木。这也是为什么它适合业务在长的企业：不用一次性买够三年的量，边长边加，钱花在刀刃上。</p>
+<p>统一界面。所有机器、所有系统、存储网络安全备份，一个界面看全。以前查问题要登三套系统，现在一个大屏看资源用了多少、哪台机器不健康、哪个系统在抢资源。运维团队不用扩编也能管更大的规模，这对招人难的信息中心是实打实的价值。</p>
+<p>资源调剂。池子的好处是忙闲互补：白天报工忙多分资源，夜里报表跑批再调过去。以前每套系统守着自己的机器，忙的忙死闲的闲死；现在资源统一调度，整体利用率上去，等于少买机器。</p>
+<p>旧服务器利旧。客户最怕新平台意味着旧机器全报废。超融合可以先评估旧服务器的健康和兼容性，状态好的纳管进来继续用，跑非核心业务或做资源补充。课件口径称可挖掘百分之二十以上的存量资源，对外引用前先核实，但方向没错：保护已有投资，是打开话匣子的好切入点。</p>
+<p>内存分层，顺带解释一个常被问的技术。内存是机器的临时工作台，越大跑得越顺，但内存条涨价厉害。内存分层是把常用数据放真内存，不常用的临时挪到高速固态盘上顶着，系统自动调度，用户无感。效果是同样的内存条能支撑更大的业务，课件口径称一倍内存获得两倍容量，引用前核实。客户被内存报价卡住预算时，这招很管用。</p>
+<p class="summary"><strong>本课一句话总结</strong>：扩容加机器、运维一个界面、资源统一调剂、旧机器能利旧，省钱省人。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「我们运维就两个人，平台再好管不过来怎么办？」</p><p>答法：这正是统一界面的价值。以前两个人管三套系统，故障靠人盯；现在一个界面看全，亚健康提前告警，故障自动切换，定位有智能分析帮忙。不是让两个人干更多活，是让平台把重复劳动接过去，人只处理真正需要判断的事。</p></blockquote>
+<hr class="sep">
+<p>五课学完，你应该能用自己的话回答三个问题：传统机房痛在哪，超融合改变了什么，机器坏了数据怎么办。答不上来就回头看对应那一课。下一部分讲深信服的超融合具体由什么组成、四大价值怎么讲、六种客户处境怎么切入。</p>
+<hr class="sep">
+<h1 class="chapter" id="s8">第 6 课 深信服超融合由什么组成</h1>
+<p>前面几课讲清了超融合是什么：把计算、存储、网络、安全做成软件，装在普通服务器上，几台组队成一个资源池。这一课回答下一个问题：深信服这套东西，拆开看是几个部分？每个部分干什么活？</p>
+<p>记住一句话就够了：四个干活的模块，加一个总管家。四个模块是 aSV、aSAN、aNET、aSEC，分别管算、存、网、安；管家叫 SCP。英文记不住没关系，先记住算、存、网、安、管家这五个字。</p>
+<h2 id="s9">aSV：管算的，相当于餐厅的厨师团队</h2>
+<p>aSV 是计算虚拟化。虚拟化前面讲过，就是把一台物理服务器切成几台虚拟机，一台机器同时跑 ERP、报工、财务几个系统，互不打扰。aSV 干的就是这件事，它决定每个系统分多少计算资源、跑在哪台机器上。</p>
+<p>打个比方，aSV 是餐厅的厨师团队：客人点的菜分给哪个厨师、哪个厨师忙不过来了把菜转给谁，都归它调度。客户原来用的 VMware 里负责这件事的叫 ESXi，所以替 V 场景里，aSV 对应的就是换掉 ESXi 这个角色。</p>
+<h2 id="s10">aSAN：管存的，相当于把各家冰箱拼成一个大冷库</h2>
+<p>aSAN 是存储虚拟化。传统做法是单独买一台存储设备，所有数据都存它身上，它一坏全完蛋，还贵。aSAN 的做法是把每台服务器自己的硬盘拿出来，用软件拼成一个大存储池，数据自动复制几份分散存放在不同机器上。</p>
+<p>比方说，以前每家自己买冰箱，坏了食物全坏；现在小区建了个大冷库，每家的食物都存三份放在不同区域，停一个区域也不丢东西。扩容也简单：加一台服务器，存储池自动变大，不用再单独买存储设备。前面讲的「不怕单台机器坏」，靠的主要就是 aSAN 的多副本。</p>
+<h2 id="s11">aNET：管网的，相当于楼里的走廊和门禁</h2>
+<p>aNET 是网络虚拟化。系统之间要互相通信，ERP 要连数据库，报工终端要连报工系统，这些连接在平台内部怎么走、谁能连谁不能连，归 aNET 管。</p>
+<p>它像一栋楼里的走廊加门禁：走廊保证大家能互相串门，门禁规定财务室只有财务能进，测试环境的人进不了生产数据库的门。传统网络要靠一堆交换机和网线手工配置，aNET 把这件事做成软件，在界面上点几下就划好了，虚拟机搬到哪台机器，网络规则自动跟过去。</p>
+<h2 id="s12">aSEC：管安的，相当于大楼自带的安保系统</h2>
+<p>aSEC 是安全虚拟化。防火墙、防病毒、防勒索这些安全能力，直接内建在平台里，不用再单独买一堆安全设备、逐台去装。</p>
+<p>比方说，传统做法是房子盖好后再请保安公司、装监控、换防盗门，几家供应商各管一摊；aSEC 是大楼交付时安保系统就装好了，业务一上线就受保护。测试机摸不到生产库、勒索病毒来了有快照能恢复，靠的都是这一层。深信服本来就是做安全起家的，这块是它的老本行，也是它和普通超融合厂商拉开差距的地方。</p>
+<h2 id="s13">SCP：总管家，一个界面管全部</h2>
+<p>SCP 是云管理平台，相当于整个园区的物业总台。前面四个模块是干活的，SCP 是发号施令、看全局的：资源还剩多少、哪个系统跑得慢、哪台机器不健康、备份有没有按时做，一个界面全看得见。客户如果有多个机房、多个集群，也能在 SCP 里统一管，不用每个机房登一套系统。</p>
+<p>对运维人员来说，SCP 的价值就是少登几个后台、少记几套操作。课件里替 V 场景说 SCP 对应的是 VMware 的 vCenter，就是原来管虚拟机的那个总控制台，换过来之后操作习惯接近，不用重新学。</p>
+<figure class="diagram" data-diagram="3"><svg class="mmd" viewBox="0 0 780 372" width="780" height="372" role="img" aria-label="深信服超融合组成：SCP 管家加算存网安四模块"><defs><marker id="mmd3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mmd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="mmd-edge" d="M 390 72 C 390 118, 105 118, 105 152" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 105 212 C 105 258, 390 258, 390 292" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 390 72 C 390 118, 295 118, 295 152" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 295 212 C 295 258, 390 258, 390 292" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 390 72 C 390 118, 485 118, 485 152" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 485 212 C 485 258, 390 258, 390 292" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 390 72 C 390 118, 675 118, 675 152" marker-end="url(#mmd3-arrow)"/><path class="mmd-edge" d="M 675 212 C 675 258, 390 258, 390 292" marker-end="url(#mmd3-arrow)"/><rect class="mmd-node" x="325" y="12" width="130" height="60" rx="9"/><text class="mmd-text"><tspan x="390" y="37">SCP 总管家</tspan><tspan x="390" y="57">一个界面管全部</tspan></text><rect class="mmd-node" x="318" y="292" width="144" height="60" rx="9"/><text class="mmd-text"><tspan x="390" y="317">普通服务器集群</tspan><tspan x="390" y="337">几台组队成资源池</tspan></text><rect class="mmd-node" x="59" y="152" width="91" height="60" rx="9"/><text class="mmd-text"><tspan x="105" y="177">aSV 管算</tspan><tspan x="105" y="197">厨师团队</tspan></text><rect class="mmd-node" x="237" y="152" width="116" height="60" rx="9"/><text class="mmd-text"><tspan x="295" y="177">aSAN 管存</tspan><tspan x="295" y="197">大冷库多副本</tspan></text><rect class="mmd-node" x="434" y="152" width="102" height="60" rx="9"/><text class="mmd-text"><tspan x="485" y="177">aNET 管网</tspan><tspan x="485" y="197">走廊加门禁</tspan></text><rect class="mmd-node" x="626" y="152" width="99" height="60" rx="9"/><text class="mmd-text"><tspan x="675" y="177">aSEC 管安</tspan><tspan x="675" y="197">自带安保</tspan></text></svg><button type="button" class="diagram-zoom" aria-label="放大查看流程图"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>放大</span></button></figure>
+<h2 id="s14">全栈超融合和普通超融合有什么区别</h2>
+<p>普通超融合解决的是算、存、网三件事，相当于把厨师、冷库、走廊配齐了。全栈超融合在此基础上再往上加：容器、云管理、监控、安全、智能体承载，全都集成进来，相当于不只交毛坯房，连装修、物业、安防、智能家居一起交付。</p>
+<p>为什么要全栈？因为客户现在的业务不止一种形态：老系统跑虚拟机，新应用跑容器，智能体是更新的东西。如果每种形态建一套平台，又回到三套团队三套流程的老问题。全栈的意思就是一套底座把这些都接住，客户不用为每种新业务再立一个项目。深信服讲「全栈超融合」，强调的就是这个完整度。</p>
+<h2 id="s15">通算和智算，说人话</h2>
+<p>通算就是普通计算，靠 CPU 干活，跑 ERP、数据库、办公系统这些传统业务，像日常办公的文员团队，什么活都能接。智算就是 AI 计算，靠 GPU 这类加速芯片，跑大模型推理和智能体，像专门做复杂运算的专家组，力气大但只干特定的活。</p>
+<p>深信服的讲法是通算和智算统一承载：一套平台里既有文员团队也有专家组，ERP 跑通算资源，智能体跑智算资源，智能体需要调 ERP 数据时在同一个平台里就能调，不用跨两套系统折腾。</p>
+<h2 id="s16">容器和智能体承载，说人话</h2>
+<p>容器可以理解成打包好的应用盒子：开发人员把应用和它需要的环境一起打包，搬到哪台机器上打开就能跑，不用重新装一遍。虚拟机是隔出一间房，容器是拎包入住的行李箱，更轻、启动更快，新应用爱用它。</p>
+<p>智能体就是能自己干活的 AI 程序，比如自动排产、自动查订单。它和普通应用不一样：要持续运行、要调很多系统的数据、任务链条长。承载智能体，就是给它一个能稳定运行、权限可控、出了问题看得见的家，而不是让它在某台电脑上裸奔。课件的判断是，智能体不该另建一套孤立集群，而是在现有平台上自然长出来。</p>
+<p class="summary"><strong>一句话总结</strong>：深信服超融合是算、存、网、安四个模块加 SCP 管家，全栈的意思是一套底座同时接住虚拟机、容器和智能体。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「我们已经有虚拟化和存储了，是不是要全换掉？」回答思路：不用推倒重来。存量服务器可以评估利旧，已有外置存储可以对接延续投资，先从新业务或老设备到期自然过渡，迁移有工具分批搬、业务不停机。先讲增量演进，别一上来谈全替换。</p></blockquote>
+<hr class="sep">
+<h1 class="chapter" id="s17">第 7 课 四大价值翻译成人话</h1>
+<p>产品功能列出来客户听不进去，客户只关心四件事：别停机、跑得快、别出事、省钱省人。深信服的四大价值正好对应这四件事：稳定可靠、性能卓越、安全有效、智能便捷。这一课每项按固定四段讲：客户的痛、平台怎么做、客户得到什么、一句可讲的话。</p>
+<h2 id="s18">稳定可靠：业务别停</h2>
+<p><strong>客户的痛</strong>：车间三班倒，系统一停就影响交货。最怕的不是机器坏，而是机器「半坏不坏」：温度越来越高、硬盘越来越慢，没人注意，直到半夜宕机才被叫醒抢修。</p>
+<p><strong>平台怎么做</strong>：三个层次。第一，提前发现：平台持续盯着温度、内存报错、硬盘健康这些指标，像体检发现黄灯就干预，机器快出事前把上面的业务悄悄搬到别的机器上，业务感知不到。第二，自动兜底：真有机器坏了，业务自动在别的机器上拉起继续跑，数据因为存了多份，一份不少。第三，灾备备份：数据持续记录变化，中了勒索或误删，能倒带回出事前的时间点；整个机房出事，还有异地容灾接上。</p>
+<p><strong>客户得到什么</strong>：停机从「等故障发生再抢修」变成「多数故障在发生前就被绕开」，运维不用半夜救火，核心业务敢往上放。课件口径称集群可用性达 99.995%，但课件另一页写的是 99.5%，两个数字冲突，对外引用前必须先核实，不要直接报给客户。</p>
+<p><strong>一句可讲的话</strong>：「我们不是等机器坏了再帮您恢复，而是赶在它坏之前把业务挪走，让中断尽量不发生。」</p>
+<p><strong>真实案例</strong>：广汽丰田把 3500 多台虚拟机迁到深信服平台，上线 6 个月以上零故障（课件口径 p.83）。</p>
+<h2 id="s19">性能卓越：跑得快，关键业务不被拖慢</h2>
+<p><strong>客户的痛</strong>：交班高峰报工卡顿，月末报表一跑生产系统就慢；换国产服务器又怕性能掉一截，业务部门先不干。</p>
+<p><strong>平台怎么做</strong>：三件事。一是调度聪明：把业务均匀分到各台机器，不让一台挤爆、其他闲着；高峰时关键业务优先，报表这类不急的任务排队让路。二是存储和网络优化：数据读写走快速通道，课件口径称 CPU 转化率可达 97% 以上，意思是硬件的力气几乎全用在业务上，平台自己吃掉的很少，这个数字引用时要带测试条件。三是针对国产芯片专门调优，打消换国产就变慢的顾虑。</p>
+<p><strong>客户得到什么</strong>：同样的硬件跑出更多业务，或者同样的业务不用多买机器；高峰期生产系统稳得住，不被后台任务拖慢。</p>
+<p><strong>一句可讲的话</strong>：「性能不是实验室跑分，是交班高峰报工不卡、报表不抢生产资源的力气。」</p>
+<p><strong>真实案例</strong>：江苏卓胜微电子替代 VMware 前先做实测，存储随机读达到 148 万 IOPS（每秒读写次数，可以理解成仓库每秒能取放多少件货），实测通过后才整体迁移，产线系统 7×24 稳定运行（课件口径 p.81）。</p>
+<h2 id="s20">安全有效：别出事，出了事能恢复</h2>
+<p><strong>客户的痛</strong>：出口有防火墙，但测试机能摸到生产数据库；勒索病毒一来，数据全被加密，交赎金还是停产二选一；安全设备买了一堆，每台机器还要逐个装、逐个管。</p>
+<p><strong>平台怎么做</strong>：安全内建在平台里，业务上线就自动受保护，不用逐台装。内部隔离做到每台虚拟机一级：默认谁都不许连生产库，只给生产应用开白名单，测试机一律拦下，这补的是出口防火墙管不了的「屋里串门」。漏洞来不及打补丁时，先在虚拟机外面加一道封堵，业务不用重启。勒索防护靠多重快照加专项恢复流程，真中招了能恢复到加密之前。深信服的安全大模型还在后台帮着研判威胁，相当于给安全团队配了个 AI 分析员。</p>
+<p><strong>客户得到什么</strong>：安全从「买一堆设备堆着」变成「平台自带、自动生效」，合规检查好过，勒索风险有兜底，运维不用逐台维护安全软件。</p>
+<p><strong>一句可讲的话</strong>：「安全不是外挂上去的，是长在平台里的，业务一上线就受保护，测试环境再怎么折腾也碰不到生产数据。」</p>
+<p><strong>真实案例</strong>：华海清科用网络虚拟化和分布式防火墙把内外网逻辑隔离，生产业务稳定承载的同时满足隔离要求（课件口径 p.82）。</p>
+<h2 id="s21">智能便捷：省钱省人，运维不靠专家硬扛</h2>
+<p><strong>客户的痛</strong>：运维就几个人，管几套系统，故障排查要几个团队轮流查；硬件涨价，扩容预算批不下来；旧服务器闲置着，新项目却没钱买机器。</p>
+<p><strong>平台怎么做</strong>：四件事。一是智能运维：云端大脑 7×24 盯着全栈指标，故障来了自动分析根因并给处置建议，课件口径称 1 到 3 分钟定位故障，引用时注意这是平均口径。二是利旧评估：免费帮客户盘点存量，找出闲置和超配的资源，旧服务器组进新集群继续服役。三是内存分层：用高速硬盘当扩展内存，课件口径称可用内存翻倍、性能损耗在 10% 以内，内存涨价时少买内存条。四是开放对接：300 多个接口对接客户现有运维工具，换平台不换习惯。</p>
+<p><strong>客户得到什么</strong>：课件口径称整体成本可降低 30% 到 50%，这个区间要结合客户现状测算，不能当承诺讲。实打实的是：少买硬件、少招人、故障定位从几小时变几分钟。</p>
+<p><strong>一句可讲的话</strong>：「硬件涨价的年份，先把已经付过钱的存量资源用足，再谈买新的。」</p>
+<p><strong>真实案例</strong>：欣旺达 120 台服务器统一纳管总部和多个生产基地，稳定运行 4 年，运维效率提升 40%、服务器数量减少 20%（课件口径 p.95）。</p>
+<p class="summary"><strong>一句话总结</strong>：四大价值就是别停机、跑得快、别出事、省钱省人，客户痛哪条就主讲哪条，其余一句话带过。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「你们说的这些数字，落到我们这儿能保证吗？」回答思路：不拍胸脯。数字是课件和案例口径，落到客户环境要靠评估和实测说话，提议先做资源评估或小范围试用，用客户自己的业务验证，再谈承诺。</p></blockquote>
+<hr class="sep">
+<h1 class="chapter" id="s22">第 8 课 6+3 场景是客户的六种处境</h1>
+<p>同一套产品，面对不同客户讲法完全不同。6+3 就是把产品包装成场景方案：6 个场景对应客户的六种处境，3 个平台方案对应建设形态。这一课不背方案名，先学会认处境：客户处在哪种处境，就讲对应的故事。</p>
+<h2 id="s23">处境一：利旧，没钱买新机器</h2>
+<p><strong>客户处境</strong>：硬件涨价、交付变慢，扩容预算批不下来，项目卡住；同时机房里一堆旧服务器闲置或只用了三成力气。</p>
+<p><strong>为什么难受</strong>：等降价等于业务等上线，买新的又没预算，两头堵。</p>
+<p><strong>我们怎么帮</strong>：先免费做资源评估，盘出闲置和超配的资源；旧服务器组进新集群继续服役；内存不够用内存分层顶上，少买内存条。卖的不是「用旧机器」，是把已经付过钱的存量变成扩容预算。</p>
+<p><strong>代表案例</strong>：宁波震裕科技扫描 151 台虚拟机后开启内存分层，核心生产业务稳定运行，少买新硬件（课件口径 p.77）。</p>
+<h2 id="s24">处境二：替 V，VMware 用不下去了</h2>
+<p><strong>客户处境</strong>：还在用 VMware，但续订被迫买整套套餐、费用大涨，或者原厂支持缩减，核心业务没人兜底。</p>
+<p><strong>为什么难受</strong>：不换，账单年年涨；换，又怕迁移停机、运维习惯推倒重来。课件口径称订阅化后 3 年综合成本上涨 3 倍以上，这个数字要按客户实际报价核实再讲。</p>
+<p><strong>我们怎么帮</strong>：迁移工具加专业服务分批搬，业务不停机；原有备份软件和运维脚本尽量兼容，习惯不用改；旧服务器利旧躲开硬件涨价；换的同时把智能体承载能力一起升级。</p>
+<p><strong>代表案例</strong>：齐鲁制药 1212 台虚拟机 3 个月全量迁移，326 台核心业务零中断，年省 80 万到 100 万元（课件口径 p.84）。</p>
+<h2 id="s25">处境三：信创，政策要求国产化</h2>
+<p><strong>客户处境</strong>：金融、政务、央企被要求国产芯片、国产操作系统、国产数据库逐步替代，有时间节点和考核。</p>
+<p><strong>为什么难受</strong>：合规是硬指标，但更怕换完性能掉、核心业务不稳，改造进入生产业务阶段后压力最大。</p>
+<p><strong>我们怎么帮</strong>：平台深度适配国产芯片和操作系统，国产与非国产两种架构一套平台统一管、体验一致；针对国产硬件做故障兜底和性能调优；先过渡、再全面国产化，节奏可控。</p>
+<p><strong>代表案例</strong>：浙商银行 430 个节点、6000 多台虚拟机，一套平台管三种芯片架构，撑起全行国产化（课件口径 p.89）。</p>
+<h2 id="s26">处境四：全栈资源池，业务变复杂了</h2>
+<p><strong>客户处境</strong>：没有迫在眉睫的合规或替换压力，但系统越来越多，计算、存储、网络、备份分开建，形成一个个互不相通的烟囱，新系统上线慢，上 AI 还要另建一套。</p>
+<p><strong>为什么难受</strong>：资源不能调剂，运维靠专家硬扛，每上一个新业务就多一套系统。</p>
+<p><strong>我们怎么帮</strong>：一次建成一体化资源池，算存网安统一供给，业务稳得住、安全内建、管理一个界面，未来上容器和智能体不用推倒重来。</p>
+<p><strong>代表案例</strong>：深南电路建成全栈资源池，125 台主机承载 2100 多台虚拟机，数据留在本地可控（课件口径 p.94）。</p>
+<h2 id="s27">处境五：灾备，怕机房出事</h2>
+<p><strong>客户处境</strong>：业务不能停，担心火灾、断电、勒索把整个机房端掉，或者合规要求必须有异地备份。</p>
+<p><strong>为什么难受</strong>：传统灾备建设复杂、贵，建完还不知道真出事能不能切过去。</p>
+<p><strong>我们怎么帮</strong>：平台自带备份和容灾能力，数据持续记录可倒带，异地容灾课件口径称最多丢 1 秒数据、分钟级恢复，灾备演练在平台里就能做。注意：灾备方案在本课件中只列了名称、没有展开讲，细节要查对应方案材料，不要凭名称编参数。</p>
+<p><strong>代表案例</strong>：东方海外 OOCL 在替代 VMware 的同时重构容灾体系，恢复目标为最多丢 15 分钟数据、2 小时内恢复（课件口径 p.85 至 86）。</p>
+<h2 id="s28">处境六：智能体承载，AI 要上生产</h2>
+<p><strong>客户处境</strong>：智能体试点成功，准备投入生产，要读 ERP 数据、持续执行任务；主任担心它越权读数据、任务卡住没人知道。</p>
+<p><strong>为什么难受</strong>：智能体不是普通应用，权限、稳定性、可观测性全是新问题，另建一套 AI 集群又贵又和现有系统割裂。</p>
+<p><strong>我们怎么帮</strong>：在现有平台上给智能体一个受控的运行环境：独立身份、最小权限、调用留痕、任务卡住自动告警可人工接管，和传统应用同平台统一运维。注意：智能体承载方案在本课件中同样只列名未展开，底座能力在第 7 课智能便捷部分有讲，方案细节查专门材料。</p>
+<p><strong>代表案例</strong>：深信服自己 IT 部先用智能体广场做全员实践，内部用起来再对外讲（课件口径 p.61）。</p>
+<h2 id="s29">三个平台方案：建设形态怎么选</h2>
+<p>轻量云是轻量化的私有云，适合规模不大、想随业务慢慢长大的客户，欣旺达的分布式部署就是这种形态的实例。一朵云是线上云和线下核心业务统一承载，适合既有云上业务、核心系统又必须留在本地的客户。AI Infra 是从 AI 应用构建、承载到算力调度的全栈 AI 基础设施，适合 AI 规模化落地的客户。</p>
+<p>必须说清：这三个平台方案加灾备、智能体承载，在本课件里都只给了定位、没有展开。客户问到细节时，正确做法是查 SCP 场景化选型清单或对应方案材料再答，不要现场编造参数和清单。</p>
+<figure class="diagram" data-diagram="4"><svg class="mmd" viewBox="0 0 720 338" width="720" height="338" role="img" aria-label="6+3 场景：先认客户的六种处境"><defs><marker id="mmd4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mmd-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="mmd-edge" d="M 360 62 C 360 105, 125 105, 125 138" marker-end="url(#mmd4-arrow)"/><path class="mmd-edge" d="M 360 62 C 360 100, 360 100, 360 138" marker-end="url(#mmd4-arrow)"/><path class="mmd-edge" d="M 360 62 C 360 105, 595 105, 595 138" marker-end="url(#mmd4-arrow)"/><path class="mmd-edge" d="M 360 62 C 360 228, 125 228, 125 258" marker-end="url(#mmd4-arrow)"/><path class="mmd-edge" d="M 360 62 C 360 160, 360 160, 360 258" marker-end="url(#mmd4-arrow)"/><path class="mmd-edge" d="M 360 62 C 360 228, 595 228, 595 258" marker-end="url(#mmd4-arrow)"/><rect class="mmd-node" x="302" y="22" width="116" height="40" rx="9"/><text class="mmd-text"><tspan x="360" y="47">先认客户处境</tspan></text><rect class="mmd-node" x="67" y="138" width="116" height="60" rx="9"/><text class="mmd-text"><tspan x="125" y="163">没钱买新机器</tspan><tspan x="125" y="183">利旧</tspan></text><rect class="mmd-node" x="289" y="138" width="143" height="60" rx="9"/><text class="mmd-text"><tspan x="360" y="163">VMware 涨价断供</tspan><tspan x="360" y="183">替 V</tspan></text><rect class="mmd-node" x="530" y="138" width="130" height="60" rx="9"/><text class="mmd-text"><tspan x="595" y="163">政策要求国产化</tspan><tspan x="595" y="183">信创</tspan></text><rect class="mmd-node" x="74" y="258" width="102" height="60" rx="9"/><text class="mmd-text"><tspan x="125" y="283">业务变复杂</tspan><tspan x="125" y="303">全栈资源池</tspan></text><rect class="mmd-node" x="309" y="258" width="102" height="60" rx="9"/><text class="mmd-text"><tspan x="360" y="283">怕机房出事</tspan><tspan x="360" y="303">灾备</tspan></text><rect class="mmd-node" x="539" y="258" width="111" height="60" rx="9"/><text class="mmd-text"><tspan x="595" y="283">AI 要上生产</tspan><tspan x="595" y="303">智能体承载</tspan></text></svg><button type="button" class="diagram-zoom" aria-label="放大查看流程图"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span>放大</span></button></figure>
+<p class="summary"><strong>一句话总结</strong>：6+3 不是九个产品名，是客户的六种处境加三种建设形态，先认处境，再讲故事。</p>
+<blockquote class="note ask"><p><strong>客户可能会问</strong>：「我们几个问题都有，先解决哪个？」回答思路：先问时间节点和最痛的一条。有合规考核先谈信创，授权快到期先谈替 V，预算卡住先做利旧评估；底座是同一套，先解决最急的，其余能力在同一平台上逐步长出来，不用重复投资。</p></blockquote>
+<hr class="sep">
+<h1 class="chapter" id="s30">第 9 课 怎么跟客户聊：先听懂，再讲价值</h1>
+<p>前面几课讲的是产品是什么。这一课讲怎么开口。记住一条总原则：<strong>先听懂客户，再讲清价值。</strong>客户说「我想了解超融合」，那不是他的需求，那只是他听到的一个词。他真正的需要藏在后面：什么业务要跑、现在哪里疼、想达到什么效果。你一上来就报参数、比价格，就像医生不问诊直接开药，客户只会觉得你在推销。</p>
+<h2 id="s31">商机五步法，人话版</h2>
+<p>课件里叫商机挖掘五步法，翻译成人话就是五步：</p>
+<p><strong>第一步，看处境。</strong>先弄清客户现在什么情况：跑什么业务，核心系统是 ERP、MES（产线大脑）还是办公系统；几班倒，停机一小时损失多少；数据丢了能不能承受；有没有国产化、换 VMware 这类硬压力。这一步不讲产品，只提问和听。</p>
+<p><strong>第二步，找痛点。</strong>从处境里找出他真正疼的地方：机器老了总出故障、扩容要停机、运维就两个人管不过来、VMware 续费涨得受不了、测试机能摸到生产库。痛点要客户自己说出来，你替他总结，他才会点头。</p>
+<p><strong>第三步，放大感受。</strong>不是吓唬人，是帮他算清账：上次停机停了多久、影响了多少订单、交班慢每天浪费多少工时。痛点一旦变成数字，客户自己就会想解决。注意，数字要来自他的真实经历，不能编。</p>
+<p><strong>第四步，给方案，定标准。</strong>这时才讲方案，而且按他的处境讲对应的故事：没钱买新机器讲利旧，VMware 涨价讲替代，政策要求讲信创。讲的时候顺手把评判标准定下来：比如「选平台最重要的是核心业务不停、迁移不停机、安全内建」，标准定在我们的强项上，后面比选时自然占优。这叫不接对手的牌，不在别人的强项上跟人比参数。</p>
+<p><strong>第五步，试用验证。</strong>嘴上说得再好，不如拿他的真实业务小范围试一轮：测性能、测故障切换、测备份恢复、测迁移。试用结果摆在桌面上，再谈正式采购和招标标准，客户心里有底，你也不用空口承诺。</p>
+<h2 id="s32">FAB 人话版：每句话分三层说</h2>
+<p>FAB 是个话术框架，三个英文词不用背，记住三层意思就行：</p>
+<ul><li><strong>是什么</strong>：这个功能本身是什么。一句话讲清，不堆术语。</li><li><strong>好在哪</strong>：比传统做法强在哪里。</li><li><strong>对你有什么用</strong>：落到客户身上，省了什么、避了什么风险、多了什么收益。</li></ul>
+<p>举个例子。不要说「我们有亚健康检测和 HA 2.0」。要说：「平台会一直盯着机器的温度、硬盘这些健康指标（是什么），快出问题时提前把业务搬到别的机器上（好在哪），您车间报工就不会因为一台机器过热突然停掉（对你有什么用）。」客户听不懂参数，但听得懂「不停工」。</p>
+<p>再比如内存分层。不要说「DRAM 与 NVMe SSD 冷热数据智能调度」。要说：「内存不够时，平台把不常用的数据挪到高速硬盘上顶着（是什么），可用内存能翻一倍左右（好在哪），您不用花大价钱买内存条，旧服务器还能再用几年（对你有什么用）。」</p>
+<h2 id="s33">提问的四个方向</h2>
+<p>不知道问什么时，就按这四个方向聊：</p>
+<ol><li><strong>业务</strong>：核心系统是什么，停了影响什么？</li><li><strong>连续性</strong>：几班倒，能接受停多久、丢多少数据？</li><li><strong>数据</strong>：要不要异地备份，有没有等保、合规要求？</li><li><strong>安全</strong>：怕不怕勒索病毒，内部系统之间隔离得怎么样？</li></ol>
+<p>四个方向问完，客户的处境基本就摸清了，方案该讲哪块心里也有数了。</p>
+<h2 id="s34">忌讳清单</h2>
+<ul><li><strong>不要否定客户已有建设。</strong>他已经做了虚拟化，你说落后，等于说他以前的钱白花了。先肯定，再讲演进。</li><li><strong>不要一上来报数字。</strong>99.995% 这类话客户没问就别说，说了也无感，还容易被追问出处。数字清单在附录二，先看清再开口。</li><li><strong>不要点名贬低友商。</strong>竞品对比是内部参考，对外只讲自己的长处和可验证的结果。</li><li><strong>不要承诺包治百病。</strong>ERP 本身慢、智能体效果不好，是应用层的问题，基础设施解决不了，边界要说清。</li><li><strong>不要急于报价。</strong>需求没挖清就报价，最后只能拼价格。先定标准，再谈钱。</li><li><strong>不要编造案例和数字。</strong>案例引用前核对授权，数字注明课件口径，不确定的宁可说回去确认。</li><li><strong>每次拜访结束要约死下一步。</strong>时间、参与人、要交付的东西，明确下来，不然聊得再热闹也散了。</li></ul>
+<hr class="sep">
+<h1 class="chapter" id="s35">第 10 课 客户常问 13 题速答</h1>
+<p>这 13 题是培训思考题，也是客户最常问的。每题给问题和人话答法，背下逻辑即可，不用逐字背。</p>
+<div class="qa"><p class="qa-q"><strong>Q01 已经做了服务器虚拟化，为什么还需要超融合？</strong></p><p class="qa-a">先肯定：虚拟化做得好，机器没浪费，这一步没白做。再讲区别：虚拟化管「一台机器怎么分着用」，超融合管「整套机房怎么一起管」，把计算、存储、网络、安全、备份、运维放一个平台。最后落验证：拿您的环境小范围试用，对比扩容、迁移、故障恢复和运维工时，数据说话。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q02 ERP、云原生应用和智能体能否各自运行，同时只保留一套管理团队？</strong></p><p class="qa-a">可以，地基共用、房间分隔。底层一套平台，ERP 跑虚拟机求稳，新应用跑容器求快，智能体有自己的运行环境，中间用资源划分、网络隔离和权限划清边界。各部门管自己的应用，平台层只留一套团队管资源、权限、监控和备份。哪类应用长大了，就在池子里多分资源，不用新立项目。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q03 只要服务器容量够，项目就能顺利上线吗？</strong></p><p class="qa-a">容量够只是入场券。厂房面积够大，不代表产线装上就能开工。还要核对：国产芯片、操作系统、数据库和现有软件配不配；高峰跑得快不快；机器坏了业务能不能自动接上；备份能不能真恢复；权限有没有漏洞；老系统搬过来停多久。上线前用清单、压力测试和迁移演练验一遍，定好验收标准。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q04 未来三年如何比较两套平台？</strong></p><p class="qa-a">首期价格差不多，就比三年谁更省心：三类应用能不能一套平台跑；扩容方不方便；故障恢复快不快、数据丢不丢；运维能不能自动化，人不增加也管得过来；安全和国产化过不过关；三年总花费多少。再问清升级停不停业务、扩容停不停机、厂商响应多快。最后用真实业务各测一轮。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q05 从底层服务器到业务部门拿到数据库服务，经过哪些环节？</strong></p><p class="qa-a">像一条流水线：物理服务器组队成集群，资源池子化；往上分出计算、存储、网络，套上安全规则；运维把数据库做成标准模板，业务部门在服务目录里像点菜一样申请，审批后平台自动开通，账号权限、备份、监控一并配好。业务拿到就能用，运维不用每次手工装机。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q06 报工中断、交班变慢、测试机能访问生产库、故障排查慢分别说明什么？</strong></p><p class="qa-a">四件事四个短板。报工中断：业务连续性没兜底，要自动切换并定好最多停多久。交班变慢：高峰资源在打架，查处理器、内存、存储、网络谁先到瓶颈。测试机摸到生产库：内部隔离没做好，没授权就该连不上。排查靠几个团队轮流查：监控是散的，要把各层日志和关系图放一起，一眼定位。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q07 主机温度过高导致宕机，如何减少重复中断？</strong></p><p class="qa-a">别等热到宕机才处理。平台盯着温度等健康指标，快到危险线就告警，提前把业务搬到别的机器，再停机检修。故障后恢复是先停再重启校验，停多久看运气；提前搬走很多时候业务根本感知不到，中断自然少一次。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q08 如何避免报表任务拖慢交班报工？</strong></p><p class="qa-a">给业务分轻重缓急。报工是命脉，预留资源、设最高优先级，交班高峰随到随跑；报表不急，设上限并挪到低峰跑。再配实时监控看谁在抢资源，调度自动先紧着生产。不用加机器，靠规则让重要的事不被不重要的拖慢。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q09 如何阻止测试机访问生产数据库，同时保证生产应用正常连接？</strong></p><p class="qa-a">出口防火墙管大门，管不了屋里串门，测试机和生产库在同一台机器上，流量不出大门。办法是平台内部再设门禁：默认谁都不许连，只给生产应用开白名单，认准地址和端口放行，测试机一律拦下。生产照常跑，测试再折腾也碰不到生产数据。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q10 告警集中到一块屏幕后，为什么仍然各查各的？</strong></p><p class="qa-a">摆在一起只是看得见，没说清病根。一个故障连环触发一串告警，屏幕红一片，每个团队还是先查自己那摊。平台要把主机、网络、存储、数据库、应用的数据和关系图串起来，认出这串告警是同一个原因，直接指出故障点和处置办法。定位从几小时吵架变成几分钟确认。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q11 如何让排产智能体稳定运行，并限制它的权限和调用行为？</strong></p><p class="qa-a">把智能体当新员工管。给它单独身份，只开必要权限：能读哪些数据、调哪些接口、做哪些操作都划死，敏感操作人工审批，每次调用留记录。再防卡住：任务设超时、失败自动重试、重复执行不重复出结果、中断能接着跑、异常立刻告警，实在不行人工接管。能干活，越不了权，出问题看得见接得住。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q12 客户对超融合成熟度没有信心，如何回应？</strong></p><p class="qa-a">先认同：生产系统关系交货，谨慎是对的。不只讲排名，拿可验证的东西：同行业案例、兼容证明、产品认证、服务承诺和故障处理流程。最有说服力的是拿客户自己的生产系统小范围试用，实测性能、迁移、备份恢复、故障切换和升级。验证通过再分阶段上线，提前定好回退方案，每一步都有退路。</p></div>
+<div class="qa"><p class="qa-q"><strong>Q13 如何判断同行案例对本企业是否有参考价值？</strong></p><p class="qa-a">不看名气看像不像。逐项对：业务和负载、系统规模、是否三班倒、能接受停多久丢多少数据、应用和数据库是否同类、硬件网络环境、安全要求、运维团队人数、迁移范围。像的越多参考价值越高。再要量化结果：上线前后故障次数、恢复时间、运维人力、扩容成本的变化。</p></div>
+<hr class="sep">
+<h1 class="chapter" id="s36">附录一 人话小词典</h1>
+<ul><li><strong>超融合（HCI）</strong>：把计算、存储、网络、安全全做成软件，装在普通服务器上，几台组队就是一整套机房。</li><li><strong>虚拟化</strong>：把一台物理服务器切成几台虚拟机，一台机器跑好几个系统。</li><li><strong>虚拟机</strong>：软件模拟出来的电脑，住在物理服务器里，可以搬家、可以复制。</li><li><strong>集群</strong>：几台服务器组队干活，资源打通，一台坏了其他顶上。</li><li><strong>节点</strong>：集群里的一台服务器，扩容就是加节点。</li><li><strong>资源池</strong>：所有机器的计算、存储汇成一个大池子，谁用谁分，不用一台台对着买。</li><li><strong>分布式存储（aSAN）</strong>：把各台机器的硬盘拼成大仓库，数据复制几份分散存，不怕单台坏。</li><li><strong>副本</strong>：同一份数据存几份，坏一份还有别的，像重要文件复印放几个办公室。</li><li><strong>高可用（HA）</strong>：机器出故障，业务自动挪到别的机器继续跑，不用人半夜爬起来。</li><li><strong>亚健康检测</strong>：机器还没坏但有苗头，比如温度偏高、硬盘报错，提前发现提前处理。</li><li><strong>热迁移</strong>：业务运行中悄悄搬到另一台机器，用户感觉不到，像换轮胎不停驶。</li><li><strong>快照</strong>：给系统拍张照片，弄坏了或中了勒索病毒，能退回拍照那一刻。</li><li><strong>备份</strong>：把数据另存一份，出事能恢复；和快照的区别是备份更适合长期保存和异地存放。</li><li><strong>容灾</strong>：整个机房出事时，另一个地方能接上业务，数据尽量不丢。</li><li><strong>RTO</strong>：出事后最多停多久恢复，越小越贵，按业务重要性定。</li><li><strong>RPO</strong>：出事最多丢多少数据，比如丢一秒还是一天。</li><li><strong>微隔离</strong>：平台内部给每台虚拟机设门禁，没授权连不上，管屋里串门。</li><li><strong>东西向流量</strong>：机房内部机器之间横向跑的流量，出口防火墙管不到的那部分。</li><li><strong>勒索防护</strong>：防病毒加密数据要赎金，靠快照兜底和异常检测，能恢复不交钱。</li><li><strong>容器</strong>：比虚拟机更轻的打包方式，应用带着运行环境一起走，上线快，适合云原生应用。</li><li><strong>云原生应用</strong>：为云环境设计的新式应用，拆成小服务、跑在容器里，迭代快。</li><li><strong>智能体（Agent）</strong>：能自己调用工具、连续执行任务的 AI 程序，比如自动排产。</li><li><strong>信创</strong>：国产化替代，用国产芯片、操作系统、数据库，满足政策和自主可控要求。</li><li><strong>替 V</strong>：把 VMware 平台换成国产超融合，通常因为涨价、断供或合规。</li><li><strong>利旧</strong>：旧服务器不扔，评估后继续用，省下新购的钱。</li><li><strong>内存分层</strong>：内存不够时把不常用数据挪到高速硬盘顶着，可用内存翻倍左右。</li><li><strong>SCP</strong>：总管家界面，一个入口管所有集群、资源和权限。</li><li><strong>aSV / aNET / aSEC</strong>：深信服超融合的计算、网络、安全模块，和管存储的 aSAN 凑成四件套。</li><li><strong>POC</strong>：正式采购前的小范围试用验证，相当于买车试驾。</li><li><strong>TCO</strong>：三年总花费，不只买价，还包括续费、扩容、电费和人力。</li><li><strong>SLA</strong>：写进合同的服务承诺，比如可用性多少、故障多久响应。</li></ul>
+<h1 class="chapter" id="s37">附录二 数字别乱报</h1>
+<p>课件里的数字多是厂商口径或单客户实测。对外引用前核对出处、年份和测试条件，不要把单点结果讲成普遍承诺。</p>
+<div class="table-wrap"><table style="min-width:620px"><thead><tr><th>数字</th><th>是什么</th><th>引用提醒</th></tr></thead><tbody><tr><td>99.995%</td><td>集群可用性</td><td>与同课件 99.5% 写法冲突，见下行，先核实再用</td></tr><tr><td>99.5%</td><td>集群可用性（另一页标题句）</td><td>疑为课件笔误，对外勿用这个值</td></tr><tr><td>99.975%</td><td>平台支撑的业务可用目标</td><td>是支撑目标，不是单业务承诺</td></tr><tr><td>CPU 转化率 97% 以上</td><td>硬件算力利用效率</td><td>课件测试口径，带配置和负载讲</td></tr><tr><td>TCO 降低 30%–50%</td><td>三年总成本降幅</td><td>区间口径，要结合客户现状测算，勿当承诺</td></tr><tr><td>内存分层约 2 倍容量</td><td>1 份内存得约 2 份可用</td><td>先扫活跃内存再承诺，性能损耗课件称不超过 10%</td></tr><tr><td>故障定位 1–3 分钟</td><td>智能根因分析收益</td><td>平均口径，问清样本范围</td></tr><tr><td>市占率第一连续 3 年</td><td>超融合份额，2023–2025，IDC 口径</td><td>带年份和来源讲，勿讲成无年份的第一</td></tr><tr><td>超过 3 万家用户</td><td>客户覆盖规模</td><td>课件口径，引用带时点</td></tr><tr><td>替 V 累计 4000 家</td><td>VMware 替代交付规模</td><td>课件口径，引用前核对最新数据</td></tr><tr><td>案例墙 5300+ 客户</td><td>案例库已打标客户数</td><td>截图时点口径，以平台实时数据为准</td></tr></tbody></table></div>
+<p>一句话原则：数字带出处、带年份、带条件；不确定的说回去确认，不要现场编。</p>
+<h1 class="chapter" id="s38">附录三 案例一句话速查</h1>
+<p>以下均为课件口径，引用客户名和数字前核对授权；化名案例只讲做法和收益。</p>
+<div class="table-wrap"><table style="min-width:620px"><thead><tr><th>客户</th><th>处境</th><th>结果一句话</th></tr></thead><tbody><tr><td>宁波震裕科技</td><td>锂电池结构件制造，内存紧张</td><td>先扫活跃内存再开分层，512GB 内存得约 1TB 可用，生产稳定</td></tr><tr><td>江苏卓胜微电子</td><td>半导体产线系统在 VMware 上</td><td>试用实测全通过后整体替代，岁修窗口零停机切换</td></tr><tr><td>华海清科</td><td>半导体装备，订阅涨价加单点故障</td><td>14 台超融合承载数百台虚拟机，三地同标准建设</td></tr><tr><td>广汽丰田</td><td>3500 多台虚拟机，VMware 费用年涨 50%–100%</td><td>203 台旧服务器利旧，许可年省 50% 以上，上线 6 个月零故障</td></tr><tr><td>齐鲁制药</td><td>1212 台虚拟机，许可涨价加合规审计</td><td>3 个月全量迁移核心业务零中断，年省 80 万到 100 万元</td></tr><tr><td>东方海外 OOCL</td><td>航运龙头，1.43 万台虚拟机要替代</td><td>全链路生态一起换，重复性工作减少 80%，客户书面表扬</td></tr><tr><td>浙商银行</td><td>全行国产化</td><td>430 节点一云多芯，6000 多台虚拟机在线承载</td></tr><tr><td>国信证券</td><td>三数据中心信创云</td><td>269 台主机统一管，1 个月投产 182 台，4 小时交付 400 台虚拟机</td></tr><tr><td>成都铁路客票系统</td><td>8–10 万并发，核心库在小型机</td><td>微集群替代，性能反超原架构 85%，故障恢复压缩到 1 分 40 秒</td></tr><tr><td>哈尔滨电气集团</td><td>央企司库系统国产化</td><td>22 台信创服务器上信创云，合规驱动样本</td></tr><tr><td>深南电路</td><td>PCB 制造，业务变复杂</td><td>全栈资源池一次建成，2100 多台虚拟机统一承载</td></tr><tr><td>欣旺达</td><td>多基地分散，运维难</td><td>120 台服务器分布式轻量云，稳定 4 年，服务器减少 20%</td></tr></tbody></table></div>
+</article>
+<footer class="doc-foot">
+  全文完 · 10 课 + 3 个附录<br>
+  <a href="#" id="footTop">回到顶部 ↑</a>
+</footer>
+</main>
+
+<button type="button" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div id="zoom" hidden role="dialog" aria-label="流程图放大查看">
+  <div class="zoom-bar">
+    <button type="button" id="zoomOut" aria-label="缩小">−</button>
+    <button type="button" id="zoomIn" aria-label="放大">+</button>
+    <button type="button" id="zoomClose" aria-label="关闭">关闭 ✕</button>
+  </div>
+  <div class="zoom-stage" id="zoomStage"><div class="zoom-inner" id="zoomInner"></div></div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- theme ---------- */
+function syncThemeIcons(){
+  var dark=document.documentElement.getAttribute("data-theme")==="dark";
+  $$(".theme-toggle").forEach(function(btn){
+    $(".icon-moon",btn).style.display=dark?"none":"";
+    $(".icon-sun",btn).style.display=dark?"":"none";
+  });
+}
+$$(".theme-toggle").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    document.documentElement.setAttribute("data-theme",cur==="dark"?"light":"dark");
+    syncThemeIcons();
+  });
+});
+syncThemeIcons();
+
+/* ---------- font size ---------- */
+var sizes=[15,16,17,18,19,20],sizeIdx=2;
+var fontDown=$("#fontDown"),fontUp=$("#fontUp");
+function applyFont(){
+  document.documentElement.style.setProperty("--fs",sizes[sizeIdx]+"px");
+  fontDown.disabled=sizeIdx===0;
+  fontUp.disabled=sizeIdx===sizes.length-1;
+}
+fontDown.addEventListener("click",function(){if(sizeIdx>0){sizeIdx--;applyFont();}});
+fontUp.addEventListener("click",function(){if(sizeIdx<sizes.length-1){sizeIdx++;applyFont();}});
+applyFont();
+
+/* ---------- drawer ---------- */
+var menuBtn=$("#menuBtn"),backdrop=$("#backdrop");
+function closeDrawer(){document.body.classList.remove("drawer-open");}
+menuBtn.addEventListener("click",function(){document.body.classList.add("drawer-open");});
+backdrop.addEventListener("click",closeDrawer);
+
+/* ---------- TOC expand/collapse ---------- */
+var chapters=$$(".toc-chapter");
+function setOpen(li,open){
+  li.classList.toggle("open",open);
+  $(".toc-toggle",li).setAttribute("aria-expanded",open?"true":"false");
+}
+chapters.forEach(function(li){
+  $(".toc-toggle",li).addEventListener("click",function(){
+    setOpen(li,!li.classList.contains("open"));
+  });
+});
+$("#expandAll").addEventListener("click",function(){chapters.forEach(function(li){setOpen(li,true);});});
+$("#collapseAll").addEventListener("click",function(){chapters.forEach(function(li){setOpen(li,false);});});
+
+/* anchor navigation (TOC + index cards): smooth, closes drawer */
+$$('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(ev){
+    var id=a.getAttribute("href").slice(1);
+    if(!id){ev.preventDefault();window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});closeDrawer();return;}
+    var target=document.getElementById(id);
+    if(!target)return;
+    ev.preventDefault();
+    closeDrawer();
+    target.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+    if(history.replaceState)history.replaceState(null,"","#"+id);
+  });
+});
+$("#toTop").addEventListener("click",function(){
+  window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+});
+
+/* ---------- scrollspy + progress ---------- */
+var tocEl=$("#toc"),progressBar=$("#progressBar"),toTop=$("#toTop"),topbarTitle=$("#topbarTitle");
+var secToChapter={},chapterTitle={};
+chapters.forEach(function(li){
+  var cid=li.getAttribute("data-chapter");
+  chapterTitle[cid]=$(".toc-ch",li).textContent;
+  $$(".toc-sec",li).forEach(function(a){secToChapter[a.getAttribute("data-target")]=cid;});
+});
+var spyHeadings=$$("#article h1.chapter, #article h2[id]").filter(function(h){
+  return h.classList.contains("chapter")||secToChapter[h.id];
+});
+var activeId=null;
+function setActive(id){
+  if(id===activeId)return;
+  activeId=id;
+  $$(".toc-ch.active,.toc-sec.active").forEach(function(a){a.classList.remove("active");});
+  if(!id)return;
+  var link=$('[data-target="'+id+'"]');
+  if(link)link.classList.add("active");
+  var cid=secToChapter[id]||id;
+  var li=$('.toc-chapter[data-chapter="'+cid+'"]');
+  if(li&&!li.classList.contains("open"))setOpen(li,true);
+  if(chapterTitle[cid])topbarTitle.textContent=chapterTitle[cid];
+  if(link){
+    var tr=tocEl.getBoundingClientRect(),lr=link.getBoundingClientRect();
+    if(lr.top<tr.top+8||lr.bottom>tr.bottom-8){
+      tocEl.scrollTop+=lr.top-tr.top-tocEl.clientHeight/2+lr.height/2;
+    }
+  }
+}
+var ticking=false;
+function onScroll(){
+  var doc=document.documentElement;
+  var max=doc.scrollHeight-window.innerHeight;
+  progressBar.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+"%";
+  toTop.classList.toggle("show",window.scrollY>700);
+  var probe=window.scrollY+130,current=null;
+  for(var i=0;i<spyHeadings.length;i++){
+    if(spyHeadings[i].offsetTop<=probe)current=spyHeadings[i].id;
+    else break;
+  }
+  setActive(current);
+  ticking=false;
+}
+window.addEventListener("scroll",function(){
+  if(!ticking){ticking=true;requestAnimationFrame(onScroll);}
+},{passive:true});
+window.addEventListener("resize",onScroll);
+
+/* initial state: expand chapter from hash, else first */
+(function init(){
+  var hash=location.hash?location.hash.slice(1):"";
+  var cid=secToChapter[hash]||(chapterTitle[hash]?hash:null);
+  var li=cid?$('.toc-chapter[data-chapter="'+cid+'"]'):chapters[0];
+  if(li)setOpen(li,true);
+  onScroll();
+})();
+
+/* ---------- search: TOC filter + full-text highlight ---------- */
+var searchInput=$("#searchInput"),searchBox=$("#searchBox"),searchNav=$("#searchNav"),
+    searchCount=$("#searchCount"),article=$("#article");
+var marks=[],markIdx=-1,searchTimer=null;
+
+function clearMarks(){
+  marks.forEach(function(m){
+    var parent=m.parentNode;
+    if(parent){parent.replaceChild(document.createTextNode(m.textContent),m);parent.normalize();}
+  });
+  marks=[];markIdx=-1;
+}
+function highlight(query){
+  clearMarks();
+  if(!query)return;
+  var q=query.toLowerCase();
+  var walker=document.createTreeWalker(article,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(node){
+      var p=node.parentNode;
+      while(p&&p!==article){
+        var tag=p.tagName;
+        if(tag==="svg"||tag==="SCRIPT"||tag==="STYLE"||tag==="BUTTON")return NodeFilter.FILTER_REJECT;
+        p=p.parentNode;
+      }
+      return node.nodeValue.toLowerCase().indexOf(q)>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes=[];
+  while(walker.nextNode()&&nodes.length<600)nodes.push(walker.currentNode);
+  nodes.forEach(function(node){
+    var text=node.nodeValue,lower=text.toLowerCase(),idx=0,frag=document.createDocumentFragment(),pos;
+    while((pos=lower.indexOf(q,idx))>=0&&marks.length<800){
+      if(pos>idx)frag.appendChild(document.createTextNode(text.slice(idx,pos)));
+      var mark=document.createElement("mark");
+      mark.className="search-hit";
+      mark.textContent=text.slice(pos,pos+query.length);
+      frag.appendChild(mark);
+      marks.push(mark);
+      idx=pos+query.length;
+    }
+    if(idx<text.length)frag.appendChild(document.createTextNode(text.slice(idx)));
+    node.parentNode.replaceChild(frag,node);
+  });
+}
+function filterToc(query){
+  var q=query.toLowerCase();
+  chapters.forEach(function(li){
+    li.classList.remove("search-open");
+    if(!q){li.classList.remove("hidden");$$(".toc-secs li",li).forEach(function(s){s.classList.remove("hidden");});return;}
+    var chMatch=$(".toc-ch",li).textContent.toLowerCase().indexOf(q)>=0;
+    var anySec=false;
+    $$(".toc-secs li",li).forEach(function(s){
+      var match=chMatch||s.textContent.toLowerCase().indexOf(q)>=0;
+      s.classList.toggle("hidden",!match);
+      if(match)anySec=true;
+    });
+    li.classList.toggle("hidden",!(chMatch||anySec));
+    if(chMatch||anySec)li.classList.add("search-open");
+  });
+}
+function updateSearchNav(){
+  if(!searchInput.value.trim()){searchNav.hidden=true;return;}
+  searchNav.hidden=false;
+  if(marks.length===0)searchCount.textContent="全文无匹配";
+  else if(markIdx<0)searchCount.textContent="全文共 "+marks.length+" 处";
+  else searchCount.textContent="第 "+(markIdx+1)+" / "+marks.length+" 处";
+}
+function gotoMark(dir){
+  if(!marks.length)return;
+  if(markIdx>=0)marks[markIdx].classList.remove("current");
+  markIdx=(markIdx+dir+marks.length)%marks.length;
+  var m=marks[markIdx];
+  m.classList.add("current");
+  closeDrawer();
+  m.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  updateSearchNav();
+}
+function runSearch(){
+  var query=searchInput.value.trim();
+  searchBox.classList.toggle("has-query",!!query);
+  filterToc(query);
+  highlight(query);
+  updateSearchNav();
+}
+searchInput.addEventListener("input",function(){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(runSearch,220);
+});
+searchInput.addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"){ev.preventDefault();clearTimeout(searchTimer);runSearch();gotoMark(1);}
+  if(ev.key==="Escape"){searchInput.value="";runSearch();}
+});
+$("#searchClear").addEventListener("click",function(){
+  searchInput.value="";runSearch();searchInput.focus();
+});
+$("#searchNext").addEventListener("click",function(){gotoMark(1);});
+$("#searchPrev").addEventListener("click",function(){gotoMark(-1);});
+
+/* ---------- diagram zoom ---------- */
+var zoom=$("#zoom"),zoomStage=$("#zoomStage"),zoomInner=$("#zoomInner");
+var zoomBase=0,zoomScale=1;
+function applyZoom(){
+  zoomInner.style.width=Math.round(zoomBase*zoomScale)+"px";
+}
+function openZoom(svg){
+  var clone=svg.cloneNode(true);
+  clone.removeAttribute("width");clone.removeAttribute("height");
+  zoomInner.innerHTML="";
+  zoomInner.appendChild(clone);
+  zoom.hidden=false;
+  document.body.style.overflow="hidden";
+  var vb=svg.viewBox.baseVal;
+  var natural=vb&&vb.width?vb.width:900;
+  zoomBase=Math.min(natural,zoomStage.clientWidth-36);
+  zoomScale=1;
+  applyZoom();
+  zoomStage.scrollTop=0;zoomStage.scrollLeft=0;
+}
+function closeZoom(){
+  zoom.hidden=true;
+  document.body.style.overflow="";
+  zoomInner.innerHTML="";
+}
+$$(".diagram").forEach(function(fig){
+  var svg=$("svg.mmd",fig);
+  if(!svg)return;
+  svg.addEventListener("click",function(){openZoom(svg);});
+  $(".diagram-zoom",fig).addEventListener("click",function(){openZoom(svg);});
+});
+$("#zoomIn").addEventListener("click",function(){zoomScale=Math.min(3.2,zoomScale*1.3);applyZoom();});
+$("#zoomOut").addEventListener("click",function(){zoomScale=Math.max(0.35,zoomScale/1.3);applyZoom();});
+$("#zoomClose").addEventListener("click",closeZoom);
+zoomStage.addEventListener("click",function(ev){if(ev.target===zoomStage)closeZoom();});
+document.addEventListener("keydown",function(ev){
+  if(ev.key==="Escape"){if(!zoom.hidden)closeZoom();closeDrawer();}
+});
+})();
+</script>
+</body>
+</html>
