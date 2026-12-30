@@ -184,12 +184,37 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
 .earned .badge{flex:0 1 200px;text-align:left}
 .revivebtn{margin-top:12px}
 @media(max-width:560px){.matchgrid{gap:8px}.mbtn{padding:11px;font-size:13.5px}.tfbtn{font-size:21px;padding:18px 6px}}
+.maker-badge{display:inline-flex;align-items:center;gap:8px;margin:6px 0 14px;padding:6px 14px 6px 8px;border:1.5px solid var(--gold);border-radius:99px;background:color-mix(in srgb,var(--gold) 13%,var(--card));color:var(--ink);font-weight:900;font-size:13.5px;letter-spacing:.04em;box-shadow:var(--shadow)}
+.maker-badge .seal{width:26px;height:26px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:14px;transform:rotate(-8deg)}
+.maker-footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}
+.maker-footer b{color:var(--ink)}
+.cert{max-width:560px;margin:22px auto 6px;text-align:center;background:color-mix(in srgb,var(--gold) 7%,var(--card));border:2px solid var(--gold);outline:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);outline-offset:-9px;border-radius:20px;padding:30px 26px 24px;position:relative;overflow:hidden}
+.cert:before,.cert:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:color-mix(in srgb,var(--c1) 13%,transparent)}
+.cert:before{left:-58px;top:-58px}
+.cert:after{right:-58px;bottom:-58px;background:color-mix(in srgb,var(--c5) 12%,transparent)}
+.cert>*{position:relative;z-index:1}
+.cert .cert-kicker{color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.28em;margin:0 0 4px}
+.cert h3{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-size:clamp(30px,6vw,40px);margin:0 0 12px;letter-spacing:.08em}
+.cert .cert-body{color:var(--ink);font-size:16px;line-height:1.9;margin:0 auto;max-width:440px}
+.cert .cert-subjects{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.cert .cert-subjects span{border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 13px;font-size:13.5px;font-weight:700}
+.cert .cert-score{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:16px 0 2px}
+.cert .cert-score b{display:block;font-size:26px;line-height:1.15;color:var(--accent)}
+.cert .cert-score span{color:var(--muted);font-size:12.5px}
+.cert .cert-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:20px;text-align:left}
+.cert .cert-date{color:var(--muted);font-size:13px;line-height:1.7}
+.cert .cert-sign{text-align:center;font-weight:900;font-size:16px;line-height:1.5}
+.cert .cert-sign small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.cert .cert-stamp{width:76px;height:76px;margin:0 auto 4px;border:2.5px solid var(--bad);border-radius:50%;color:var(--bad);display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:15px;line-height:1.25;transform:rotate(-10deg);opacity:.88;padding:8px}
+.cert-tip{color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+@media(max-width:560px){.cert{padding:26px 18px 20px}.cert .cert-foot{gap:10px}.cert .cert-stamp{width:66px;height:66px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section id="screen-map">
     <h1>学习通关大冒险</h1>
+    <div><span class="maker-badge"><span class="seal" aria-hidden="true">组</span>市场4班3组 出品</span></div>
     <p class="lede">五关走完你的四份笔记：云计算、网络、超融合、EDS 存储，最后是综合 Boss 关。每关题库 25 题以上，每局随机抽 12 题，混着选择、判断、配对、排序和客户情景题，选项顺序每局都变。3 颗心，答得快有速答奖励，连对有连击特效，还有提示卡和复活卡各一张，通关集星星和成就徽章。</p>
     <div class="stats">
       <div class="stat"><b id="stat-total">0</b><span>总分（各关最高分之和）</span></div>
@@ -202,6 +227,7 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
       <div class="badgegrid" id="badge-grid"></div>
     </div>
     <div class="map" id="map"></div>
+    <div id="map-cert"></div>
     <div class="codebox">
       <h3>保存进度</h3>
       <p>进度只在这次打开期间保留。想下次接着玩，复制一串进度码存到备忘录，下次粘贴回来恢复解锁、最高分、星星和徽章。</p>
@@ -246,6 +272,7 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
       <div id="result" class="result hidden"></div>
     </div>
   </section>
+  <footer class="maker-footer">制作来源：<b>深信服27届市场4班3组</b> · 学习通关大冒险</footer>
 </main>
 <div id="toast" role="status"></div>
 <script>
@@ -464,6 +491,7 @@ function renderMap(){
       + '<span class="tag">'+tag+'</span></button>';
   });
   $("map").innerHTML=html;
+  $("map-cert").innerHTML = cleared===5 ? certHtml() : "";
   Array.prototype.forEach.call(document.querySelectorAll(".level"),function(b){
     b.addEventListener("click",function(){ startLevel(parseInt(b.getAttribute("data-lv"),10)); });
   });
@@ -849,6 +877,22 @@ function earnedHtml(){
   });
   return h+"</div>";
 }
+function certHtml(){
+  var totalScore=state.best.reduce(function(a,b){ return a+b; },0);
+  var totalStars=state.stars.reduce(function(a,b){ return a+b; },0);
+  var now=new Date();
+  var dateText=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日";
+  return '<div class="cert" role="img" aria-label="通关证书，落款市场4班3组">'
+    +'<p class="cert-kicker">学习通关大冒险</p>'
+    +'<h3>通关证书</h3>'
+    +'<p class="cert-body">兹证明已完成云计算 / 网络 / 超融合 / EDS 四科闯关，并通过综合 Boss 关，五关全部通关。</p>'
+    +'<div class="cert-subjects"><span>云计算</span><span>网络</span><span>超融合</span><span>EDS 存储</span><span>综合 Boss</span></div>'
+    +'<div class="cert-score"><div><b>'+totalScore+'</b><span>总分（各关最高分之和）</span></div>'
+    +'<div><b>'+totalStars+' / 15</b><span>星星</span></div></div>'
+    +'<div class="cert-foot"><div class="cert-date">颁发日期<br>'+dateText+'</div>'
+    +'<div class="cert-sign"><div class="cert-stamp">市场<br>4班3组</div>市场4班3组<small>制作与颁发</small></div></div>'
+    +'</div><p class="cert-tip">截图保存这张证书，留作五关全通的证明。</p>';
+}
 function finish(){
   stopTimer();
   var total=game.defs.length;
@@ -896,10 +940,12 @@ function finish(){
   if(passed && game.lv===4){ title="全通关，你出师了"; sub="五关全部拿下，答对 "+game.correct+" / "+total+"，得分 "+game.score+"，最高 "+game.maxCombo+" 连击。刷满星、集徽章可以再战。"; }
   else if(passed){ title="通关成功"; sub="答对 "+game.correct+" / "+total+"，得分 "+game.score+"，最高 "+game.maxCombo+" 连击。下一关已经解锁。"; }
   else { title="心用完了"; sub="答对 "+game.correct+" 题就倒下了。先把错题重练拿下，再重新挑战本关，每局抽题和选项顺序都不同。"; }
+  var allCleared=passed && state.stars.every(function(s){ return s>0; });
   var html2='<div class="big">'+title+'</div>'
     +(passed?'<div class="stars">'+starHtml(stars)+'</div>':"")
     +"<p>"+sub+"</p>"
     +earnedHtml()
+    +(allCleared?certHtml():"")
     +'<div class="row" style="justify-content:center">'
     +(passed && game.lv<4 ? '<button type="button" class="btn" id="btn-nextlv">进入下一关</button>' : "")
     +(game.wrong.length?'<button type="button" class="btn '+(passed&&game.lv<4?"ghost":"")+'" id="btn-retrywrong">错题重练（'+game.wrong.length+' 题）</button>':"")
