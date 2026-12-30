@@ -124,22 +124,87 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
   font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
 .msg{font-size:13.5px;margin-top:10px;min-height:19px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.badges{margin:0 0 20px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px 18px}
+.badges h3{margin:0 0 4px;font-size:16px}
+.badges p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+.badge{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.badge b{display:block;font-size:14.5px;color:var(--ink)}
+.badge.got{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card));color:var(--ink)}
+.badge .medal{font-size:19px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.tool{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 14px;font-weight:700;font-size:13.5px;min-height:40px}
+.tool:not(:disabled):hover{border-color:var(--gold)}
+.tool:disabled{opacity:.45;cursor:not-allowed}
+.qmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.qtype{background:var(--lc,var(--accent));color:#fff;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:900}
+.timer{margin-left:auto;font-weight:900;font-size:14px;color:var(--good);background:var(--good-bg);border-radius:99px;padding:4px 13px;font-variant-numeric:tabular-nums}
+.timer.mid{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.timer.low{color:var(--muted);background:var(--bg2)}
+.quote{background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:14px 17px;line-height:1.7;font-size:16px;margin-bottom:16px;position:relative}
+.quote b{color:var(--accent)}
+.opt.eliminated{opacity:.35;text-decoration:line-through;pointer-events:none}
+.tfgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfbtn{font-size:24px;font-weight:900;padding:22px 10px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.tfbtn small{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:5px}
+.tfbtn:not(:disabled):hover{border-color:var(--accent)}
+.tfbtn.right{background:var(--good-bg);border-color:var(--good)}
+.tfbtn.wrong{background:var(--bad-bg);border-color:var(--bad);animation:shake .35s ease}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.matchcol{display:grid;gap:10px;align-content:start}
+.matchcol h4{margin:0;color:var(--muted);font-size:12.5px;letter-spacing:.08em}
+.mbtn{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;line-height:1.55;font-size:14.5px;min-height:52px}
+.mbtn.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.mbtn.paired{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.mbtn.used{opacity:.4}
+.mbtn.right{background:var(--good-bg);border-color:var(--good)}
+.mbtn.wrong{background:var(--bad-bg);border-color:var(--bad);animation:shake .35s ease}
+.mbtn .pairto{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.sortslots{display:grid;gap:9px;margin-bottom:14px}
+.slot{display:flex;gap:11px;align-items:center;border:1.5px dashed var(--line);border-radius:14px;padding:11px 14px;min-height:50px;color:var(--muted);font-size:14.5px;line-height:1.55;background:var(--bg)}
+.slot.filled{border-style:solid;border-color:var(--accent);color:var(--ink);background:var(--card);cursor:pointer;text-align:left;width:100%}
+.slot .no{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:13px}
+.slot.filled .no{background:var(--accent);color:#fff;border-color:var(--accent)}
+.slot.right{background:var(--good-bg);border-color:var(--good)}
+.slot.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.sortpool{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:10px 16px;font-size:14.5px;line-height:1.4}
+.chip:not(:disabled):hover{border-color:var(--accent)}
+.chip:disabled{opacity:.3;cursor:default}
+.submitrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.submitrow .hinttext{color:var(--muted);font-size:13px}
+.combo-banner{position:absolute;inset:auto 0 auto 0;top:64px;text-align:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:34px;color:var(--gold);pointer-events:none;animation:comboPop 1.1s ease forwards;z-index:5;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+@keyframes comboPop{0%{transform:scale(.6);opacity:0}25%{transform:scale(1.15);opacity:1}55%{transform:scale(1)}100%{transform:translateY(-26px);opacity:0}}
+.panel{position:relative;overflow:hidden}
+.confetti{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.15s ease-in forwards;z-index:4}
+@keyframes fall{to{transform:translateY(430px) rotate(560deg);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 20px;font-weight:700;font-size:14.5px;box-shadow:var(--shadow);transition:transform .3s ease;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.earned{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.earned .badge{flex:0 1 200px;text-align:left}
+.revivebtn{margin-top:12px}
+@media(max-width:560px){.matchgrid{gap:8px}.mbtn{padding:11px;font-size:13.5px}.tfbtn{font-size:21px;padding:18px 6px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <section id="screen-map">
     <h1>学习通关大冒险</h1>
-    <p class="lede">五关走完你的四份笔记：云计算、网络、超融合、EDS 存储，最后是综合 Boss 关，全是客户现场会遇到的判断题。每关 10 题，3 颗心，连对有连击加分，答错立刻讲清错在哪。</p>
+    <p class="lede">五关走完你的四份笔记：云计算、网络、超融合、EDS 存储，最后是综合 Boss 关。每关题库 25 题以上，每局随机抽 12 题，混着选择、判断、配对、排序和客户情景题，选项顺序每局都变。3 颗心，答得快有速答奖励，连对有连击特效，还有提示卡和复活卡各一张，通关集星星和成就徽章。</p>
     <div class="stats">
       <div class="stat"><b id="stat-total">0</b><span>总分（各关最高分之和）</span></div>
       <div class="stat"><b id="stat-clear">0 / 5</b><span>已通关</span></div>
       <div class="stat"><b id="stat-stars">0 / 15</b><span>星星</span></div>
     </div>
+    <div class="badges">
+      <h3>成就徽章 <span id="badge-count" style="color:var(--muted);font-size:13px;font-weight:400"></span></h3>
+      <p>全对、连击、速答、复活逆袭都能解锁，进度码会一起保存。</p>
+      <div class="badgegrid" id="badge-grid"></div>
+    </div>
     <div class="map" id="map"></div>
     <div class="codebox">
       <h3>保存进度</h3>
-      <p>进度只在这次打开期间保留。想下次接着玩，复制一串进度码存到备忘录，下次粘贴回来恢复解锁和最高分。</p>
+      <p>进度只在这次打开期间保留。想下次接着玩，复制一串进度码存到备忘录，下次粘贴回来恢复解锁、最高分、星星和徽章。</p>
       <div class="row">
         <button class="btn ghost" id="btn-copy" type="button">复制进度码</button>
         <input id="code-input" type="text" placeholder="粘贴进度码恢复" autocomplete="off">
@@ -160,8 +225,16 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
         </div>
       </div>
       <div class="bar"><i id="hud-bar"></i></div>
+      <div class="tools">
+        <button type="button" class="tool" id="btn-hint">提示卡</button>
+        <button type="button" class="tool" id="btn-revive">复活卡</button>
+      </div>
       <div id="quiz">
-        <div class="qnum" id="q-num"></div>
+        <div class="qmeta">
+          <span class="qtype" id="q-type"></span>
+          <span class="qnum" id="q-num"></span>
+          <span class="timer" id="q-timer"></span>
+        </div>
         <div class="qtext" id="q-text"></div>
         <div class="opts" id="q-opts"></div>
         <div class="explain" id="q-explain"></div>
@@ -174,6 +247,7 @@ h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-siz
     </div>
   </section>
 </main>
+<div id="toast" role="status"></div>
 <script>
 "use strict";
 var LEVELS = [
@@ -239,22 +313,151 @@ var LEVELS = [
 ]}
 ];
 
-var state = { unlocked:1, best:[0,0,0,0,0], stars:[0,0,0,0,0] };
+/* 新增题库：每关追加 15 题，与原 10 题合成 25 题题库。mc/sc 的第一个选项为正确答案，运行时打乱。 */
+var EXTRA = [
+/* 第 1 关 云计算 */
+[
+{t:"mc",d:1,q:"资源池化是什么意思？",o:["把很多台服务器的 CPU、内存、硬盘汇成一个大池子，谁需要就从池子里划多少","把服务器泡在水里降温","每台服务器只跑一个应用","把数据存到游泳池形状的机房"],e:"资源池化像把各家的小水缸汇成自来水管网：不用一家守一个缸，用多少开多少。这是云能按需分配、弹性伸缩的地基。"},
+{t:"mc",d:1,q:"弹性伸缩解决什么问题？",o:["流量大了自动加机器扛，流量小了自动减机器省钱","让网线可以拉长","让屏幕可以放大","自动给员工排班"],e:"弹性伸缩像餐厅忙时临时加桌加服务员，闲时撤掉。电商大促、春运抢票这种流量忽高忽低的业务最需要它，不用按最高峰常年养机器。"},
+{t:"mc",d:1,q:"按需付费对客户最大的好处是？",o:["把一次性买机器的大笔投入，变成用多少付多少的日常开支","永远比自建便宜","不用签合同","可以欠费不还"],e:"按需付费像租房对买房：不用先掏一大笔，规模变了随时调整。注意它不保证永远更便宜，长期满负荷跑，自建有时反而划算，要算总账。"},
+{t:"mc",d:2,q:"公有云上多家企业共用同一批硬件，靠什么保证互不干扰、看不到彼此数据？",o:["虚拟化隔离加权限控制，每家在自己的逻辑隔间里","靠大家自觉","靠把数据加密成乱码就够了","靠机房保安"],e:"多租户像公寓楼：共用大楼结构，但每户门锁独立、水电分开计量。虚拟化划隔间，权限管钥匙，两层一起才算隔离。"},
+{t:"mc",d:2,q:"负载均衡是干什么的？",o:["把访问请求分摊到多台服务器，某台忙或坏了就绕开它","平衡机房的电力负载","让员工工作量平均","压缩图片大小"],e:"负载均衡像餐厅门口的领位员：哪桌空带去哪桌，一桌翻台了也不把客人全堵在门口。它同时带来性能和可用性两个好处。"},
+{t:"mc",d:2,q:"快照最适合用来做什么？",o:["改系统前留个时间点，出问题快速退回改之前的状态","代替长期备份存十年","提高网速","给虚拟机换名字"],e:"快照像游戏存档：打 Boss 前存一个，死了读档。它的长处是快，短处是通常和原数据放一起，长期保存和防勒索还要靠独立备份。"},
+{t:"mc",d:3,q:"高可用和容灾的区别，哪句对？",o:["高可用防单点故障让业务不停，容灾防整个机房出事时在异地把业务拉起来","两者是一回事","容灾就是多买几台服务器","高可用只用在云上"],e:"高可用像双引擎飞机，一个坏了另一个顶上；容灾像异地还有一架备用飞机，机场被淹也能飞。防的灾难等级不同，成本也差很多。"},
+{t:"mc",d:3,q:"Kubernetes（K8s）主要管什么？",o:["容器编排：决定容器跑在哪台机器、坏了自动重拉、流量大了自动扩容","给电脑杀毒","管理员工账号","画网络拓扑图"],e:"K8s 像大型餐厅的调度经理：几百个服务员（容器）谁负责哪桌、谁请假了谁顶上、忙时加人，全由它调度。容器多了，没有编排根本管不过来。"},
+{t:"sc",d:2,q:"客户说：我们商城平时一天几百单，大促一天几十万单，机器买少了崩、买多了闲。你怎么接？",o:["上云用弹性伸缩加负载均衡：平时小规模省钱，大促自动扩容扛峰值","按大促规模买满机器，闲置就闲置","大促时关店限流","让员工大促时手动加机器"],e:"这是弹性伸缩的教科书场景：峰值和谷值差几百倍，按峰值自建等于常年养一支只用三天的队伍。先承认痛点，再给机制，最后算账。"},
+{t:"tf",d:1,q:"判断：虚拟化就是云计算，两者是一回事。",a:false,e:"错。虚拟化是切分机器的技术，云计算是服务模式：资源池化、按需付费、自助开通、弹性伸缩。只做了虚拟化没做服务化，叫虚拟化平台，不叫云。"},
+{t:"tf",d:2,q:"判断：上了公有云，数据安全就全是云厂商的责任，客户什么都不用管。",a:false,e:"错，这是责任共担：厂商管云本身的安全，客户管云里数据和账号的安全。密码太弱、权限乱开导致泄密，厂商不背这个锅。"},
+{t:"tf",d:1,q:"判断：容器启动比虚拟机快，主要是因为它不带完整的操作系统。",a:true,e:"对。虚拟机开机要启动一整套操作系统，容器直接借宿主机的内核，秒级启动。代价是隔离弱一档，选型时要权衡。"},
+{t:"mt",d:1,q:"把服务模式和它的比喻配对。",p:[["IaaS","租毛坯房，装修自己来"],["PaaS","精装厨房，只带菜谱食材"],["SaaS","去餐厅吃现成的菜"],["混合云","敏感放家里，弹性借外面"]],e:"四种模式记比喻就够了：租的层级越往上，你管得越少、自由度也越低。客户问区别，先问他想自己管到哪一层。"},
+{t:"mt",d:2,q:"把存储类型和最适合的场景配对。",p:[["块存储","数据库频繁读写小块数据"],["文件存储","全员共享文件夹拖拽"],["对象存储","海量视频图片整存整取"],["磁带","长期归档，极少读取"]],e:"选存储先看数据怎么用：随机读写选块，共享协作选文件，海量整存整取选对象，冷归档选磁带。拿错类型，性能和成本都会出问题。"},
+{t:"so",d:2,q:"把系统上云迁移的顺序排对。",s:["盘点评估现有系统和数据","选服务模式并做方案","迁移并测试验证","正式切换上线并运维"],e:"顺序的逻辑是先摸清家底，再定方案，搬完先验货，最后才正式切换。跳过评估直接搬，是上云翻车最常见的原因。"},
+{t:"so",d:1,q:"把用户在浏览器打开一个云上网站的顺序排对。",s:["输入网址，DNS 解析出 IP","请求到达负载均衡被分发","服务器处理请求并返回页面","浏览器把页面渲染出来"],e:"顺序是先查地址，再分发，再处理，最后呈现。网站打不开时按这个顺序分段查，就知道卡在哪一环。"}
+],
+/* 第 2 关 网络 */
+[
+{t:"mc",d:1,q:"MAC 地址和 IP 地址的区别，哪句对？",o:["MAC 是网卡出厂的硬件标识，IP 是网络里分配的逻辑地址，换网络就可能变","MAC 可以随便改，IP 出厂固定","两者都由 DHCP 分配","IP 只能用在局域网"],e:"MAC 像身份证号，跟着设备走；IP 像住址，搬家就变。交换机认身份证在小区里送，路由器认住址跨城市选路。"},
+{t:"mc",d:2,q:"ARP 协议是干什么的？",o:["已知对方 IP，查出对方的 MAC 地址，才能在局域网里把帧送过去","把域名翻译成 IP","自动分配 IP","给数据加密"],e:"ARP 像在小区里喊一嗓子：住 3 号楼的那位，你门牌号多少。IP 是逻辑地址，真正送到网卡门口靠 MAC，中间靠 ARP 对上号。"},
+{t:"mc",d:1,q:"网关的作用是什么？",o:["本网段通往其他网络的出口，出去的数据先交给它","给电脑分配 IP","翻译域名","过滤病毒"],e:"网关就是小区大门：小区内串门不用出门，去别的城市必须先到大门。网关填错，典型症状就是本地能通、外面全断。"},
+{t:"mc",d:2,q:"端口号是用来干什么的？",o:["区分同一台机器上不同的服务，比如网页和邮件各走各的门","区分不同的网线","给交换机编号","提高网速"],e:"IP 是大楼地址，端口是房间号：同一台服务器，80 号房办网页、25 号房办邮件。只找到大楼不找房间，服务还是用不了。"},
+{t:"mc",d:2,q:"HTTPS 比 HTTP 多了什么？",o:["加密传输加验证网站身份，防止被偷看和冒充","速度更快","能传更大的文件","不需要 IP 地址"],e:"HTTP 像明信片，谁经手都能看；HTTPS 像密封信封加防伪章。注意它防的是传输过程，网站本身靠不靠谱还要自己判断。"},
+{t:"mc",d:3,q:"STP（生成树协议）防的是什么问题？",o:["交换机之间连成环路时广播无限循环，堵死整个网络","黑客攻击","IP 地址不够用","无线信号干扰"],e:"环路像环形走廊里喊话，声音一圈圈放大最后全是噪音。STP 自动堵住一条冗余链路，平时防环，主链路断了再放开备用。"},
+{t:"mc",d:3,q:"链路聚合（把多条网线捆成一条逻辑链路）的好处是？",o:["带宽叠加提速，一条线断了其他线顶上不断网","省网线","自动分配 IP","让无线变有线"],e:"链路聚合像把几条小路并成高速路：车道多了跑得快，封一条还能走别的。服务器和核心交换机之间常用它保带宽和冗余。"},
+{t:"sc",d:2,q:"客户说：会议室 WiFi 能连上，就是打不开网页，手机流量却正常。你先查什么？",o:["先看电脑有没有拿到正确 IP 和网关，再查 DNS 是否能解析，最后查出口","先让客户重启所有设备","先换一台新路由器","先怪运营商"],e:"能连上说明无线层没事，问题在地址、解析或出口。按 IP、网关、DNS、出口的顺序分段查，比乱重启快得多，也显得专业。"},
+{t:"tf",d:1,q:"判断：划分 VLAN 的主要目的是提高网络速度。",a:false,e:"错。VLAN 的目的是逻辑隔离和缩小广播域，顺带减少广播干扰。它不加密、不直接提速，财务和访客隔离才是典型用法。"},
+{t:"tf",d:2,q:"判断：能 ping 通网关，说明本机到网关这段链路基本是通的。",a:true,e:"对。ping 通网关排除了网卡、网线、交换机和本机 IP 的大半问题，故障范围缩小到网关之外。这是分段排查的第一刀。"},
+{t:"tf",d:2,q:"判断：NAT 地址转换能加密数据，所以内网很安全。",a:false,e:"错。NAT 只是换地址，不加密、不查内容。内网安全靠防火墙规则、权限和补丁，把 NAT 当防火墙是危险误会。"},
+{t:"mt",d:1,q:"把协议和它的职责配对。",p:[["DHCP","自动发 IP 和网关"],["DNS","把域名翻译成 IP"],["NAT","内网地址换公网地址"],["OSPF","路由器之间算最优路径"]],e:"四个协议四种活：发地址、查名字、换地址、选路。排查故障时先分清是哪种活出了问题，方向就对了一半。"},
+{t:"mt",d:2,q:"把设备和它的主要职责配对。",p:[["交换机","同网段内按 MAC 转发"],["路由器","跨网络按 IP 选路"],["防火墙","按规则管流量进出"],["无线 AP","让终端无线接入网络"]],e:"设备分工记一句话：交换机管小区内，路由器管出小区，防火墙管门禁规则，AP 管无线接入。客户混淆时用这句纠正。"},
+{t:"so",d:2,q:"把电脑上不了网的排查顺序排对。",s:["查网线或 WiFi 是否连上","查有没有拿到正确 IP","ping 网关看通不通","ping 外网 IP 并查 DNS"],e:"从近到远分段查：先物理连接，再地址，再大门，最后外面和名字。每一步都排除一截范围，不跳步、不乱猜。"},
+{t:"so",d:3,q:"把内网电脑访问外网服务器时数据包的出门顺序排对。",s:["电脑发现目标不在本网段","把数据包交给网关","路由器选路并转发","NAT 换成公网地址发往服务器"],e:"顺序的要点：先判断远近，远的交给大门，大门选路，临出门换上对外号码。回来时再按记录换回内网地址。"}
+],
+/* 第 3 关 超融合 */
+[
+{t:"mc",d:1,q:"超融合的 HA（高可用）机制在节点故障时做什么？",o:["自动把故障节点上的虚拟机在其他节点重新拉起来，业务短暂中断后恢复","自动打电话给厂商","把数据删掉重建","让所有业务停机等维修"],e:"HA 像餐厅一个厨师病倒，其他厨师立刻接手他的灶台，客人只感觉上菜慢了一点。没有 HA，单台服务器坏了就是一串系统陪葬。"},
+{t:"mc",d:2,q:"亚健康提前告警的价值是什么？",o:["硬盘快坏、资源快满时提前提醒，把故障处理在发生之前","让界面更好看","自动给员工体检","提高跑分"],e:"亚健康像体检预警：指标还没爆，但已经不对劲。运维最怕的不是坏，是半夜突然坏；提前告警把救火变成计划内维护。"},
+{t:"mc",d:2,q:"跟客户算超融合账时，TCO（总拥有成本）应该包括什么？",o:["采购、机房电费空间、运维人力、扩容和故障停机损失，合起来算几年总账","只看设备报价","只看第一年价格","只看折扣力度"],e:"只比报价，超融合未必赢；把电费、机柜、运维工时、停机损失都算进去，账才完整。帮客户算 TCO，是把价格战变成价值战的关键一步。"},
+{t:"mc",d:2,q:"轻量云最适合哪种客户？",o:["分支机构或小规模场景，要简单好管、快速上线","超大型数据中心","只跑 AI 训练的客户","不需要 IT 的客户"],e:"轻量云像便利店：规模小、开得快、一个人管得过来。总部大平台是大型商超，分支用轻量云，再统一纳管，就是一朵云的思路。"},
+{t:"mc",d:2,q:"一朵云这个建设形态强调什么？",o:["总部和各分支的资源统一成一朵云，一个平台统一管理调度","所有数据都放公有云","只用一台服务器","云里只有一种服务"],e:"一朵云解决的是分支各自为政：总部看不见、管不着、标准不一。统一成一朵，分支照样本地跑，总部统一管、统一备份。"},
+{t:"mc",d:3,q:"AI Infra 形态主要承载什么？",o:["智能体和 AI 应用需要的算力与数据底座，让 AI 业务有地方跑、数据供得上","员工聊天机器人皮肤","机房空调智能控制","自动写周报"],e:"AI 应用落地卡的往往不是模型，是底座：算力够不够、数据喂得上吗、安全合规吗。AI Infra 卖的就是这层地基。"},
+{t:"mc",d:3,q:"全栈资源池处境指的是什么？",o:["客户要把计算、存储、网络、安全做成一个池子，统一供给多个业务部门","客户要买全套办公家具","只做存储池","把所有旧机器堆一起"],e:"全栈资源池像公司中央厨房：各部门不用自己开火，统一从池子里领资源。适合业务多、要统一标准和成本核算的客户。"},
+{t:"sc",d:2,q:"医院客户说：挂号收费系统一停，窗口就排长队，绝对不能停。你主讲什么？",o:["HA 故障自动切换加备份快照，讲别停机和出事能倒带，用稳定性打动他","主讲界面多好看","主讲折扣","主讲 AI 功能"],e:"客户痛哪条价值就主讲哪条：医院痛停机，就讲稳定可靠。功能清单听不进去，窗口不排队他一听就懂。"},
+{t:"tf",d:1,q:"判断：超融合就是把几台服务器堆在一起用。",a:false,e:"错。堆机器只是硬件，超融合的核心是软件定义：算存网安虚拟化后统一调度、统一运维。没有那层软件，堆再多也只是机房。"},
+{t:"tf",d:1,q:"判断：超融合扩容加节点时，必须停机才能完成。",a:false,e:"错。加节点是在线扩容：新服务器加入集群，计算和存储池自动变大，业务不用停。这正是它比传统三层省事的地方。"},
+{t:"tf",d:2,q:"判断：aSEC 安全能力内建在平台里，业务一上线就受保护。",a:true,e:"对。防火墙、防病毒、防勒索等能力随平台交付，不用业务上线后再逐个补安全设备。这是深信服的差异化打法。"},
+{t:"mt",d:1,q:"把超融合四个模块和职责配对。",p:[["aSV","管算，计算虚拟化"],["aSAN","管存，硬盘拼存储池"],["aNET","管网，系统间连接与隔离"],["aSEC","管安，防火墙防勒索"]],e:"算存网安四个字对四个模块：aSV 对 ESXi，aSAN 对传统存储，aNET 对交换机配置，aSEC 对一堆安全盒子。"},
+{t:"mt",d:2,q:"把客户处境和对应打法配对。",p:[["利旧","盘活旧服务器变扩容预算"],["替 V","平滑迁移降续订成本"],["信创","国产适配分步切换"],["灾备","异地容灾保业务连续"]],e:"先认处境再讲故事：客户卡在哪，就用哪种打法。把四种处境的开场白练熟，拜访时对号入座。"},
+{t:"so",d:2,q:"把超融合节点故障后的恢复顺序排对。",s:["平台检测到节点故障并告警","虚拟机在其他节点自动重启","数据副本在剩余节点补齐","确认业务恢复正常"],e:"先保业务，再补数据，最后确认。顺序体现的是优先级：客户先要系统能用，冗余补齐可以在后台慢慢来。"},
+{t:"so",d:2,q:"把超融合在线扩容的顺序排对。",s:["新服务器上架并接好网络","把新节点加入集群","计算和存储池自动扩容","业务负载均衡到新节点"],e:"加节点像拼乐高：接上、入群、池子变大、负载摊开。全程业务不停，这是横向扩展的核心卖点。"}
+],
+/* 第 4 关 EDS */
+[
+{t:"mc",d:1,q:"aStor 统一存储的四合一，指哪四种数据？",o:["块、文件、对象、向量","图片、视频、音频、文档","备份、归档、容灾、快照","全闪、混闪、磁带、光盘"],e:"四合一是块管数据库、文件管共享、对象管海量附件、向量管 AI 检索。一个底座四种吃法，不用买四套存储。"},
+{t:"mc",d:2,q:"小文件场景看 IOPS、大文件场景看吞吐，为什么？",o:["小文件拼的是每秒能处理多少次请求，大文件拼的是每秒能搬多少数据量","两个指标是一回事","IOPS 越大文件越大","吞吐只和网线有关"],e:"小文件像快递分拣，拼件数；大文件像货车运输，拼吨位。产线质检图片看 IOPS，视频备份看吞吐，别拿错指标比性能。"},
+{t:"mc",d:2,q:"元数据是什么？",o:["描述数据的数据，比如文件名、大小、位置、标签这些目录信息","最小的数据","加密后的数据","没用的数据"],e:"元数据像图书馆的目录卡：书本身是数据，卡片告诉你书在哪、多厚、什么类别。海量文件查得快不快，很大程度看目录管理。"},
+{t:"mc",d:2,q:"快照防勒索的原理是什么？",o:["保留出事前的时间点状态，中招后倒带回干净版本，前提是快照本身没被删改","快照能杀毒","快照让病毒进不来","快照把数据藏起来"],e:"快照是时间机器，不是杀毒软件。关键细节是快照要防删改、最好隔离存放，否则病毒连时间机器一起砸了。"},
+{t:"mc",d:3,q:"从 Ceph 到 EDS 再到 aStor，产品演进的逻辑是？",o:["先解决归档，再把文件存快，最后升级成块文件对象向量统一底座","名字越改越短","从硬件变成软件","从国产变成进口"],e:"演进像修路：先通一条小路（归档），再扩成高速（文件性能），最后建成综合枢纽（统一存储）。讲演进是让客户信它不是临时拼凑。"},
+{t:"mc",d:3,q:"副本和纠删码（EC）怎么选？",o:["性能优先、恢复要快的选副本；容量大、成本敏感的选 EC 省空间","永远选副本","永远选 EC","看哪个名字好听"],e:"副本像复印三份，拿来就用但占地方；EC 像拆书加校验册，省空间但恢复要算。热数据拼速度用副本，海量冷数据拼成本用 EC。"},
+{t:"mc",d:1,q:"下面哪组全是非结构化数据？",o:["图片、视频、文档、业务附件","数据库表里的行列记录","员工工号和工资字段","订单金额和日期"],e:"非结构化就是没法塞进表格行列的数据：文件、图片、视频。它占企业数据大头且涨得最快，这正是 EDS 的主战场。"},
+{t:"sc",d:2,q:"芯片设计客户说：设计文件越来越多，工程师打开图纸要等半天，还怕版本乱。你怎么接？",o:["分布式文件存储提小文件性能，统一命名空间管版本和权限，先摸清文件量和协作方式再出方案","让工程师少存文件","买更大的移动硬盘","把文件都压缩"],e:"研发设计是 EDS 的典型场景：海量文件、多人协作、性能敏感。先问清量级和痛点，再讲性能与统一管理，不要一上来报价。"},
+{t:"tf",d:2,q:"判断：全闪比混闪快，所以所有客户都应该上全闪。",a:false,e:"错。快只是维度之一，容量和成本也要算。海量冷数据上全闪等于用跑车拉货，混闪加冷热分层往往性价比更高。"},
+{t:"tf",d:1,q:"判断：对象存储适合海量图片视频整存整取。",a:true,e:"对。对象存储为海量非结构化数据设计，带标签、靠接口取、容量好扩。拿它跑数据库或当共享盘拖拽则不合适。"},
+{t:"tf",d:2,q:"判断：冷数据就是没用的数据，应该直接删掉省空间。",a:false,e:"错。冷只是访问少，不等于没价值：合规留存、质量追溯、历史审计都要靠它。正确做法是分层到便宜介质，不是删除。"},
+{t:"mt",d:1,q:"把数据类型和典型场景配对。",p:[["块存储","核心数据库低延迟读写"],["文件存储","部门共享与协作"],["对象存储","海量附件与归档"],["向量存储","AI 知识库按意思检索"]],e:"四种数据四种活，aStor 一个底座全管。客户问为什么统一，就答：数据只存一份，四种方式都能用。"},
+{t:"mt",d:2,q:"把存储概念和它的作用配对。",p:[["全闪","全用 SSD 拼速度"],["混闪","热数据 SSD 冷数据机械盘"],["纠删码","切块加校验省空间"],["冷热分层","按热度自动搬数据"]],e:"全闪混闪是硬件形态，纠删码是保护算法，冷热分层是调度策略。四个概念不在一个层面，别混着讲。"},
+{t:"so",d:2,q:"把文件存入分布式存储的顺序排对。",s:["应用发起写入请求","数据切块分散到多个节点","生成副本或校验块保护数据","更新目录元数据并返回成功"],e:"分布式存储的要点是分散加保护加目录：数据不在一台机器上，坏一台不丢，目录保证找得到。"},
+{t:"so",d:3,q:"把中了勒索病毒后的恢复顺序排对。",s:["先隔离感染主机防扩散","确认干净的时间点","用快照或备份恢复数据","验证数据并恢复业务"],e:"先止血，再找干净版本，然后恢复验证。顺序反了，比如没隔离就恢复，等于把干净数据再送进病毒嘴里。"}
+],
+/* 第 5 关 Boss */
+[
+{t:"sc",d:2,q:"客户说：公司文档散在各部门共享盘里，想上 AI 客服知识库，怕整理不过来。你怎么接？",o:["统一存储一份数据两用：文件方式照常共享，向量方式供 AI 检索，先盘点文档范围再试点","让各部门把文档打印出来","先买最贵的 AI 模型","把文档全删了重写"],e:"AI 落地卡在数据不在模型。统一底座加向量检索，把存量文档直接变成知识库，先小范围试点验证效果，再推广。"},
+{t:"sc",d:2,q:"连锁客户要新开十家门店，信息中心只有两个人，怕管不过来。你主推什么思路？",o:["门店轻量云快速上线，总部一朵云统一纳管，标准化和运维都收回总部","每家门店招一个 IT","门店各买各的设备","不开新店了"],e:"人少管多点，靠的是统一平台和标准化，不是加人。轻量云解决开得快，一朵云解决管得住，正好对上客户的怕。"},
+{t:"sc",d:3,q:"客户有国产化考核，又怕换完核心系统不稳，要求你给个稳妥说法。哪句最专业？",o:["先做适配验证和分步切换，国产与现有设备一套平台统一管，节奏由业务窗口定","一夜之间全换国产，保证没事","国产化可以拖着不做","只换外壳贴国产标"],e:"信创客户要的是合规和稳定兼得。分步、验证、统一管理是关键词，拍胸脯一刀切反而让他不敢动。"},
+{t:"sc",d:2,q:"工厂客户说：质检图片每天几十万张，存不下也查不到，出了质量问题追溯不了。你怎么接？",o:["分布式存储扩容量提小文件性能，统一命名加标签管理，先摸清日增量和追溯要求再设计","让质检员少拍图片","图片存员工电脑里","只存一个月的全删"],e:"产线质检是 EDS 主场：海量小文件、要查得快、要能追溯。先问量级和留存周期，再讲扩容、性能和统一管理。"},
+{t:"sc",d:3,q:"客户说：公有云那么便宜，为什么还要搞私有或混合？你怎么答？",o:["看数据合规和长期账：敏感核心放本地保可控，弹性业务上公有，长期满负荷自建有时更划算","公有云都是骗局","私有云一定更便宜","因为我们只卖私有云"],e:"不贬低对手，讲清边界：合规、数据主权、长期成本、网络延迟。帮客户算清账，比硬推一种形态更可信。"},
+{t:"mc",d:2,q:"客户预算紧张、存量设备闲置时，拜访第一步最该做什么？",o:["做资源评估，盘清闲置和瓶颈，用数据说话再谈方案","直接报新设备价格","请客户吃饭","等客户主动找你"],e:"评估是利旧打法的起点：没有盘点数据，省钱就是空话。盘出闲置，方案和预算自然就有了着落。"},
+{t:"mc",d:2,q:"安全合规要求高的客户，你的方案里哪组组合最完整？",o:["aSEC 内建防护加备份快照加隔离副本，防入侵、防误删、防勒索各有一手","只装杀毒软件","只做三副本","把网线拔掉最安全"],e:"安全是组合拳：内建防护挡攻击，备份快照能倒带，隔离副本防全灭。只靠一招，客户的安全部门过不了关。"},
+{t:"mc",d:1,q:"客户问扩容要不要停机，超融合和分布式存储共同的答法是？",o:["横向加节点在线扩容，业务不停，池子自动变大","必须停机一个周末","换更大的单机","扩容等于重买一套"],e:"横向扩展是分布式架构的共同红利：加机器变大，不停机、不换大柜子。这句话在超融合和 EDS 两个场景都能用。"},
+{t:"tf",d:2,q:"判断：课件上的性能和可用性数字，可以直接承诺给客户保证达到。",a:false,e:"错。课件数字是案例和测试口径，落到客户环境要评估和实测。把承诺变成验证，才是专业打法。"},
+{t:"tf",d:2,q:"判断：副本、备份、快照防的是不同风险，不能互相替代。",a:true,e:"对。副本防硬件坏，备份防误删和勒索，快照图快速倒带。三者搭配，数据保护才算完整。"},
+{t:"tf",d:1,q:"判断：客户已经做了虚拟化，就等于已经上了超融合。",a:false,e:"错。虚拟化只解决了计算切分，存储、网络、安全、备份统一管理才是超融合的完整拼图。"},
+{t:"mt",d:2,q:"把客户痛点和对应方案配对。",p:[["VMware 续费涨价","替 V 平滑迁移"],["旧服务器大量闲置","利旧盘活存量"],["质检图片海量存查难","EDS 分布式存储"],["怕勒索加密全盘","备份快照加隔离"]],e:"Boss 关的核心能力就是对号入座：听痛点，认处境，给方案。四个配对练熟，现场反应就快。"},
+{t:"mt",d:2,q:"把产品和它的定位配对。",p:[["aSV","计算虚拟化，管算"],["aSEC","安全内建，管安"],["EDS","分布式文件存储"],["aStor","块文件对象向量统一存储"]],e:"产品定位不能串台：aSV 和 aSEC 是超融合模块，EDS 是分布式文件存储，aStor 是统一存储底座。"},
+{t:"so",d:2,q:"把客户项目推进的顺序排对。",s:["摸清客户处境和痛点","做资源评估拿数据","方案试点验证效果","商务决策与交付"],e:"先懂客户，再拿数据，再验证，最后谈商务。顺序反了，一上来报价，客户只会拿你的价格去压别人。"},
+{t:"so",d:3,q:"把系统故障应急处置的顺序排对。",s:["先切换保业务可用","定位故障根因","恢复数据和配置","复盘并防止再发"],e:"应急第一原则是先保业务，后查原因。客户记住的是你多久让他恢复正常，不是你多快找到日志。"}
+]
+];
+EXTRA.forEach(function(list,i){ LEVELS[i].qs = LEVELS[i].qs.concat(list); });
+
+var BADGES = [
+{id:"first",name:"初露锋芒",desc:"通关任意一关",medal:"🌱"},
+{id:"perfect",name:"全对通关",desc:"一关 12 题全部答对",medal:"💯"},
+{id:"bossClean",name:"零失误 Boss",desc:"Boss 关不掉心通关",medal:"👑"},
+{id:"combo6",name:"连击大师",desc:"单关达成 6 连击",medal:"🔥"},
+{id:"lightning",name:"闪电手",desc:"单关 5 次拿到最高速答奖励",medal:"⚡"},
+{id:"reviveClear",name:"绝地复活",desc:"用复活卡后成功通关",medal:"💪"},
+{id:"retryClear",name:"错题终结者",desc:"错题重练全部答对",medal:"🎯"},
+{id:"allClear",name:"五关全通",desc:"五关全部通关",medal:"🏆"},
+{id:"fullStars",name:"满星收藏",desc:"集齐 15 颗星",medal:"⭐"}
+];
+var TYPE_LABEL = {mc:"选择题",tf:"判断题",mt:"配对题",so:"排序题",sc:"情景题"};
+var state = { unlocked:1, best:[0,0,0,0,0], stars:[0,0,0,0,0], badges:[] };
 var game = null;
+var toastTimer = null;
 function $(id){ return document.getElementById(id); }
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
 function starHtml(n){ var h=""; for(var i=0;i<3;i++){ h += i<n ? "★" : '<span class="off">★</span>'; } return h; }
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function showToast(text){
+  var t=$("toast"); t.textContent=text; t.classList.add("show");
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+function unlockBadge(id){
+  if(state.badges.indexOf(id)>=0) return;
+  state.badges.push(id);
+  var b=null; BADGES.forEach(function(x){ if(x.id===id) b=x; });
+  if(game) game.earned.push(b);
+  showToast("成就解锁 "+b.medal+" "+b.name);
+}
 function renderMap(){
   var total=0, cleared=0, stars=0, i;
   for(i=0;i<5;i++){ total+=state.best[i]; stars+=state.stars[i]; if(state.stars[i]>0) cleared++; }
   $("stat-total").textContent=total;
   $("stat-clear").textContent=cleared+" / 5";
   $("stat-stars").textContent=stars+" / 15";
+  $("badge-count").textContent="已解锁 "+state.badges.length+" / "+BADGES.length;
+  var bh="";
+  BADGES.forEach(function(b){
+    var got=state.badges.indexOf(b.id)>=0;
+    bh+='<div class="badge'+(got?" got":"")+'"><span class="medal">'+(got?b.medal:"🔒")+'</span> <b style="display:inline">'+esc(b.name)+'</b><br>'+esc(b.desc)+'</div>';
+  });
+  $("badge-grid").innerHTML=bh;
   var html="";
   LEVELS.forEach(function(lv,idx){
     var locked = idx >= state.unlocked;
     var tag = locked ? "通关上一关解锁" :
-      (state.stars[idx]>0 ? '<span class="stars">'+starHtml(state.stars[idx])+'</span><br>最高分 '+state.best[idx] : "10 题 · 3 颗心<br>点击开始");
+      (state.stars[idx]>0 ? '<span class="stars">'+starHtml(state.stars[idx])+'</span><br>最高分 '+state.best[idx] : "题库 "+lv.qs.length+" 题 · 抽 12 题<br>3 颗心 · 点击开始");
     html += '<button type="button" class="level" data-lv="'+idx+'" style="--lc:'+lv.color+'" '+(locked?"disabled":"")+'>'
       + '<span class="node">'+(locked?"锁":lv.icon)+'</span>'
       + '<span class="meta"><h2>'+esc(lv.name)+'</h2><p>'+esc(lv.sub)+'</p></span>'
@@ -265,130 +468,477 @@ function renderMap(){
     b.addEventListener("click",function(){ startLevel(parseInt(b.getAttribute("data-lv"),10)); });
   });
 }
-function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function norm(raw){
+  var type=raw.t||"mc";
+  var d={type:type, d:raw.d||2, q:raw.q, e:raw.e, raw:raw};
+  if(type==="mc"||type==="sc"){
+    var a=(typeof raw.a==="number")?raw.a:0;
+    d.opts=raw.o.slice(); d.answer=raw.o[a]; d.rightText=raw.o[a];
+  }else if(type==="tf"){
+    d.answer=!!raw.a; d.rightText=(raw.a?"对":"错")+"。"+raw.q;
+  }else if(type==="mt"){
+    d.pairs=raw.p; d.rightText=raw.p.map(function(p){return p[0]+" → "+p[1];}).join("；");
+  }else if(type==="so"){
+    d.steps=raw.s; d.rightText=raw.s.join(" → ");
+  }
+  return d;
+}
+function drawQuestions(lv){
+  var bank=lv.qs.map(norm);
+  var byType={mc:[],tf:[],mt:[],so:[],sc:[]};
+  bank.forEach(function(d){ byType[d.type].push(d); });
+  Object.keys(byType).forEach(function(k){ byType[k]=shuffle(byType[k]); });
+  var picked=[], used={};
+  ["tf","mt","so","sc"].forEach(function(k){
+    if(byType[k].length){ var d=byType[k].pop(); picked.push(d); used[d.q]=1; }
+  });
+  var rest=shuffle(bank.filter(function(d){ return !used[d.q]; }));
+  while(picked.length<12 && rest.length) picked.push(rest.pop());
+  picked.sort(function(x,y){ return (x.d+Math.random()*0.7)-(y.d+Math.random()*0.7); });
+  return picked;
+}
+function newGame(lvIdx, defs, mode){
+  return { lv:lvIdx, defs:defs, mode:mode, idx:0, hearts:3, score:0, combo:0, maxCombo:0,
+    correct:0, wrong:[], answered:false, hint:1, revive:1, usedRevive:false, fastCount:0,
+    earned:[], qStart:0, timerId:null, curOpts:[], matchSel:null, pairs:{}, rights:[], sortSel:[], pool:[] };
+}
 function startLevel(idx){
   var lv=LEVELS[idx];
-  game={ lv:idx, idx:0, hearts:3, score:0, combo:0, correct:0, wrong:[], answered:false, order:[] };
-  lv.qs.forEach(function(q){
-    var opts=q.o.map(function(t,i){ return {t:t, ok:i===q.a}; });
-    game.order.push({ q:q.q, e:q.e, opts:shuffle(opts), right:q.o[q.a] });
-  });
+  game=newGame(idx, drawQuestions(lv), "normal");
+  enterGame(lv.name);
+}
+function startRetry(){
+  var defs=game.wrong.map(function(d){ return norm(d.raw); });
+  var lvIdx=game.lv;
+  game=newGame(lvIdx, shuffle(defs), "retry");
+  enterGame("错题重练 · "+LEVELS[lvIdx].name);
+}
+function enterGame(title){
   $("screen-map").classList.add("hidden");
   $("screen-game").classList.remove("hidden");
   $("quiz").classList.remove("hidden");
   $("result").classList.add("hidden");
-  $("game-panel").style.setProperty("--lc",lv.color);
-  $("hud-level").textContent=lv.name;
+  $("game-panel").style.setProperty("--lc",LEVELS[game.lv].color);
+  $("hud-level").textContent=title;
   window.scrollTo(0,0);
   renderQ();
 }
+function speedBonus(type, sec){
+  var t=(type==="mt"||type==="so")?[20,35,55]:[8,15,25];
+  if(sec<=t[0]) return 50;
+  if(sec<=t[1]) return 30;
+  if(sec<=t[2]) return 15;
+  return 0;
+}
+function startTimer(){
+  stopTimer();
+  game.qStart=Date.now();
+  var el=$("q-timer");
+  function tick(){
+    var sec=(Date.now()-game.qStart)/1000;
+    var bonus=speedBonus(game.defs[game.idx].type, sec);
+    el.textContent="⏱ "+Math.floor(sec)+" 秒"+(bonus>0?" · 速答 +"+bonus:"");
+    el.className="timer"+(bonus>=50?"":(bonus>0?" mid":" low"));
+  }
+  tick();
+  game.timerId=setInterval(tick,250);
+}
+function stopTimer(){ if(game && game.timerId){ clearInterval(game.timerId); game.timerId=null; } }
 function renderHud(){
-  var h=""; for(var i=0;i<3;i++){ h += i<game.hearts ? "♥" : '<span class="lost">♥</span>'; }
+  var h="";
+  if(game.mode==="retry"){ h="练习模式"; $("hud-hearts").style.fontSize="14px"; }
+  else{
+    $("hud-hearts").style.fontSize="";
+    for(var i=0;i<3;i++){ h += i<game.hearts ? "♥" : '<span class="lost">♡</span>'; }
+  }
   $("hud-hearts").innerHTML=h;
   $("hud-score").textContent=game.score;
-  $("hud-combo").textContent = game.combo>=2 ? game.combo+" 连击中" : "";
-  $("hud-bar").style.width = (game.idx/10*100)+"%";
+  $("hud-combo").textContent = game.combo>=2 ? "🔥 "+game.combo+" 连击中" : "";
+  $("hud-bar").style.width = (game.idx/game.defs.length*100)+"%";
+  var hb=$("btn-hint"), rb=$("btn-revive");
+  hb.textContent="💡 提示卡 × "+game.hint;
+  hb.disabled = game.hint<=0 || game.answered;
+  rb.textContent="❤️ 复活卡 × "+game.revive;
+  rb.disabled = game.mode!=="normal" || game.revive<=0 || game.hearts>=3;
 }
 function renderQ(){
   game.answered=false;
-  var cur=game.order[game.idx];
+  game.matchSel=null; game.pairs={}; game.sortSel=[];
+  var cur=game.defs[game.idx];
   renderHud();
-  $("q-num").textContent="第 "+(game.idx+1)+" / 10 题";
-  $("q-text").textContent=cur.q;
-  var keys=["A","B","C","D"], html="";
-  cur.opts.forEach(function(o,i){
-    html+='<button type="button" class="opt" data-i="'+i+'"><span class="key">'+keys[i]+'</span><span>'+esc(o.t)+'</span></button>';
-  });
-  $("q-opts").innerHTML=html;
+  $("q-num").textContent="第 "+(game.idx+1)+" / "+game.defs.length+" 题";
+  $("q-type").textContent=TYPE_LABEL[cur.type];
   var ex=$("q-explain"); ex.className="explain"; ex.innerHTML="";
   $("btn-next").classList.add("hidden");
+  var box=$("q-opts"), qEl=$("q-text");
+  if(cur.type==="mc"){
+    qEl.textContent=cur.q;
+    game.curOpts=shuffle(cur.opts);
+    box.innerHTML='<div class="opts">'+game.curOpts.map(function(t,i){
+      return '<button type="button" class="opt" data-i="'+i+'"><span class="key">'+"ABCD"[i]+'</span><span>'+esc(t)+'</span></button>';
+    }).join("")+'</div>';
+    bindOpts();
+  }else if(cur.type==="sc"){
+    qEl.textContent="客户现场，你怎么接？";
+    game.curOpts=shuffle(cur.opts);
+    box.innerHTML='<div class="quote"><b>客户说：</b>'+esc(cur.q.replace(/^客户说：/,""))+'</div><div class="opts">'
+      +game.curOpts.map(function(t,i){
+        return '<button type="button" class="opt" data-i="'+i+'"><span class="key">'+"ABCD"[i]+'</span><span>'+esc(t)+'</span></button>';
+      }).join("")+'</div>';
+    bindOpts();
+  }else if(cur.type==="tf"){
+    qEl.textContent=cur.q;
+    box.innerHTML='<div class="tfgrid">'
+      +'<button type="button" class="tfbtn" data-v="1">⭕ 对<small>这句话成立</small></button>'
+      +'<button type="button" class="tfbtn" data-v="0">❌ 错<small>这句话不成立</small></button></div>';
+    Array.prototype.forEach.call(box.querySelectorAll(".tfbtn"),function(b){
+      b.addEventListener("click",function(){ answerTF(b.getAttribute("data-v")==="1"); });
+    });
+  }else if(cur.type==="mt"){
+    qEl.textContent=cur.q+" 点左边一项，再点右边对应项完成配对，配错可点左边取消。";
+    game.rights=shuffle(cur.pairs.map(function(p){ return p[1]; }));
+    renderMatch(false);
+  }else if(cur.type==="so"){
+    qEl.textContent=cur.q+" 按顺序点选下面的卡片排好，点已排好的可撤回。";
+    game.pool=shuffle(cur.steps);
+    renderSort(false);
+  }
+  startTimer();
+}
+function bindOpts(){
   Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
-    b.addEventListener("click",function(){ answer(parseInt(b.getAttribute("data-i"),10)); });
+    b.addEventListener("click",function(){ answerChoice(parseInt(b.getAttribute("data-i"),10)); });
   });
 }
-function answer(i){
+function answerChoice(i){
   if(game.answered) return;
-  game.answered=true;
-  var cur=game.order[game.idx], picked=cur.opts[i], ok=picked.ok;
+  var cur=game.defs[game.idx];
+  var picked=game.curOpts[i], ok=(picked===cur.answer);
   var btns=document.querySelectorAll(".opt");
-  cur.opts.forEach(function(o,j){
+  game.curOpts.forEach(function(t,j){
     btns[j].disabled=true;
-    if(o.ok) btns[j].classList.add("right");
+    if(t===cur.answer) btns[j].classList.add("right");
     else if(j===i) btns[j].classList.add("wrong");
   });
-  var gain=0;
+  finishAnswer(ok);
+}
+function answerTF(v){
+  if(game.answered) return;
+  var cur=game.defs[game.idx], ok=(v===cur.answer);
+  Array.prototype.forEach.call(document.querySelectorAll(".tfbtn"),function(b){
+    b.disabled=true;
+    var bv=b.getAttribute("data-v")==="1";
+    if(bv===cur.answer) b.classList.add("right");
+    else if(bv===v) b.classList.add("wrong");
+  });
+  finishAnswer(ok);
+}
+function renderMatch(done){
+  var cur=game.defs[game.idx], box=$("q-opts");
+  var usedRights={};
+  Object.keys(game.pairs).forEach(function(k){ usedRights[game.pairs[k]]=1; });
+  var left=cur.pairs.map(function(p,i){
+    var paired=game.pairs[i];
+    var cls="mbtn"+(game.matchSel===i?" sel":"")+(paired?" paired":"");
+    if(done) cls+=" "+(paired===p[1]?"right":"wrong");
+    return '<button type="button" class="'+cls+'" data-left="'+i+'" '+(done?"disabled":"")+'>'+esc(p[0])
+      +(paired?'<span class="pairto">→ '+esc(paired)+'</span>':"")+'</button>';
+  }).join("");
+  var right=game.rights.map(function(t){
+    var cls="mbtn"+(usedRights[t]?" used":"");
+    return '<button type="button" class="'+cls+'" data-right="'+esc(t)+'" '+(done||usedRights[t]?"disabled":"")+'>'+esc(t)+'</button>';
+  }).join("");
+  var allPaired=Object.keys(game.pairs).length===cur.pairs.length;
+  box.innerHTML='<div class="matchgrid"><div class="matchcol"><h4>左边</h4>'+left+'</div>'
+    +'<div class="matchcol"><h4>右边</h4>'+right+'</div></div>'
+    +(done?"":'<div class="submitrow"><button type="button" class="btn" id="btn-submit" '+(allPaired?"":"disabled")+'>提交配对</button>'
+      +'<span class="hinttext">已配 '+Object.keys(game.pairs).length+" / "+cur.pairs.length+'</span></div>');
+  if(done) return;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-left]"),function(b){
+    b.addEventListener("click",function(){
+      var i=parseInt(b.getAttribute("data-left"),10);
+      if(game.pairs[i]){ delete game.pairs[i]; game.matchSel=null; }
+      else game.matchSel=(game.matchSel===i?null:i);
+      renderMatch(false);
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-right]"),function(b){
+    b.addEventListener("click",function(){
+      if(game.matchSel===null){ showToast("先点左边一项，再点右边配对"); return; }
+      game.pairs[game.matchSel]=b.getAttribute("data-right");
+      game.matchSel=null;
+      renderMatch(false);
+    });
+  });
+  var sb=$("btn-submit");
+  if(sb) sb.addEventListener("click",function(){
+    if(game.answered) return;
+    var ok=cur.pairs.every(function(p,i){ return game.pairs[i]===p[1]; });
+    renderMatch(true);
+    finishAnswer(ok);
+  });
+}
+function renderSort(done){
+  var cur=game.defs[game.idx], box=$("q-opts");
+  var slots=cur.steps.map(function(_,i){
+    var v=game.sortSel[i];
+    var cls="slot"+(v?" filled":"");
+    if(done) cls+=" "+(v===cur.steps[i]?"right":"wrong");
+    if(v) return '<button type="button" class="'+cls+'" data-slot="'+i+'" '+(done?"disabled":"")+'><span class="no">'+(i+1)+'</span><span>'+esc(v)+'</span></button>';
+    return '<div class="'+cls+'"><span class="no">'+(i+1)+'</span><span>点下面卡片填到这里</span></div>';
+  }).join("");
+  var pool=game.pool.map(function(t){
+    var used=game.sortSel.indexOf(t)>=0;
+    return '<button type="button" class="chip" data-chip="'+esc(t)+'" '+(done||used?"disabled":"")+'>'+esc(t)+'</button>';
+  }).join("");
+  var full=game.sortSel.length===cur.steps.length;
+  box.innerHTML='<div class="sortslots">'+slots+'</div><div class="sortpool">'+pool+'</div>'
+    +(done?"":'<div class="submitrow"><button type="button" class="btn" id="btn-submit" '+(full?"":"disabled")+'>提交排序</button>'
+      +'<button type="button" class="btn ghost" id="btn-reset">清空重排</button></div>');
+  if(done) return;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-chip]"),function(b){
+    b.addEventListener("click",function(){
+      game.sortSel.push(b.getAttribute("data-chip"));
+      renderSort(false);
+    });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-slot]"),function(b){
+    b.addEventListener("click",function(){
+      game.sortSel.splice(parseInt(b.getAttribute("data-slot"),10),1);
+      renderSort(false);
+    });
+  });
+  $("btn-reset").addEventListener("click",function(){ game.sortSel=[]; renderSort(false); });
+  var sb=$("btn-submit");
+  if(sb) sb.addEventListener("click",function(){
+    if(game.answered) return;
+    var ok=cur.steps.every(function(s,i){ return game.sortSel[i]===s; });
+    renderSort(true);
+    finishAnswer(ok);
+  });
+}
+function confettiBurst(){
+  var panel=$("game-panel"), colors=["#f5a623","#2f80ed","#0e9f6e","#d63a5c","#7c5cd6"];
+  for(var i=0;i<26;i++){
+    var s=document.createElement("span");
+    s.className="confetti";
+    s.style.left=(Math.random()*96)+"%";
+    s.style.background=colors[i%colors.length];
+    s.style.animationDelay=(Math.random()*0.25)+"s";
+    panel.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },1600); })(s);
+  }
+}
+function comboBanner(n){
+  var panel=$("game-panel");
+  var old=panel.querySelector(".combo-banner"); if(old) old.remove();
+  var d=document.createElement("div");
+  d.className="combo-banner";
+  d.textContent="🔥 "+n+" 连击";
+  panel.appendChild(d);
+  setTimeout(function(){ d.remove(); },1150);
+}
+function finishAnswer(ok){
+  game.answered=true;
+  stopTimer();
+  var cur=game.defs[game.idx];
+  var sec=(Date.now()-game.qStart)/1000;
+  var gain=0, comboBonus=0, spd=0;
   if(ok){
     game.combo++; game.correct++;
-    gain=100+(game.combo-1)*20;
+    if(game.combo>game.maxCombo) game.maxCombo=game.combo;
+    comboBonus=Math.min((game.combo-1)*20,100);
+    spd=speedBonus(cur.type,sec);
+    if(spd>=50) game.fastCount++;
+    gain=100+comboBonus+spd;
     game.score+=gain;
     var f=document.createElement("span"); f.className="float"; f.textContent="+"+gain;
     document.querySelector(".scorebox").appendChild(f);
     setTimeout(function(){ f.remove(); },950);
+    if(game.combo>=3){ comboBanner(game.combo); confettiBurst(); }
+    if(game.maxCombo>=6) unlockBadge("combo6");
+    if(game.fastCount>=5) unlockBadge("lightning");
   }else{
-    game.combo=0; game.hearts--;
-    game.wrong.push({q:cur.q, right:cur.right, e:cur.e});
+    game.combo=0;
+    if(game.mode==="normal") game.hearts--;
+    game.wrong.push(cur);
   }
   renderHud();
-  $("hud-bar").style.width=((game.idx+1)/10*100)+"%";
+  $("hud-bar").style.width=((game.idx+1)/game.defs.length*100)+"%";
   var ex=$("q-explain");
   ex.className="explain show "+(ok?"ok":"no");
-  ex.innerHTML="<h3>"+(ok?("答对了，+"+gain+" 分"+(game.combo>=2?"，"+game.combo+" 连击":"")):"答错了，扣一颗心")+"</h3><p>"+esc(cur.e)+"</p>";
+  var title;
+  if(ok){
+    title="答对了，+"+gain+" 分（基础 100"+(comboBonus?" + 连击 "+comboBonus:"")+(spd?" + 速答 "+spd:"")+"）";
+  }else if(game.mode==="retry"){
+    title="答错了，记住正确答案";
+  }else{
+    title="答错了，扣一颗心";
+  }
+  var extra="";
+  if(!ok && (cur.type==="mt"||cur.type==="so")){
+    extra="<p style='margin-top:8px'><b>正确"+(cur.type==="mt"?"配对":"顺序")+"：</b>"+esc(cur.rightText)+"</p>";
+  }
+  var reviveHtml="";
+  if(game.mode==="normal" && game.hearts<=0 && game.revive>0){
+    reviveHtml='<button type="button" class="btn revivebtn" id="btn-revive-now">❤️ 用复活卡继续（恢复 1 颗心）</button>';
+  }
+  ex.innerHTML="<h3>"+title+"</h3><p>"+esc(cur.e)+"</p>"+extra+reviveHtml;
+  var rn=$("btn-revive-now");
+  if(rn) rn.addEventListener("click",useRevive);
   var next=$("btn-next");
-  next.textContent = game.hearts<=0 ? "看结果" : (game.idx>=9 ? "看结果" : "下一题");
+  var last=game.idx>=game.defs.length-1;
+  if(game.mode==="normal" && game.hearts<=0) next.textContent=game.revive>0?"放弃本关":"看结果";
+  else next.textContent=last?"看结果":"下一题";
   next.classList.remove("hidden");
   next.focus({preventScroll:true});
 }
+function useRevive(){
+  if(!game || game.mode!=="normal" || game.revive<=0 || game.hearts>=3) return;
+  game.revive--; game.hearts=Math.min(3,game.hearts+1); game.usedRevive=true;
+  showToast("复活成功，恢复 1 颗心，继续闯关");
+  var rn=$("btn-revive-now"); if(rn) rn.remove();
+  if(game.answered){
+    var last=game.idx>=game.defs.length-1;
+    $("btn-next").textContent=last?"看结果":"下一题";
+  }
+  renderHud();
+}
+function useHint(){
+  if(!game || game.answered || game.hint<=0) return;
+  var cur=game.defs[game.idx];
+  if(cur.type==="mc"||cur.type==="sc"){
+    var btns=document.querySelectorAll(".opt"), cands=[];
+    game.curOpts.forEach(function(t,j){
+      if(t!==cur.answer && !btns[j].classList.contains("eliminated")) cands.push(j);
+    });
+    if(!cands.length) return;
+    var j=cands[Math.floor(Math.random()*cands.length)];
+    btns[j].classList.add("eliminated"); btns[j].disabled=true;
+    game.hint--; showToast("提示卡已排除一个错误选项");
+  }else if(cur.type==="tf"){
+    showToast("判断题只有两个选项，提示卡留给其他题型");
+    return;
+  }else if(cur.type==="mt"){
+    var done=false;
+    cur.pairs.forEach(function(p,i){
+      if(done) return;
+      if(game.pairs[i]!==p[1]){
+        Object.keys(game.pairs).forEach(function(k){ if(game.pairs[k]===p[1]) delete game.pairs[k]; });
+        game.pairs[i]=p[1]; done=true;
+      }
+    });
+    if(!done) return;
+    game.hint--; game.matchSel=null; renderMatch(false);
+    showToast("提示卡已帮你配好一对");
+  }else if(cur.type==="so"){
+    var i=0;
+    while(i<game.sortSel.length && game.sortSel[i]===cur.steps[i]) i++;
+    if(i>=cur.steps.length) return;
+    game.sortSel=cur.steps.slice(0,i+1);
+    game.hint--; renderSort(false);
+    showToast("提示卡已排好下一步");
+  }
+  renderHud();
+}
+function earnedHtml(){
+  if(!game.earned.length) return "";
+  var h='<div class="earned">';
+  game.earned.forEach(function(b){
+    h+='<div class="badge got"><span class="medal">'+b.medal+'</span> <b style="display:inline">'+esc(b.name)+'</b><br>'+esc(b.desc)+'</div>';
+  });
+  return h+"</div>";
+}
 function finish(){
-  var passed = game.hearts>0 && game.idx>=9;
-  var lv=LEVELS[game.lv];
-  var stars = passed ? (game.correct>=10?3:(game.correct>=8?2:1)) : 0;
+  stopTimer();
+  var total=game.defs.length;
+  if(game.mode==="retry"){
+    var allOk=game.wrong.length===0;
+    if(allOk) unlockBadge("retryClear");
+    $("quiz").classList.add("hidden");
+    var r=$("result"); r.classList.remove("hidden");
+    var html='<div class="big">'+(allOk?"错题全部拿下":"还有 "+game.wrong.length+" 题没拿下")+'</div>'
+      +"<p>"+(allOk?"刚才错的题现在全对了，这才叫真懂。回地图继续下一关吧。":"答对 "+game.correct+" / "+total+"，剩下的再练一轮，解析多看一遍。")+"</p>"
+      +earnedHtml()
+      +'<div class="row" style="justify-content:center">'
+      +(allOk?"":'<button type="button" class="btn" id="btn-retrywrong">再练剩余错题（'+game.wrong.length+'）</button>')
+      +'<button type="button" class="btn '+(allOk?"":"ghost")+'" id="btn-map">回地图</button></div>';
+    if(game.wrong.length){
+      html+='<div class="review"><h3>还没拿下的题</h3>';
+      game.wrong.forEach(function(w){
+        html+='<div class="item"><b>'+esc(w.q)+'</b><span class="ans">正确答案：'+esc(w.rightText)+'</span><br>'+esc(w.e)+'</div>';
+      });
+      html+="</div>";
+    }
+    r.innerHTML=html;
+    var rw=$("btn-retrywrong"); if(rw) rw.addEventListener("click",startRetry);
+    $("btn-map").addEventListener("click",backToMap);
+    window.scrollTo(0,0);
+    return;
+  }
+  var passed=game.hearts>0 && game.idx>=total-1;
+  var stars=passed?(game.correct>=total?3:(game.correct>=10?2:1)):0;
   if(passed){
     if(game.score>state.best[game.lv]) state.best[game.lv]=game.score;
     if(stars>state.stars[game.lv]) state.stars[game.lv]=stars;
     if(game.lv+2>state.unlocked && game.lv+1<5) state.unlocked=game.lv+2;
     if(game.lv===4) state.unlocked=5;
+    unlockBadge("first");
+    if(game.correct>=total) unlockBadge("perfect");
+    if(game.lv===4 && game.hearts>=3) unlockBadge("bossClean");
+    if(game.usedRevive) unlockBadge("reviveClear");
+    if(state.stars.every(function(s){ return s>0; })) unlockBadge("allClear");
+    if(state.stars.reduce(function(a,b){ return a+b; },0)>=15) unlockBadge("fullStars");
   }
   $("quiz").classList.add("hidden");
-  var r=$("result"); r.classList.remove("hidden");
+  var r2=$("result"); r2.classList.remove("hidden");
   var title, sub;
-  if(passed && game.lv===4){ title="全通关，你出师了"; sub="五关全部拿下。云、网络、超融合、EDS 加客户场景，知识已经串成一条线。刷满 15 星可以再战。"; }
-  else if(passed){ title="通关成功"; sub="答对 "+game.correct+" / 10，得分 "+game.score+"。下一关已经解锁。"; }
-  else { title="心用完了"; sub="答对 "+game.correct+" 题就倒下了。看完下面的错题解析，再来一次，题目选项顺序会变。"; }
-  var html='<div class="big">'+title+'</div>'
-    + (passed?'<div class="stars">'+starHtml(stars)+'</div>':"")
-    + "<p>"+sub+"</p>"
-    + '<div class="row" style="justify-content:center">'
-    + (passed && game.lv<4 ? '<button type="button" class="btn" id="btn-nextlv">进入下一关</button>' : "")
-    + '<button type="button" class="btn '+(passed&&game.lv<4?"ghost":"")+'" id="btn-retry">再打一次本关</button>'
-    + '<button type="button" class="btn ghost" id="btn-map">回地图</button></div>';
+  if(passed && game.lv===4){ title="全通关，你出师了"; sub="五关全部拿下，答对 "+game.correct+" / "+total+"，得分 "+game.score+"，最高 "+game.maxCombo+" 连击。刷满星、集徽章可以再战。"; }
+  else if(passed){ title="通关成功"; sub="答对 "+game.correct+" / "+total+"，得分 "+game.score+"，最高 "+game.maxCombo+" 连击。下一关已经解锁。"; }
+  else { title="心用完了"; sub="答对 "+game.correct+" 题就倒下了。先把错题重练拿下，再重新挑战本关，每局抽题和选项顺序都不同。"; }
+  var html2='<div class="big">'+title+'</div>'
+    +(passed?'<div class="stars">'+starHtml(stars)+'</div>':"")
+    +"<p>"+sub+"</p>"
+    +earnedHtml()
+    +'<div class="row" style="justify-content:center">'
+    +(passed && game.lv<4 ? '<button type="button" class="btn" id="btn-nextlv">进入下一关</button>' : "")
+    +(game.wrong.length?'<button type="button" class="btn '+(passed&&game.lv<4?"ghost":"")+'" id="btn-retrywrong">错题重练（'+game.wrong.length+' 题）</button>':"")
+    +'<button type="button" class="btn ghost" id="btn-retry">再打一次本关</button>'
+    +'<button type="button" class="btn ghost" id="btn-map">回地图</button></div>';
   if(game.wrong.length){
-    html+='<div class="review"><h3>错题回顾（'+game.wrong.length+' 题）</h3>';
+    html2+='<div class="review"><h3>错题回顾（'+game.wrong.length+' 题）</h3>';
     game.wrong.forEach(function(w){
-      html+='<div class="item"><b>'+esc(w.q)+'</b><span class="ans">正确答案：'+esc(w.right)+'</span><br>'+esc(w.e)+'</div>';
+      html2+='<div class="item"><b>'+esc(w.q)+'</b><span class="ans">正确答案：'+esc(w.rightText)+'</span><br>'+esc(w.e)+'</div>';
     });
-    html+="</div>";
+    html2+="</div>";
   }
-  r.innerHTML=html;
+  r2.innerHTML=html2;
+  if(passed) confettiBurst();
   var nl=$("btn-nextlv"); if(nl) nl.addEventListener("click",function(){ startLevel(game.lv+1); });
+  var rw2=$("btn-retrywrong"); if(rw2) rw2.addEventListener("click",startRetry);
   $("btn-retry").addEventListener("click",function(){ startLevel(game.lv); });
   $("btn-map").addEventListener("click",backToMap);
   renderHud();
   window.scrollTo(0,0);
 }
 function backToMap(){
+  stopTimer();
   $("screen-game").classList.add("hidden");
   $("screen-map").classList.remove("hidden");
   renderMap();
   window.scrollTo(0,0);
 }
 $("btn-next").addEventListener("click",function(){
-  if(game.hearts<=0 || game.idx>=9){ game.idx=Math.max(game.idx, game.hearts>0?9:game.idx); finish(); }
+  if(game.mode==="normal" && game.hearts<=0){ finish(); }
+  else if(game.idx>=game.defs.length-1){ finish(); }
   else { game.idx++; renderQ(); window.scrollTo(0,0); }
 });
 $("btn-quit").addEventListener("click",backToMap);
+$("btn-hint").addEventListener("click",useHint);
+$("btn-revive").addEventListener("click",useRevive);
 function makeCode(){
-  var raw=state.unlocked+"|"+state.best.join(",")+"|"+state.stars.join(",");
-  return "GAME1-"+btoa(raw).replace(/=+$/,"");
+  var raw=state.unlocked+"|"+state.best.join(",")+"|"+state.stars.join(",")+"|"+state.badges.join(".");
+  return "GAME2-"+btoa(raw).replace(/=+$/,"");
 }
 $("btn-copy").addEventListener("click",function(){
   var code=makeCode(), msg=$("code-msg");
@@ -400,15 +950,23 @@ $("btn-copy").addEventListener("click",function(){
 $("btn-restore").addEventListener("click",function(){
   var v=$("code-input").value.trim(), msg=$("code-msg");
   try{
-    if(v.indexOf("GAME1-")!==0) throw new Error("bad");
+    var ver=0;
+    if(v.indexOf("GAME2-")===0) ver=2;
+    else if(v.indexOf("GAME1-")===0) ver=1;
+    else throw new Error("bad");
     var raw=atob(v.slice(6)), parts=raw.split("|");
     var unlocked=parseInt(parts[0],10);
     var best=parts[1].split(",").map(function(x){return parseInt(x,10)||0;});
     var stars=parts[2].split(",").map(function(x){return Math.min(3,parseInt(x,10)||0);});
+    var badges=[];
+    if(ver===2 && parts[3]){
+      var valid={}; BADGES.forEach(function(b){ valid[b.id]=1; });
+      badges=parts[3].split(".").filter(function(id){ return valid[id]; });
+    }
     if(!(unlocked>=1&&unlocked<=5)||best.length!==5||stars.length!==5) throw new Error("bad");
-    state={unlocked:unlocked,best:best,stars:stars};
+    state={unlocked:unlocked,best:best,stars:stars,badges:badges};
     renderMap();
-    msg.textContent="恢复成功，解锁到第 "+unlocked+" 关。";
+    msg.textContent="恢复成功，解锁到第 "+unlocked+" 关"+(badges.length?"，徽章 "+badges.length+" 枚":"")+"。";
   }catch(err){ msg.textContent="这串进度码不对，检查一下有没有复制完整。"; }
 });
 renderMap();
