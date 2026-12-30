@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>学习通关大冒险</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eef6; --bg2:#dfe8f5; --card:#ffffff; --ink:#17233b; --muted:#5b6b86;
+  --line:#d3ddef; --accent:#2563eb; --accent-ink:#ffffff; --good:#0e9f6e; --good-bg:#e2f6ec;
+  --bad:#e0483e; --bad-bg:#fdecea; --gold:#f5a623; --heart:#f04d6d; --shadow:0 10px 28px rgba(23,45,90,.13);
+  --c1:#2f80ed; --c2:#0e9f8a; --c3:#7c5cd6; --c4:#e07b24; --c5:#d63a5c;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1524; --bg2:#131d33; --card:#1a2438; --ink:#edf2fb; --muted:#9fb0cc;
+    --line:#2c3a57; --accent:#4d84f5; --good-bg:#123528; --bad-bg:#3d1d1d; --shadow:0 10px 28px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans SC",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(560px 320px at 12% -60px, color-mix(in srgb,var(--c1) 22%, transparent), transparent 70%),
+    radial-gradient(560px 340px at 92% 0, color-mix(in srgb,var(--c5) 16%, transparent), transparent 70%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100dvh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font:inherit;cursor:pointer;min-height:44px}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 56px}
+h1{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;font-size:clamp(30px,6vw,44px);margin:6px 0 4px;letter-spacing:.02em}
+.lede{color:var(--muted);margin:0 0 18px;line-height:1.65;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;box-shadow:var(--shadow);min-width:118px}
+.stat b{display:block;font-size:22px;line-height:1.15}
+.stat span{color:var(--muted);font-size:12.5px}
+.map{position:relative;display:flex;flex-direction:column;gap:14px}
+.level{display:flex;gap:16px;align-items:center;text-align:left;width:100%;background:var(--card);
+  border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;color:var(--ink);box-shadow:var(--shadow);
+  transition:transform .15s ease,border-color .15s ease}
+.level:not(:disabled):hover{transform:translateY(-2px);border-color:var(--lc)}
+.level:disabled{opacity:.55;cursor:not-allowed}
+.node{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:var(--lc);color:#fff;font-family:"ZCOOL KuaiLe",sans-serif;font-size:26px;
+  box-shadow:0 6px 0 color-mix(in srgb,var(--lc) 55%, #000);position:relative}
+.level:disabled .node{background:var(--muted);box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.level .meta{flex:1;min-width:0}
+.level h2{margin:0 0 3px;font-size:19px}
+.level p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55}
+.level .tag{flex:0 0 auto;text-align:right;font-size:13px;color:var(--muted);line-height:1.6}
+.stars{color:var(--gold);font-size:17px;letter-spacing:2px}
+.stars .off{color:var(--line)}
+@media(max-width:560px){
+  .level{flex-wrap:wrap;padding:15px 16px}
+  .node{width:54px;height:54px;font-size:22px}
+  .level .tag{width:100%;text-align:left;padding-left:70px;margin-top:-6px}
+  .stat{flex:1 1 30%;min-width:96px;padding:10px 13px}
+}
+@media(min-width:720px){
+  .map{gap:18px}
+  .level{width:76%}
+  .level:nth-child(even){align-self:flex-end}
+}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:20px}
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hud .lvname{font-family:"ZCOOL KuaiLe",sans-serif;font-size:21px}
+.hearts{font-size:21px;letter-spacing:3px;color:var(--heart)}
+.hearts .lost{color:var(--line)}
+.scorebox{margin-left:auto;text-align:right;position:relative}
+.scorebox b{font-size:23px}
+.scorebox span{display:block;color:var(--muted);font-size:12px}
+.combo{color:var(--gold);font-weight:900;font-size:14px;min-height:20px}
+.float{position:absolute;right:0;top:-6px;color:var(--good);font-weight:900;animation:rise .9s ease forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-34px);opacity:0}}
+.bar{height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lc,var(--accent)),color-mix(in srgb,var(--lc,var(--accent)) 55%,#fff));border-radius:99px;transition:width .35s ease}
+.qnum{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.06em}
+.qtext{font-size:clamp(18px,3.4vw,22px);font-weight:700;line-height:1.6;margin:6px 0 18px}
+.opts{display:grid;gap:11px}
+@media(min-width:720px){.opts{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);
+  border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;color:var(--ink);line-height:1.6;font-size:15.5px;
+  transition:border-color .12s ease,background .12s ease,transform .12s ease}
+.opt:not(:disabled):hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .key{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px}
+.opt.right{background:var(--good-bg);border-color:var(--good)}
+.opt.right .key{background:var(--good);color:#fff;border-color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);animation:shake .35s ease}
+.opt.wrong .key{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt:disabled{cursor:default;opacity:.92}
+@keyframes shake{25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.explain{margin-top:18px;border-radius:16px;padding:16px 18px;line-height:1.75;font-size:15px;display:none}
+.explain.show{display:block;animation:pop .25s ease}
+.explain.ok{background:var(--good-bg)}
+.explain.no{background:var(--bad-bg)}
+.explain h3{margin:0 0 6px;font-size:16.5px}
+.explain p{margin:0}
+@keyframes pop{from{transform:scale(.98)}}
+.row{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:900;font-size:15.5px;background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 55%,#000);transition:transform .1s ease}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.result{text-align:center;padding:8px 4px}
+.result .big{font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(30px,6vw,42px);margin:4px 0}
+.result .stars{font-size:34px}
+.result p{color:var(--muted);line-height:1.7}
+.review{text-align:left;margin-top:20px}
+.review h3{margin:0 0 10px}
+.review .item{border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px;line-height:1.7;font-size:14.5px}
+.review .item b{display:block;margin-bottom:3px}
+.review .ans{color:var(--good);font-weight:700}
+.codebox{margin-top:22px;background:var(--card);border:1.5px dashed var(--line);border-radius:18px;padding:16px 18px}
+.codebox h3{margin:0 0 6px;font-size:16px}
+.codebox p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.65}
+.codebox .row{margin-top:0;align-items:stretch}
+.codebox input{flex:1;min-width:180px;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;
+  font:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.msg{font-size:13.5px;margin-top:10px;min-height:19px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="screen-map">
+    <h1>学习通关大冒险</h1>
+    <p class="lede">五关走完你的四份笔记：云计算、网络、超融合、EDS 存储，最后是综合 Boss 关，全是客户现场会遇到的判断题。每关 10 题，3 颗心，连对有连击加分，答错立刻讲清错在哪。</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-total">0</b><span>总分（各关最高分之和）</span></div>
+      <div class="stat"><b id="stat-clear">0 / 5</b><span>已通关</span></div>
+      <div class="stat"><b id="stat-stars">0 / 15</b><span>星星</span></div>
+    </div>
+    <div class="map" id="map"></div>
+    <div class="codebox">
+      <h3>保存进度</h3>
+      <p>进度只在这次打开期间保留。想下次接着玩，复制一串进度码存到备忘录，下次粘贴回来恢复解锁和最高分。</p>
+      <div class="row">
+        <button class="btn ghost" id="btn-copy" type="button">复制进度码</button>
+        <input id="code-input" type="text" placeholder="粘贴进度码恢复" autocomplete="off">
+        <button class="btn" id="btn-restore" type="button">恢复</button>
+      </div>
+      <div class="msg" id="code-msg" role="status"></div>
+    </div>
+  </section>
+
+  <section id="screen-game" class="hidden">
+    <div class="panel" id="game-panel">
+      <div class="hud">
+        <span class="lvname" id="hud-level"></span>
+        <span class="hearts" id="hud-hearts" aria-label="剩余生命"></span>
+        <div class="scorebox">
+          <b id="hud-score">0</b><span>本关得分</span>
+          <div class="combo" id="hud-combo"></div>
+        </div>
+      </div>
+      <div class="bar"><i id="hud-bar"></i></div>
+      <div id="quiz">
+        <div class="qnum" id="q-num"></div>
+        <div class="qtext" id="q-text"></div>
+        <div class="opts" id="q-opts"></div>
+        <div class="explain" id="q-explain"></div>
+        <div class="row">
+          <button class="btn hidden" id="btn-next" type="button">下一题</button>
+          <button class="btn ghost" id="btn-quit" type="button">回地图</button>
+        </div>
+      </div>
+      <div id="result" class="result hidden"></div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+var LEVELS = [
+{ name:"第 1 关 · 云计算基础", sub:"IaaS、PaaS、SaaS，虚拟化与容器，三种存储", color:"var(--c1)", icon:"云", qs:[
+{q:"你在浏览器里打开在线文档，登录就能写，什么都不用装、不用维护服务器。这属于哪种服务？",o:["IaaS，租的是服务器和硬盘","PaaS，租的是开发运行平台","SaaS，直接用现成的软件","私有云，自己机房里的云"],a:2,e:"SaaS 就是软件即服务，像去餐厅吃现成的菜，你只管吃。在线文档、邮箱、企业微信都算。IaaS 是租厨房自己做，PaaS 是租半成品厨房加调料台，你只带菜谱和食材。"},
+{q:"客户租了云服务器（IaaS），下面哪件事还是客户自己负责的？",o:["机房的电和空调","物理服务器坏了换新","操作系统打补丁、装应用、管数据","虚拟化软件的维护"],a:2,e:"IaaS 像租毛坯房：房子结构房东管，装修和住进去的安全你自己管。云厂商管硬件和虚拟化层，操作系统往上全是你的。以为上了云就什么都不用管，是最常见的误会。"},
+{q:"开发团队说：我们只想写代码，运行环境、数据库、扩容都别让我们操心。最适合哪种？",o:["IaaS，自己装一切","PaaS，平台托管运行环境","SaaS，买现成软件","买物理服务器放办公室"],a:1,e:"PaaS 是精装厨房：灶台冰箱调料都备好，你只负责做菜（写代码）。它和 IaaS 的区别是管得更多，和 SaaS 的区别是软件还是你自己写的，不是现成的。"},
+{q:"虚拟机和容器最核心的区别是什么？",o:["容器不能跑在云上","虚拟机每台带完整操作系统，容器共享宿主机的操作系统内核","容器比虚拟机隔离更强","虚拟机启动比容器快"],a:1,e:"虚拟机像独栋别墅，每户自带水电系统，隔离强但占地大、启动慢。容器像公寓单间，共用大楼的水电（内核），轻、快、省资源，但隔离弱一档。说容器隔离更强正好说反了。"},
+{q:"Hypervisor 是干什么的？",o:["给虚拟机做备份的软件","把一台物理机的 CPU、内存切分给多台虚拟机，并让它们互不干扰的调度员","连接云和本地机房的专线","监控网络流量的防火墙"],a:1,e:"Hypervisor 是虚拟化的地基，相当于大户型的物业：决定每户分多少水电、谁也不能闯进别人家。VMware 的 ESXi、深信服 aSV 干的都是这个活。它不管备份，也不是网络设备。"},
+{q:"公有云和私有云的区别，关键看什么？",o:["公有云一定更便宜","基础设施是多家企业共享，还是专供一家企业独占","私有云不能用虚拟化","公有云只能放在国外"],a:1,e:"公有云像公共健身房，多人共用器械，按次付费；私有云像自家健身房，专供自己用，贵但可控。价格不是定义，独占还是共享才是。私有云一样大量用虚拟化。"},
+{q:"银行核心账务系统必须留在自己机房，但节假日流量暴增时想借公有云扩容。这是什么部署？",o:["纯公有云","纯私有云","混合云","社区云"],a:2,e:"混合云就是两边搭配：敏感、稳定的放私有云，弹性、突发的放公有云，中间打通。纯公有云过不了合规，纯私有云扩容慢还贵，混合云正是为这种两难设计的。"},
+{q:"数据库要频繁随机读写小块数据，要求延迟低。最适合哪种存储？",o:["对象存储，像存照片那样存","文件存储，共享文件夹","块存储，像一块裸硬盘直接挂给服务器","磁带存储"],a:2,e:"块存储把一整块裸磁盘交给你，数据库想读哪块读哪块，快而直接。对象存储适合海量照片视频整存整取，文件存储适合多人共享文件夹，拿它们跑核心数据库都会慢。"},
+{q:"公司要一个全员共享的盘，有文件夹层级，员工像用本地文件夹一样拖拽文件。选哪种？",o:["块存储","文件存储","对象存储","内存存储"],a:1,e:"文件存储给的就是整理好的共享文件夹，有目录树，符合人的习惯。块存储给的是裸盘，没有文件夹概念；对象存储是带单号的包裹，靠接口取，不适合当共享盘拖拽。"},
+{q:"短视频平台要存几亿个视频文件，通过链接播放，还要带标签信息。选哪种？",o:["块存储","文件存储","对象存储","本地硬盘"],a:2,e:"对象存储就是为海量非结构化数据设计的：每个文件是一个带单号和标签（元数据）的包裹，容量几乎无限扩展，靠接口和链接取。文件存储的目录树在几亿文件面前会先撑不住。"}
+]},
+{ name:"第 2 关 · 网络基础", sub:"交换机与路由器、VLAN、DHCP、DNS、TCP 与 UDP", color:"var(--c2)", icon:"网", qs:[
+{q:"交换机和路由器最核心的分工区别是什么？",o:["交换机管无线，路由器管有线","交换机在同一个局域网内按 MAC 地址转发，路由器在不同网络之间按 IP 地址选路","路由器只能放在家里","交换机能分配 IP 地址"],a:1,e:"交换机像小区内部的传达室，只认门牌（MAC），在小区里送。路由器像快递分拣中心，认城市地址（IP），决定包裹出小区往哪走。分配 IP 是 DHCP 的活，别记混。"},
+{q:"财务部和访客的电脑插在同一台交换机上，但不想让他们互相访问。应该怎么做？",o:["换更贵的交换机","划分 VLAN，把他们逻辑隔离成两个广播域","把网线拔掉一半","给财务部电脑改名"],a:1,e:"VLAN 是在一台交换机里用软件划隔间：同一栋楼，分成互不串门的区域，各自的广播互不打扰。它不加密、不提速，解决的是隔离和广播风暴问题。"},
+{q:"新员工电脑插上网线，自动就有了 IP 地址、网关和 DNS。这是谁干的？",o:["DNS","NAT","DHCP","OSPF"],a:2,e:"DHCP 像酒店前台：你一入住就发房卡（IP）、告诉你大门在哪（网关）、服务台电话（DNS）。DNS 只负责查名字，NAT 负责地址转换，OSPF 负责路由器之间选路。"},
+{q:"你在浏览器输入网址，电脑先要把它变成 IP 地址才能找到服务器。这一步叫什么？",o:["DHCP 分配","DNS 解析","NAT 转换","ARP 广播"],a:1,e:"DNS 是互联网的电话簿：你记名字，它查号码（IP）。DHCP 是给你自己发号码，方向正好相反。网站打不开时先分清：是查不到号码，还是号码拨不通。"},
+{q:"视频通话卡顿时宁可丢几帧也不要等，文件下载则一个字节都不能错。分别适合哪种协议？",o:["都用 TCP","视频通话用 UDP，文件下载用 TCP","视频通话用 TCP，文件下载用 UDP","都用 UDP"],a:1,e:"TCP 像挂号信：确认收到、丢了重发、顺序不乱，代价是慢。UDP 像喊话：快，但不保证听全。实时通话怕等不怕丢，用 UDP；文件怕错不怕等，用 TCP。"},
+{q:"一个 /24 网段（比如 192.168.1.0/24）最多能放多少台主机？",o:["256 台","255 台","254 台","128 台"],a:2,e:"/24 剩下 8 位给主机，共 256 个地址，但要扣掉网络地址和广播地址各一个，所以可用 254 台。答 256 的人忘了这两个保留地址，这是子网题最经典的坑。"},
+{q:"OSPF 是干什么的？",o:["给电脑自动分配 IP","路由器之间交换链路状态，自动算出最优路径的动态路由协议","把域名翻译成 IP","给数据加密的协议"],a:1,e:"OSPF 让路由器们互相通报路况（链路状态），各自算出最优路线，路断了自动绕行。它用在企业内部网络之间选路；分配 IP 是 DHCP，翻译域名是 DNS，别串台。"},
+{q:"家里十几台设备共用一个公网 IP 上网，靠的是什么？",o:["VLAN","NAT 地址转换","DNS 解析","子网划分"],a:1,e:"NAT 像公司总机：内部很多分机，对外只有一个号码。路由器把内网私有地址换成公网地址发出去，回来再换回来。注意 NAT 不是加密，也不能当防火墙用。"},
+{q:"ACL（访问控制列表）最后有一条看不见的规则，是什么？",o:["默认全部放行","默认拒绝，没匹配上的流量一律丢弃","默认转发给网关","默认记录日志后放行"],a:1,e:"ACL 像门禁名单：名单上没写你，就进不去。默认拒绝是安全设计的核心，先全部关死，再逐条开需要的口。以为默认放行，等于门禁形同虚设。"},
+{q:"一台电脑能 ping 通同办公室的电脑，却打不开任何网页，也 ping 不通外网 IP。最先怀疑什么？",o:["DNS 坏了","网关填错了或没填","显示器分辨率不对","交换机端口不够"],a:1,e:"同网段能通说明网卡和交换机没事；出不了门，先查大门（网关）填对没有。ping 外网 IP 都不通，就不是 DNS 的问题，DNS 只影响名字解析，不影响 IP 直连。"}
+]},
+{ name:"第 3 关 · 市场超融合", sub:"传统三层架构、算存网安四模块、6+3 场景、四大价值", color:"var(--c3)", icon:"融", qs:[
+{q:"传统三层架构（服务器、存储、网络分开买）最大的痛点是什么？",o:["机器太便宜","扩容要三样协调着买，资源各守各的不能调剂，运维要登多套系统","不能跑虚拟化","机房太安静"],a:1,e:"三层架构像三家分开的店：扩容要三家一起谈，忙的忙死闲的闲死，出问题登三套后台排查。超融合把算、存、网、安做成软件装在普通服务器上，一套平台统一管，就是冲着这个痛点来的。"},
+{q:"深信服超融合四个模块里，aSV 管什么？",o:["管存，把硬盘拼成存储池","管算，计算虚拟化，把服务器切成虚拟机","管网，网络虚拟化","管安，防火墙和防病毒"],a:1,e:"记住算、存、网、安四个字：aSV 管算，像餐厅厨师团队，决定每个系统分多少资源、跑在哪台机器。替 V 场景里，它对应换掉 VMware 的 ESXi 这个角色。"},
+{q:"aSAN 的做法和传统单独买一台存储设备有什么不同？",o:["aSAN 把每台服务器的硬盘用软件拼成一个存储池，数据多副本分散存放","aSAN 是更大的一台存储设备","aSAN 只存备份","aSAN 不需要硬盘"],a:0,e:"传统存储像每家自己买冰箱，坏了食物全坏；aSAN 像小区大冷库，每份数据存几份放在不同机器，单台坏了不丢。加一台服务器，存储池自动变大，不用再单独买存储。"},
+{q:"aNET 管网，具体管的是什么？",o:["给员工分配上网账号","系统之间怎么连、谁能连谁不能连，在软件里划好，虚拟机搬走规则跟着走","机房的网线布线","宽带套餐升级"],a:1,e:"aNET 像楼里的走廊加门禁：走廊保证能互相串门，门禁规定财务室只有财务能进。传统做法靠交换机手工配置，aNET 在界面上点几下就划好了。"},
+{q:"aSEC 和传统买一堆安全设备的区别是什么？",o:["aSEC 更贵","防火墙、防病毒、防勒索等安全能力内建在平台里，业务一上线就受保护","aSEC 只管杀毒","aSEC 是硬件防火墙的新名字"],a:1,e:"传统做法是房子盖好再请保安、装监控、换防盗门，几家供应商各管一摊。aSEC 是大楼交付时安保系统就装好了。深信服做安全起家，这是它和普通超融合厂商拉开差距的地方。"},
+{q:"客户问：我们数据有三副本，是不是就不用备份了？正确回答是？",o:["对，副本就是备份","不对。副本防硬件坏，误删和勒索会同步到所有副本；备份是历史时间点，能倒带回去","副本比备份更高级","备份已经过时了"],a:1,e:"副本像同时复印三份，坏一份还有两份；但你把原文划掉，三份一起划掉。备份像每天拍照存档，中了勒索能回到出事前的样子。防坏靠副本，防悔靠备份，两个都要。"},
+{q:"6+3 场景里的 6 和 3 分别指什么？",o:["6 台服务器加 3 台交换机","6 种客户处境的场景方案，加 3 种平台建设形态","6 个模块加 3 个版本","6 年维保加 3 年授权"],a:1,e:"6 是客户的六种处境：利旧、替 V、信创、全栈资源池、灾备、智能体承载。3 是轻量云、一朵云、AI Infra 三种建设形态。先认处境再讲故事，不是九个产品名。"},
+{q:"超融合四大价值翻译成人话，是哪四件事？",o:["便宜、好看、省电、安静","别停机、跑得快、别出事、省钱省人","扩容快、界面炫、案例多、折扣大","国产化、智能化、云化、平台化"],a:1,e:"稳定可靠是别停机，性能卓越是跑得快，安全有效是别出事，智能便捷是省钱省人。客户痛哪条就主讲哪条，功能清单客户听不进去，价值才听得进去。"},
+{q:"客户说：我们已经做了虚拟化，为什么还要超融合？最好的接法是？",o:["虚拟化已经过时了，必须换","您解决的是机器利用率；存储、网络、安全、备份还是各管各的，扩容和运维的痛还在，超融合补的是这一整套","超融合就是虚拟化的新名字","不做超融合系统会停"],a:1,e:"虚拟化只解决了算的问题：单间隔好了，水电物业还是老样子。承认客户说得对，再指出没解决的部分，比否定他强一百倍。价值在下一次扩容、设备到期、新系统上线时显出来。"},
+{q:"超融合扩容时通常怎么做？",o:["停机，把存储设备换成更大的","往集群里加一台服务器，计算和存储一起变大，业务不用停","重新买一套新的","只加内存条"],a:1,e:"这叫横向扩展：像拼乐高，加一块砖整体变大。传统三层扩容要算、存、网三样协调，还常要停机窗口；超融合加节点就行，这也是它省运维的核心原因之一。"}
+]},
+{ name:"第 4 关 · EDS 存储", sub:"全闪与混闪、纠删码、冷热分层、协议互通、向量存储", color:"var(--c4)", icon:"存", qs:[
+{q:"HDD 和 SSD 的区别，哪句说对了？",o:["HDD 靠芯片存数据，SSD 靠转盘","HDD 有转动盘片和磁头，容量大便宜但慢；SSD 靠闪存芯片，无转动部件，快但贵","两者只是品牌不同","SSD 容量一定比 HDD 大"],a:1,e:"HDD 像老式唱片机，磁头在转动的盘片上找数据，慢但便宜大碗。SSD 像 U 盘，靠芯片存取，快很多。NVMe 是 SSD 里更快的接口规格，相当于高速公路版。"},
+{q:"全闪和混闪的区别是什么？",o:["全闪是全用 SSD，混闪是 SSD 和机械硬盘混着用，热数据放 SSD、冷数据放机械盘","全闪只能存文件，混闪只能存块","混闪比全闪快","全闪不需要软件"],a:0,e:"全闪像全屋高速通道，快但贵，适合数据库和 AI 训练。混闪像衣柜换季：常用衣服放手边（SSD），过季的收进储物间（机械盘），系统自动搬。两者是同一套软件的两种硬件形态。"},
+{q:"NAS 的全称是什么？",o:["Network Attached Storage，网络附加存储","New Advanced System","National Archive Service","Network Access Server"],a:0,e:"NAS 是 Network Attached Storage，网络附加存储，就是接在网络上专门提供文件共享的设备，办公室共享盘的企业版。EDS 则是深信服的企业级分布式存储产品名，两者不是一回事。"},
+{q:"分布式存储和集中式存储，关系和区别哪句对？",o:["分布式是集中式的升级版软件","存储是总称；集中式把数据放一台专用设备，分布式把数据分散到很多台普通服务器上用软件组织成整体","分布式只能存备份","集中式扩容更容易"],a:1,e:"集中式像全公司档案放一个大保险柜，管理简单但扩容贵、坏了全完。分布式像档案分散各部门加统一目录，加机器就能扩、一台坏了其他顶上。EDS 和 aStor 走的是分布式路线。"},
+{q:"纠删码（EC）省空间的原理是什么？",o:["把数据压缩到一半","把数据切块再算出校验块，坏几块能算回来，同样可靠性比多副本占空间少","只存一份，坏了再下载","删掉不重要的数据"],a:1,e:"副本是复印三份，占三倍空间。EC 像把一本书拆成章节再附一本校验册，丢几章能推算回来，只多占一小部分。代价是恢复时要计算，慢一点，适合量大又要省钱的场景。"},
+{q:"冷热分层在干什么？",o:["给机房降温","系统按访问频率自动把常用数据放快介质、不常用的挪到慢介质","把数据分成冷备份和热备份两份","冬天和夏天用不同的盘"],a:1,e:"冷热分层就是自动换季：天天用的数据住 SSD 的黄金地段，半年没人碰的搬去机械盘的储物间。混闪的性价比就靠它，客户不用手工搬，系统自己判断。"},
+{q:"协议互通解决什么问题？",o:["让不同品牌交换机互通","同一份数据，文件方式能读、对象方式也能读，不用复制两份","让 IPv4 和 IPv6 互通","翻译英文界面"],a:1,e:"协议互通像一份档案，纸质窗口和网上窗口都能查，不用复印两套。数据只存一份，应用爱用哪种方式读就用哪种，省空间也免得两份数据对不上。"},
+{q:"向量存储是给谁用的？",o:["给财务报表用的","给 AI 检索用的：把文档转成数字坐标，提问时找坐标最接近的内容，按意思找资料","存图片的缩略图","存日志的"],a:1,e:"向量存储相当于给每份文档标了地图坐标，意思相近的坐标也相近。AI 知识库提问时找最近的坐标，就是按意思找资料，而不是按文件名猜。这是 aStor 面向 AI 的关键能力。"},
+{q:"统一命名空间是什么意思？",o:["所有文件改成同一个名字","所有数据一个入口一个目录树，不用记数据存在哪台机器哪个池子","公司统一命名规范","把中文名统一成英文"],a:1,e:"统一命名空间像全公司一个总机号码，不用记每个分机。数据实际分散在很多机器上，但用户看到的是一个完整的目录树，找得到、用得顺。"},
+{q:"产线质检每天产生海量小图片，要存得下、查得快、还能追溯。传统单机 NAS 的问题是？",o:["太便宜","扩容难、小文件性能差、管理分散，量一大就撑不住","不能存图片","只能存视频"],a:1,e:"传统 NAS 三大痛点：扩容难、性能差、管理散。海量小文件正是它的软肋。分布式存储加机器就能扩，小文件性能和管理统一，这类场景正是 EDS 的主场。"}
+]},
+{ name:"第 5 关 · 综合 Boss", sub:"四科混合加客户场景判断，答对才算真懂", color:"var(--c5)", icon:"王", qs:[
+{q:"客户：我们 VMware 续订费用涨得厉害，但怕换平台迁移停机。你的切入点是？",o:["直接报价，比 VMware 便宜就行","这是替 V 处境：先谈分批迁移不停机、运维习惯兼容、旧服务器利旧，再算总账","劝客户继续续订","先卖存储"],a:1,e:"客户痛的是账单和迁移风险两头堵。只比价格打不中痛点；替 V 场景卖的是平滑迁移加成本可控。课件里的涨价倍数要按客户实际报价核实再讲，不要直接引用。"},
+{q:"客户中了勒索病毒，问靠三副本能不能恢复。正确判断是？",o:["能，副本里有一份是干净的","不能。加密会同步到所有副本，要靠备份或快照倒带回出事前的时间点","重启服务器就行","副本数量加到五份就行"],a:1,e:"副本防硬件坏，不防逻辑破坏：病毒加密一份，三份一起变。能救命的是历史时间点的备份和快照，最好还有隔离或异地的一份。这是 Boss 关最爱考的一题。"},
+{q:"金融客户有国产化考核节点，担心换完核心业务不稳。对应哪种处境，讲什么？",o:["利旧处境，讲省钱","信创处境：讲国产与非国产一套平台统一管、先过渡再全面国产化、节奏可控","灾备处境，讲异地容灾","智能体处境，讲 AI"],a:1,e:"信创客户的硬指标是合规，软肋是怕性能掉、业务不稳。讲法是适配加统一管理加分步节奏，而不是一刀切全换。先认处境，再讲故事。"},
+{q:"客户既有全员共享文件夹，又想上 AI 知识库问答。存储上怎么答？",o:["买两套存储，一套管文件一套管 AI","统一存储：一份数据文件方式共享、向量方式供 AI 检索，协议互通不用复制两份","只买对象存储","让员工把文件发给 AI"],a:1,e:"这正是 aStor 统一存储的卖点：块、文件、对象、向量四合一。共享盘和 AI 知识库共用一份数据，找得到、用得快、存得起，不用维护两套。"},
+{q:"分支机构电脑能访问本地打印机，却连不上总部系统，ping 总部服务器 IP 也不通。排查顺序对的是？",o:["先重装系统","先查网关和路由，再查专线或 VPN 通道和 ACL 放行，DNS 放后面","先换显示器","先查 DNS，因为网页打不开都是 DNS"],a:1,e:"本地能通说明局域网没事；ping IP 不通说明是通道问题，不是名字解析。先查出口（网关、路由），再查中间通道和门禁（ACL）。排查顺序对了，问题解决一半。"},
+{q:"客户核心数据库要低延迟，同时有海量业务附件要长期存。存储怎么搭配？",o:["全放对象存储","数据库放块存储或全闪，附件放文件或对象存储并冷热分层，各用所长","全放共享文件夹","附件删掉"],a:1,e:"不同数据不同存法：数据库要快，用块存储加全闪；附件量大访问少，用文件或对象加分层省钱。统一存储的价值就是一个底座管四种数据，不用买四套。"},
+{q:"客户预算批不下来，机房一堆旧服务器只用了三成力气。你的打法是？",o:["等客户有钱了再来","利旧处境：先做资源评估盘出闲置，旧服务器组进集群继续用，把存量变成扩容预算","劝客户贷款","只卖维保"],a:1,e:"利旧卖的不是用旧机器，是把已经付过钱的存量变成预算。先评估、再组池、内存不够用分层顶上。客户没钱的时候帮他盘活存量，比硬推新机器有效。"},
+{q:"客户信息中心只有两个人，担心平台管不过来。回应哪句最对？",o:["建议客户招人","统一界面一个后台管全部，亚健康提前告警、故障自动切换，人只处理需要判断的事","平台越复杂越显专业","让两个人轮流值夜班"],a:1,e:"智能便捷的价值就是省人：不是让两个人干更多活，是让平台把重复劳动接过去。招人难的信息中心，这一条往往比性能参数更打动人。"},
+{q:"客户问：课件上那个可用性数字，在我们这儿能保证吗？正确做法是？",o:["拍胸脯保证","数字是课件和案例口径，落到客户环境靠评估和实测，先做资源评估或小范围试用，用客户自己的业务验证","把数字再报高一点","回避不答"],a:1,e:"不拍胸脯是销售的基本功。课件数字有的还互相冲突，对外引用前必须核实。用评估和试点把承诺变成验证，反而更显专业可信。"},
+{q:"最后一题。客户说：我们已经虚拟化了，机房也够用。哪句收尾最专业？",o:["那您什么都不用买了，再见","不动完全可以。超融合的价值在下一次扩容、设备到期、新系统上线时显出来，先了解，到了节点再决策不迟","不换就会出事","虚拟化马上要停产了"],a:1,e:"不推倒重来、不制造焦虑，把决策点放到客户自己的时间节点上。承认现状、埋下伏笔、保持联系，这才是能长期做客户的打法。恭喜，Boss 关的思路你已经有了。"}
+]}
+];
+
+var state = { unlocked:1, best:[0,0,0,0,0], stars:[0,0,0,0,0] };
+var game = null;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function starHtml(n){ var h=""; for(var i=0;i<3;i++){ h += i<n ? "★" : '<span class="off">★</span>'; } return h; }
+function renderMap(){
+  var total=0, cleared=0, stars=0, i;
+  for(i=0;i<5;i++){ total+=state.best[i]; stars+=state.stars[i]; if(state.stars[i]>0) cleared++; }
+  $("stat-total").textContent=total;
+  $("stat-clear").textContent=cleared+" / 5";
+  $("stat-stars").textContent=stars+" / 15";
+  var html="";
+  LEVELS.forEach(function(lv,idx){
+    var locked = idx >= state.unlocked;
+    var tag = locked ? "通关上一关解锁" :
+      (state.stars[idx]>0 ? '<span class="stars">'+starHtml(state.stars[idx])+'</span><br>最高分 '+state.best[idx] : "10 题 · 3 颗心<br>点击开始");
+    html += '<button type="button" class="level" data-lv="'+idx+'" style="--lc:'+lv.color+'" '+(locked?"disabled":"")+'>'
+      + '<span class="node">'+(locked?"锁":lv.icon)+'</span>'
+      + '<span class="meta"><h2>'+esc(lv.name)+'</h2><p>'+esc(lv.sub)+'</p></span>'
+      + '<span class="tag">'+tag+'</span></button>';
+  });
+  $("map").innerHTML=html;
+  Array.prototype.forEach.call(document.querySelectorAll(".level"),function(b){
+    b.addEventListener("click",function(){ startLevel(parseInt(b.getAttribute("data-lv"),10)); });
+  });
+}
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function startLevel(idx){
+  var lv=LEVELS[idx];
+  game={ lv:idx, idx:0, hearts:3, score:0, combo:0, correct:0, wrong:[], answered:false, order:[] };
+  lv.qs.forEach(function(q){
+    var opts=q.o.map(function(t,i){ return {t:t, ok:i===q.a}; });
+    game.order.push({ q:q.q, e:q.e, opts:shuffle(opts), right:q.o[q.a] });
+  });
+  $("screen-map").classList.add("hidden");
+  $("screen-game").classList.remove("hidden");
+  $("quiz").classList.remove("hidden");
+  $("result").classList.add("hidden");
+  $("game-panel").style.setProperty("--lc",lv.color);
+  $("hud-level").textContent=lv.name;
+  window.scrollTo(0,0);
+  renderQ();
+}
+function renderHud(){
+  var h=""; for(var i=0;i<3;i++){ h += i<game.hearts ? "♥" : '<span class="lost">♥</span>'; }
+  $("hud-hearts").innerHTML=h;
+  $("hud-score").textContent=game.score;
+  $("hud-combo").textContent = game.combo>=2 ? game.combo+" 连击中" : "";
+  $("hud-bar").style.width = (game.idx/10*100)+"%";
+}
+function renderQ(){
+  game.answered=false;
+  var cur=game.order[game.idx];
+  renderHud();
+  $("q-num").textContent="第 "+(game.idx+1)+" / 10 题";
+  $("q-text").textContent=cur.q;
+  var keys=["A","B","C","D"], html="";
+  cur.opts.forEach(function(o,i){
+    html+='<button type="button" class="opt" data-i="'+i+'"><span class="key">'+keys[i]+'</span><span>'+esc(o.t)+'</span></button>';
+  });
+  $("q-opts").innerHTML=html;
+  var ex=$("q-explain"); ex.className="explain"; ex.innerHTML="";
+  $("btn-next").classList.add("hidden");
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+    b.addEventListener("click",function(){ answer(parseInt(b.getAttribute("data-i"),10)); });
+  });
+}
+function answer(i){
+  if(game.answered) return;
+  game.answered=true;
+  var cur=game.order[game.idx], picked=cur.opts[i], ok=picked.ok;
+  var btns=document.querySelectorAll(".opt");
+  cur.opts.forEach(function(o,j){
+    btns[j].disabled=true;
+    if(o.ok) btns[j].classList.add("right");
+    else if(j===i) btns[j].classList.add("wrong");
+  });
+  var gain=0;
+  if(ok){
+    game.combo++; game.correct++;
+    gain=100+(game.combo-1)*20;
+    game.score+=gain;
+    var f=document.createElement("span"); f.className="float"; f.textContent="+"+gain;
+    document.querySelector(".scorebox").appendChild(f);
+    setTimeout(function(){ f.remove(); },950);
+  }else{
+    game.combo=0; game.hearts--;
+    game.wrong.push({q:cur.q, right:cur.right, e:cur.e});
+  }
+  renderHud();
+  $("hud-bar").style.width=((game.idx+1)/10*100)+"%";
+  var ex=$("q-explain");
+  ex.className="explain show "+(ok?"ok":"no");
+  ex.innerHTML="<h3>"+(ok?("答对了，+"+gain+" 分"+(game.combo>=2?"，"+game.combo+" 连击":"")):"答错了，扣一颗心")+"</h3><p>"+esc(cur.e)+"</p>";
+  var next=$("btn-next");
+  next.textContent = game.hearts<=0 ? "看结果" : (game.idx>=9 ? "看结果" : "下一题");
+  next.classList.remove("hidden");
+  next.focus({preventScroll:true});
+}
+function finish(){
+  var passed = game.hearts>0 && game.idx>=9;
+  var lv=LEVELS[game.lv];
+  var stars = passed ? (game.correct>=10?3:(game.correct>=8?2:1)) : 0;
+  if(passed){
+    if(game.score>state.best[game.lv]) state.best[game.lv]=game.score;
+    if(stars>state.stars[game.lv]) state.stars[game.lv]=stars;
+    if(game.lv+2>state.unlocked && game.lv+1<5) state.unlocked=game.lv+2;
+    if(game.lv===4) state.unlocked=5;
+  }
+  $("quiz").classList.add("hidden");
+  var r=$("result"); r.classList.remove("hidden");
+  var title, sub;
+  if(passed && game.lv===4){ title="全通关，你出师了"; sub="五关全部拿下。云、网络、超融合、EDS 加客户场景，知识已经串成一条线。刷满 15 星可以再战。"; }
+  else if(passed){ title="通关成功"; sub="答对 "+game.correct+" / 10，得分 "+game.score+"。下一关已经解锁。"; }
+  else { title="心用完了"; sub="答对 "+game.correct+" 题就倒下了。看完下面的错题解析，再来一次，题目选项顺序会变。"; }
+  var html='<div class="big">'+title+'</div>'
+    + (passed?'<div class="stars">'+starHtml(stars)+'</div>':"")
+    + "<p>"+sub+"</p>"
+    + '<div class="row" style="justify-content:center">'
+    + (passed && game.lv<4 ? '<button type="button" class="btn" id="btn-nextlv">进入下一关</button>' : "")
+    + '<button type="button" class="btn '+(passed&&game.lv<4?"ghost":"")+'" id="btn-retry">再打一次本关</button>'
+    + '<button type="button" class="btn ghost" id="btn-map">回地图</button></div>';
+  if(game.wrong.length){
+    html+='<div class="review"><h3>错题回顾（'+game.wrong.length+' 题）</h3>';
+    game.wrong.forEach(function(w){
+      html+='<div class="item"><b>'+esc(w.q)+'</b><span class="ans">正确答案：'+esc(w.right)+'</span><br>'+esc(w.e)+'</div>';
+    });
+    html+="</div>";
+  }
+  r.innerHTML=html;
+  var nl=$("btn-nextlv"); if(nl) nl.addEventListener("click",function(){ startLevel(game.lv+1); });
+  $("btn-retry").addEventListener("click",function(){ startLevel(game.lv); });
+  $("btn-map").addEventListener("click",backToMap);
+  renderHud();
+  window.scrollTo(0,0);
+}
+function backToMap(){
+  $("screen-game").classList.add("hidden");
+  $("screen-map").classList.remove("hidden");
+  renderMap();
+  window.scrollTo(0,0);
+}
+$("btn-next").addEventListener("click",function(){
+  if(game.hearts<=0 || game.idx>=9){ game.idx=Math.max(game.idx, game.hearts>0?9:game.idx); finish(); }
+  else { game.idx++; renderQ(); window.scrollTo(0,0); }
+});
+$("btn-quit").addEventListener("click",backToMap);
+function makeCode(){
+  var raw=state.unlocked+"|"+state.best.join(",")+"|"+state.stars.join(",");
+  return "GAME1-"+btoa(raw).replace(/=+$/,"");
+}
+$("btn-copy").addEventListener("click",function(){
+  var code=makeCode(), msg=$("code-msg");
+  function done(){ msg.textContent="进度码已复制："+code; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done,function(){ $("code-input").value=code; msg.textContent="复制没成功，进度码已填到输入框，手动复制这串："+code; });
+  }else{ $("code-input").value=code; msg.textContent="进度码已填到输入框，手动复制这串："+code; }
+});
+$("btn-restore").addEventListener("click",function(){
+  var v=$("code-input").value.trim(), msg=$("code-msg");
+  try{
+    if(v.indexOf("GAME1-")!==0) throw new Error("bad");
+    var raw=atob(v.slice(6)), parts=raw.split("|");
+    var unlocked=parseInt(parts[0],10);
+    var best=parts[1].split(",").map(function(x){return parseInt(x,10)||0;});
+    var stars=parts[2].split(",").map(function(x){return Math.min(3,parseInt(x,10)||0);});
+    if(!(unlocked>=1&&unlocked<=5)||best.length!==5||stars.length!==5) throw new Error("bad");
+    state={unlocked:unlocked,best:best,stars:stars};
+    renderMap();
+    msg.textContent="恢复成功，解锁到第 "+unlocked+" 关。";
+  }catch(err){ msg.textContent="这串进度码不对，检查一下有没有复制完整。"; }
+});
+renderMap();
+</script>
+</body>
+</html>
