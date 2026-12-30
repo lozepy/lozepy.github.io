@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDS学习</title>
+<style>
+:root{color-scheme:light dark;--fs:17px;
+--bg:#f4f6f8;--panel:#ffffff;--ink:#1a2733;--muted:#5b6b7a;--line:#dde4ea;
+--accent:#0b7a75;--accent-soft:#e2f2f1;--navy:#0e1c2c;--navy2:#16293f;--nav-ink:#d7e3ee;--nav-muted:#8fa6ba;
+--warn-bg:#fff4e0;--warn-line:#e8a33d;--warn-ink:#7a4a08;--mark:#ffe58a;--mark-cur:#ffb340;
+--node:#eef4f8;--node-line:#9db8cc;--node-hot:#e2f2f1;--node-hot-line:#0b7a75;--node-root:#0e1c2c;--node-root-ink:#fff;--edge:#7d97ab;
+--shadow:0 10px 30px rgba(14,28,44,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d141c;--panel:#16212d;--ink:#e3ecf3;--muted:#9db0c1;--line:#28394a;
+--accent:#2dd4bf;--accent-soft:#123331;--warn-bg:#33260f;--warn-line:#c98a2b;--warn-ink:#f2c877;--mark:#7a5c00;--mark-cur:#b97a12;
+--node:#1c2c3d;--node-line:#46617c;--node-hot:#123331;--node-hot-line:#2dd4bf;--node-root:#e8f2f8;--node-root-ink:#0e1c2c;--edge:#6d8aa3;
+--shadow:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6f8;--panel:#fff;--ink:#1a2733;--muted:#5b6b7a;--line:#dde4ea;--accent:#0b7a75;--accent-soft:#e2f2f1;--warn-bg:#fff4e0;--warn-line:#e8a33d;--warn-ink:#7a4a08;--mark:#ffe58a;--mark-cur:#ffb340;--node:#eef4f8;--node-line:#9db8cc;--node-hot:#e2f2f1;--node-hot-line:#0b7a75;--node-root:#0e1c2c;--node-root-ink:#fff;--edge:#7d97ab;--shadow:0 10px 30px rgba(14,28,44,.10)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d141c;--panel:#16212d;--ink:#e3ecf3;--muted:#9db0c1;--line:#28394a;--accent:#2dd4bf;--accent-soft:#123331;--warn-bg:#33260f;--warn-line:#c98a2b;--warn-ink:#f2c877;--mark:#7a5c00;--mark-cur:#b97a12;--node:#1c2c3d;--node-line:#46617c;--node-hot:#123331;--node-hot-line:#2dd4bf;--node-root:#e8f2f8;--node-root-ink:#0e1c2c;--edge:#6d8aa3;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;font-size:var(--fs);line-height:1.85}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:80}
+.layout{display:flex;align-items:flex-start;max-width:1440px;margin:0 auto}
+/* sidebar */
+aside{position:sticky;top:0;height:100dvh;width:308px;flex:0 0 308px;background:var(--navy);color:var(--nav-ink);display:flex;flex-direction:column;z-index:60}
+.side-head{padding:20px 18px 12px;border-bottom:1px solid rgba(255,255,255,.09)}
+.side-title{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;font-weight:700;letter-spacing:.04em;color:#fff}
+.side-sub{font-size:12.5px;color:var(--nav-muted);margin-top:3px;line-height:1.55}
+.search{margin-top:14px;display:flex;gap:6px}
+.search input{flex:1;min-width:0;height:40px;border:1px solid rgba(255,255,255,.18);background:var(--navy2);color:#fff;border-radius:9px;padding:0 11px;font-size:14px;outline:none}
+.search input::placeholder{color:var(--nav-muted)}
+.search input:focus{border-color:var(--accent)}
+.search button,.tools button{min-height:40px;min-width:40px;border:1px solid rgba(255,255,255,.18);background:var(--navy2);color:var(--nav-ink);border-radius:9px;cursor:pointer;font-size:14px;padding:0 10px}
+.search button:hover,.tools button:hover{border-color:var(--accent);color:#fff}
+#searchInfo{font-size:12.5px;color:var(--nav-muted);min-height:20px;margin-top:6px;display:flex;align-items:center;gap:8px}
+#searchInfo button{min-height:32px;min-width:36px;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--nav-ink);border-radius:7px;cursor:pointer}
+nav.toc{overflow-y:auto;padding:10px 10px 18px;flex:1;scrollbar-width:thin}
+nav.toc ul{list-style:none;margin:0;padding:0}
+.toc-row{display:flex;align-items:stretch}
+.chev{flex:0 0 36px;min-height:42px;background:none;border:none;color:var(--nav-muted);font-size:19px;cursor:pointer;transition:transform .18s;border-radius:8px}
+.chev span{display:inline-block;transition:transform .18s}.chev[aria-expanded="true"] span{transform:rotate(90deg)}
+.toc-row a{flex:1;display:flex;align-items:center;gap:9px;color:var(--nav-ink);text-decoration:none;font-size:14.5px;font-weight:600;padding:9px 8px;border-radius:8px;line-height:1.4}
+.toc-num{font-size:11px;color:var(--nav-muted);font-variant-numeric:tabular-nums;border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:1px 5px;flex:0 0 auto}
+.toc-row a:hover{background:var(--navy2)}
+.toc-item.active>.toc-row a{background:var(--navy2);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+.toc-subs{display:none;margin:2px 0 8px 45px!important;border-left:1px solid rgba(255,255,255,.12);padding-left:10px!important}
+.toc-item.open .toc-subs{display:block}
+.toc-sub a{display:block;color:var(--nav-muted);text-decoration:none;font-size:13px;padding:7px 6px;border-radius:6px;line-height:1.45}
+.toc-sub a:hover{color:#fff;background:var(--navy2)}
+.toc-sub a.current{color:#fff;background:var(--navy2)}
+.tools{display:flex;gap:6px;padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid rgba(255,255,255,.09);align-items:center}
+.tools .spacer{flex:1}.tools .lbl{font-size:12px;color:var(--nav-muted)}
+/* main */
+main{flex:1;min-width:0;padding:34px 44px 90px}
+.wrap{max-width:820px;margin:0 auto}
+.hero{background:var(--navy);color:#eaf2f8;border-radius:18px;padding:30px 32px;margin-bottom:26px;box-shadow:var(--shadow)}
+.hero .p{margin:0 0 12px;color:#c6d6e4}
+.hero .p:last-child{margin-bottom:0}
+.hero .lead{font-size:1.22em;line-height:1.75;color:#fff;font-weight:600}
+.hero strong{color:#7fe3d8}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px 38px 26px;margin-bottom:26px;box-shadow:var(--shadow);scroll-margin-top:18px}
+.lesson-head{border-bottom:2px solid var(--accent-soft);padding-bottom:14px;margin-bottom:20px}
+.lesson-kicker{font-size:12.5px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.lesson-title{font-family:"Noto Serif SC","Songti SC",serif;font-size:1.72em;line-height:1.35;margin:5px 0 0}
+.subhead{font-size:1.18em;line-height:1.45;margin:30px 0 10px;scroll-margin-top:18px}
+h2.subhead{font-size:1.3em}
+.p{margin:0 0 15px}
+.p.summary{background:var(--accent-soft);border-radius:12px;padding:15px 18px}
+.p.ask{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:15px 18px}
+.p.faq-q{font-weight:700;margin:24px 0 6px;color:var(--accent)}
+.p.faq-a{margin-left:0;padding-left:16px;border-left:3px solid var(--accent-soft)}
+.list{margin:0 0 18px;padding-left:1.3em}.list li{margin-bottom:9px}
+strong{font-weight:700}
+code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.92em}
+blockquote.internal{background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:12px;padding:16px 18px;margin:20px 0;color:var(--warn-ink)}
+blockquote.internal .badge{display:inline-block;background:var(--warn-line);color:#241600;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 9px;margin-bottom:8px}
+blockquote.internal p{margin:0}
+blockquote.quote{border-left:3px solid var(--line);margin:18px 0;padding:4px 16px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92em;line-height:1.65}
+th{background:var(--navy);color:#eaf2f8;text-align:left;padding:11px 13px;font-weight:700;white-space:nowrap}
+td{padding:11px 13px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:var(--bg)}
+.chart{margin:22px 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:zoom-in;overflow:hidden}
+.chart figcaption{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 16px;font-size:13.5px;font-weight:700;border-bottom:1px solid var(--line);background:var(--panel)}
+.zoom-hint{color:var(--accent);font-weight:600;white-space:nowrap;font-size:12.5px}
+.chart-body{padding:14px 10px}
+.chart svg{width:100%;height:auto;display:block}
+.node rect{fill:var(--node);stroke:var(--node-line);stroke-width:1.4}
+.node text{fill:var(--ink);font-size:16.5px;font-weight:600;font-family:inherit}
+.node.hot rect{fill:var(--node-hot);stroke:var(--node-hot-line)}
+.node.root rect{fill:var(--node-root);stroke:var(--node-root)}
+.node.root text{fill:var(--node-root-ink)}
+.node.sub rect{fill:var(--panel);stroke-dasharray:5 4}
+.edge{fill:none;stroke:var(--edge);stroke-width:2}
+.arrhead{fill:var(--edge)}
+.sec-nav{display:flex;justify-content:space-between;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.sec-nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.94em;padding:10px 4px;min-height:40px}
+.sec-nav .next{text-align:right}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+mark.cur{background:var(--mark-cur)}
+#menuBtn{display:none}
+#scrim{display:none}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 30px;line-height:1.7}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(6,12,20,.78);z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+#modal.open{display:flex}
+.modal-box{background:var(--panel);color:var(--ink);border-radius:16px;max-width:1060px;width:100%;max-height:92dvh;display:flex;flex-direction:column;overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.modal-head b{flex:1;font-size:15px}
+.modal-head button{min-width:40px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;cursor:pointer;font-size:16px}
+.modal-body{overflow:auto;padding:20px;background:var(--bg)}
+.modal-body svg{width:100%;height:auto;display:block;transform-origin:top left}
+@media (max-width:900px){
+  aside{position:fixed;left:0;top:0;transform:translateX(-105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;width:min(320px,86vw);flex-basis:auto;box-shadow:0 0 60px rgba(0,0,0,.4)}
+  body.drawer-open aside{transform:none;visibility:visible;transition:transform .25s}
+  body.drawer-open #menuBtn{display:none}
+  #scrim{display:block;position:fixed;inset:0;background:rgba(6,12,20,.55);z-index:55;opacity:0;pointer-events:none;transition:opacity .25s}
+  body.drawer-open #scrim{opacity:1;pointer-events:auto}
+  #menuBtn{display:inline-flex;align-items:center;gap:8px;position:fixed;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;min-height:48px;padding:0 18px;font-size:15px;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+  main{padding:18px 14px 96px}
+  .lesson{padding:26px 20px 20px;border-radius:15px}
+  .hero{padding:24px 20px}
+}
+@media (max-width:640px){
+  .table-wrap{overflow:visible;border:none}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 14px;background:var(--panel)!important}
+  td{border-top:1px solid var(--line);padding:9px 0}
+  td:first-child{border-top:none;font-weight:700}
+  td::before{content:attr(data-label);display:block;font-size:11.5px;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:2px}
+  td:first-child::before{display:none}
+  .sec-nav{flex-direction:column;gap:2px}.sec-nav .next{text-align:left}
+  .chart-body{padding:8px 2px}
+}
+@media print{aside,#menuBtn,#progress,#modal{display:none!important}main{padding:0}.lesson,.hero{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="layout">
+<aside id="sidebar" aria-label="目录">
+  <div class="side-head">
+    <div class="side-title">EDS学习</div>
+    <div class="side-sub">小白版 · 10 课 + 4 附录<br>从存储基础到 aStor 统一存储与销售打法</div>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="搜索全文，如：纠删码" aria-label="搜索全文">
+      <button type="submit" aria-label="搜索">搜</button>
+    </form>
+    <div id="searchInfo" aria-live="polite"></div>
+  </div>
+  <nav class="toc"><ul><li class="toc-item" data-sec="s1">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第1课 存储是干什么的" aria-expanded="false"><span>›</span></button>
+      <a href="#s1" data-target="s1"><span class="toc-num">01</span>第1课 存储是干什么的</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv3"><a href="#h1" data-target="h1">数据分两种：整齐的和不整齐的</a></li><li class="toc-sub lv3"><a href="#h2" data-target="h2">三种存法：块、文件、对象</a></li><li class="toc-sub lv3"><a href="#h3" data-target="h3">几个绕不开的名词</a></li></ul></li><li class="toc-item" data-sec="s2">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第2课 传统存储为什么不够用了" aria-expanded="false"><span>›</span></button>
+      <a href="#s2" data-target="s2"><span class="toc-num">02</span>第2课 传统存储为什么不够用了</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv3"><a href="#h4" data-target="h4">数据涨得太快</a></li><li class="toc-sub lv3"><a href="#h5" data-target="h5">痛点一：数据散得到处都是</a></li><li class="toc-sub lv3"><a href="#h6" data-target="h6">痛点二：扩容贵，还被绑住</a></li><li class="toc-sub lv3"><a href="#h7" data-target="h7">痛点三：小文件又多又慢</a></li><li class="toc-sub lv3"><a href="#h8" data-target="h8">痛点四：AI 来了，数据喂不饱</a></li><li class="toc-sub lv3"><a href="#h9" data-target="h9">结论</a></li></ul></li><li class="toc-item" data-sec="s3">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第3课 深信服为什么做存储" aria-expanded="false"><span>›</span></button>
+      <a href="#s3" data-target="s3"><span class="toc-num">03</span>第3课 深信服为什么做存储</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv3"><a href="#h10" data-target="h10">阶段一：入局 SDS，抓住非结构化爆发</a></li><li class="toc-sub lv3"><a href="#h11" data-target="h11">阶段二：深耕文件存储，EDS 登场</a></li><li class="toc-sub lv3"><a href="#h12" data-target="h12">阶段三：aStor 统一存储，面向 AI</a></li><li class="toc-sub lv3"><a href="#h13" data-target="h13">凭什么赢</a></li></ul></li><li class="toc-item" data-sec="s4">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第4课 EDS 是什么" aria-expanded="false"><span>›</span></button>
+      <a href="#s4" data-target="s4"><span class="toc-num">04</span>第4课 EDS 是什么</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv3"><a href="#h14" data-target="h14">老问题一：传统 NAS 扩展性差、高端太贵</a></li><li class="toc-sub lv3"><a href="#h15" data-target="h15">老问题二：分布式 NAS 小文件性能差</a></li><li class="toc-sub lv3"><a href="#h16" data-target="h16">凤凰架构：全自研的底子</a></li><li class="toc-sub lv3"><a href="#h17" data-target="h17">落地效果</a></li></ul></li><li class="toc-item" data-sec="s5">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 5 课 aStor 统一存储是什么" aria-expanded="false"><span>›</span></button>
+      <a href="#s5" data-target="s5"><span class="toc-num">05</span>第 5 课 aStor 统一存储是什么</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv2"><a href="#h18" data-target="h18">三个统一，记住「找得到、用得快、存得起」</a></li><li class="toc-sub lv2"><a href="#h19" data-target="h19">全闪和混闪有什么区别</a></li><li class="toc-sub lv2"><a href="#h20" data-target="h20">2+3 架构怎么理解</a></li><li class="toc-sub lv2"><a href="#h21" data-target="h21">和 EDS 是什么关系</a></li></ul></li><li class="toc-item" data-sec="s6">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 6 课 核心能力人话版" aria-expanded="false"><span>›</span></button>
+      <a href="#s6" data-target="s6"><span class="toc-num">06</span>第 6 课 核心能力人话版</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv2"><a href="#h22" data-target="h22">性能：四种数据都快，不偏科</a></li><li class="toc-sub lv2"><a href="#h23" data-target="h23">协议互通：一份数据，两种读法</a></li><li class="toc-sub lv2"><a href="#h24" data-target="h24">对象目录桶和多版本：找得快，改得回</a></li><li class="toc-sub lv2"><a href="#h25" data-target="h25">向量存储：给 AI 知识库的索引</a></li><li class="toc-sub lv2"><a href="#h26" data-target="h26">冷热分层和纠删码：省钱的两招</a></li><li class="toc-sub lv2"><a href="#h27" data-target="h27">FAB 提炼成客户价值句</a></li><li class="toc-sub lv2"><a href="#h28" data-target="h28">影石案例一句话</a></li></ul></li><li class="toc-item" data-sec="s7">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 7 课 四类业务场景" aria-expanded="false"><span>›</span></button>
+      <a href="#s7" data-target="s7"><span class="toc-num">07</span>第 7 课 四类业务场景</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv2"><a href="#h29" data-target="h29">一、研发设计：工程师等不起</a></li><li class="toc-sub lv2"><a href="#h30" data-target="h30">二、生产质检：图片海量，还要能追溯</a></li><li class="toc-sub lv2"><a href="#h31" data-target="h31">三、办公共享与业务附件：量大、杂、成本敏感</a></li><li class="toc-sub lv2"><a href="#h32" data-target="h32">四、核心备份：关键数据要有后悔药</a></li><li class="toc-sub lv2"><a href="#h33" data-target="h33">销售一张图提炼</a></li></ul></li><li class="toc-item" data-sec="s8">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 8 课 四个销售场景打法" aria-expanded="false"><span>›</span></button>
+      <a href="#s8" data-target="s8"><span class="toc-num">08</span>第 8 课 四个销售场景打法</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv2"><a href="#h34" data-target="h34">场景一 研发设计存储（p.74-77）</a></li><li class="toc-sub lv2"><a href="#h35" data-target="h35">场景二 产线质检存储（p.79-81）</a></li><li class="toc-sub lv2"><a href="#h36" data-target="h36">场景三 非结构化统一存储（p.83-85）</a></li><li class="toc-sub lv2"><a href="#h37" data-target="h37">场景四 核心业务存储（p.87-89）</a></li></ul></li><li class="toc-item" data-sec="s9">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 9 课 怎么找客户" aria-expanded="false"><span>›</span></button>
+      <a href="#s9" data-target="s9"><span class="toc-num">09</span>第 9 课 怎么找客户</a></div>
+      <ul class="toc-subs"><li class="toc-sub lv2"><a href="#h38" data-target="h38">两大障碍（p.91-92）</a></li><li class="toc-sub lv2"><a href="#h39" data-target="h39">招一 AI 商机助手：找对人、做对事（p.93-98）</a></li><li class="toc-sub lv2"><a href="#h40" data-target="h40">招二 大云联合与老客激活（p.100-104）</a></li><li class="toc-sub lv2"><a href="#h41" data-target="h41">招三 区域造势三招（p.106-111）</a></li></ul></li><li class="toc-item" data-sec="s10">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 第 10 课 客户常问 FAQ" aria-expanded="false"><span>›</span></button>
+      <a href="#s10" data-target="s10"><span class="toc-num">10</span>第 10 课 客户常问 FAQ</a></div>
+      <ul class="toc-subs"></ul></li><li class="toc-item" data-sec="s11">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 附录一 人话小词典" aria-expanded="false"><span>›</span></button>
+      <a href="#s11" data-target="s11"><span class="toc-num">11</span>附录一 人话小词典</a></div>
+      <ul class="toc-subs"></ul></li><li class="toc-item" data-sec="s12">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 附录二 数字别乱报" aria-expanded="false"><span>›</span></button>
+      <a href="#s12" data-target="s12"><span class="toc-num">12</span>附录二 数字别乱报</a></div>
+      <ul class="toc-subs"></ul></li><li class="toc-item" data-sec="s13">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 附录三 案例一句话速查" aria-expanded="false"><span>›</span></button>
+      <a href="#s13" data-target="s13"><span class="toc-num">13</span>附录三 案例一句话速查</a></div>
+      <ul class="toc-subs"></ul></li><li class="toc-item" data-sec="s14">
+      <div class="toc-row"><button class="chev" aria-label="展开或收起 附录四 页码覆盖索引" aria-expanded="false"><span>›</span></button>
+      <a href="#s14" data-target="s14"><span class="toc-num">14</span>附录四 页码覆盖索引</a></div>
+      <ul class="toc-subs"></ul></li></ul></nav>
+  <div class="tools">
+    <span class="lbl">字号</span>
+    <button id="fontMinus" aria-label="减小字号">A−</button>
+    <button id="fontPlus" aria-label="增大字号">A＋</button>
+    <span class="spacer"></span>
+    <button id="themeBtn" aria-label="切换深色浅色">🌙 深色</button>
+  </div>
+</aside>
+<div id="scrim"></div>
+<main>
+  <div class="wrap">
+    <div class="hero" id="top"><p class="p">这版按小白理解的顺序讲：先懂存储是干什么的、传统存储为什么不够用，再懂深信服为什么做存储、EDS 和 aStor 统一存储是什么，最后懂卖给谁、怎么找客户。术语出现就解释。</p><p class="p lead">一句话先记住：EDS 是深信服的高性能文件存储，aStor 统一存储是它的升级版，一套底座同时存块、文件、对象三类数据，传统业务和 AI 应用共用。</p></div>
+    <article id="article"><section class="lesson" id="s1">
+      <header class="lesson-head"><span class="lesson-kicker">第 1 / 10 课</span><h2 class="lesson-title">第1课 存储是干什么的</h2></header>
+      <p class="p">先说最基础的一句：服务器负责算，存储负责存。CPU 和内存像人的大脑和桌面，算得快但关机就清空；存储像仓库和档案柜，数据长期放在那里，断电也不丢。企业所有系统——ERP、报工、图纸、质检照片——最后都要落到存储上，所以存储慢了，再快的服务器也只能干等。</p><h3 id="h1" class="subhead">数据分两种：整齐的和不整齐的</h3><p class="p"><strong>结构化数据</strong>：有固定格式、能整齐排进表格的数据，比如订单号、金额、库存数量。相当于仓库里贴好标签、码放整齐的箱子，查什么一目了然。银行交易、ERP 账目都是这类。</p><p class="p"><strong>非结构化数据</strong>：没有固定格式的数据，比如照片、视频、设计图纸、质检图片、合同附件、监控录像。相当于仓库里堆的各种形状的包裹，大小不一、不好归类。课件 p.7 给的口径是：结构化/半结构化约占容量 20%，非结构化约占 80%，而且涨得最快。这门课的主角就是后者。</p><p class="p">中间还有半结构化数据，比如带标签的日志文件，有点格式但不整齐，知道有这个概念就行。</p><h3 id="h2" class="subhead">三种存法：块、文件、对象</h3><p class="p">同样的数据，存取方式有三种，区别像三种取货方式：</p><div class="table-wrap"><table><thead><tr><th>存法</th><th>生活类比</th><th>怎么用</th><th>典型场景</th></tr></thead><tbody><tr><td data-label="存法">块存储</td><td data-label="生活类比">整块硬盘</td><td data-label="怎么用">系统把它当一块裸硬盘，自己决定怎么分区、怎么放</td><td data-label="典型场景">数据库、虚拟机，追求快和稳</td></tr><tr><td data-label="存法">文件存储</td><td data-label="生活类比">共享文件夹</td><td data-label="怎么用">有目录层级，像电脑里的文件夹，多人共享打开</td><td data-label="典型场景">办公共享、研发图纸、质检图片</td></tr><tr><td data-label="存法">对象存储</td><td data-label="生活类比">快递柜凭单号取</td><td data-label="怎么用">每个文件给一个编号，凭编号存取，不讲究目录</td><td data-label="典型场景">海量归档、网盘、AI 数据湖</td></tr></tbody></table></div><p class="p"><strong>块存储（Block Storage）</strong>：把存储切成一块块空间交给服务器，服务器当本地硬盘用。相当于租给你一整间毛坯仓库，怎么摆你自己定。数据库最爱这种，因为快、延迟低。</p><p class="p"><strong>文件存储（File Storage）</strong>：按文件夹目录组织，多台电脑共享访问。相当于公司共享盘，大家按部门文件夹存取。研发图纸、办公文件、医疗影像常用这种。</p><p class="p"><strong>对象存储（Object Storage）</strong>：每个文件打包成一个对象，给个唯一编号，凭编号存取。相当于快递柜，东西再多也不用记放在哪一层，扫码就取。适合数量巨大、很少改动的归档数据和 AI 训练数据。</p><h3 id="h3" class="subhead">几个绕不开的名词</h3><p class="p"><strong>NAS</strong>：网络附加存储，简单说就是一台专门提供共享文件夹的设备，插上网络大家都能访问。相当于办公室角落那台共享文件柜，方便但容量和性能有限。</p><p class="p"><strong>SAN</strong>：存储区域网络，把存储设备用专用网络连给服务器，服务器看到的是一块块硬盘。相当于给仓库和车间之间修了条专用高速路，块存储常走这条路。</p><p class="p"><strong>集中式存储（阵列）</strong>：一台高端专用设备包办存储，性能强但贵，扩容要买同品牌。相当于请一家专业仓储公司，服务好但价格高、换供应商难。</p><p class="p"><strong>分布式存储</strong>：很多台普通服务器组队，每台出一部分硬盘，软件把它们拼成一个大池子。相当于众筹仓库，缺容量就再拉一台机器入伙，扩展便宜灵活。课件 p.9 说它最大可扩到百 PB 级，任一台机器坏了业务不中断。</p><p class="p"><strong>软件定义存储（SDS，Software-Defined Storage）</strong>：存储能力主要靠软件实现，硬件用普通服务器就行。相当于厨艺在厨师不在锅，换口锅照样做菜。深信服是软件厂商，这正是它切入存储的底气。</p><p class="p"><strong>PB、TB 是多大</strong>：1TB 约等于 1000GB，1PB 约等于 1000TB。课件 p.6 的例子：一台智能分析设备一年产生 10PB 数据，一家数字化智慧工厂一年 300PB。记住 PB 是企业级海量数据的单位就行。</p><figure class="chart" tabindex="0" role="button" aria-label="放大查看：企业数据：两种数据 × 三种存法" data-title="企业数据：两种数据 × 三种存法"><figcaption><span>企业数据：两种数据 × 三种存法</span><span class="zoom-hint">点击放大 ⤢</span></figcaption><div class="chart-body"><svg viewBox="0 0 880 360" role="img" aria-label="企业数据分类与三种存法流程图"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<path class="edge" d="M150,180 C190,180 195,88 238,88" marker-end="url(#arr)"/><path class="edge" d="M150,190 C190,190 195,268 238,268" marker-end="url(#arr)"/>
+<path class="edge" d="M408,88 L498,88" marker-end="url(#arr)"/><path class="edge" d="M408,248 C455,248 455,178 498,178" marker-end="url(#arr)"/><path class="edge" d="M408,288 C455,288 455,288 498,288" marker-end="url(#arr)"/>
+<g class="node root"><rect x="20" y="152" width="130" height="56" rx="12"/><text x="85.0" y="186.0" text-anchor="middle"><tspan x="85.0" dy="0">企业数据</tspan></text></g>
+<g class="node n"><rect x="240" y="60" width="168" height="56" rx="12"/><text x="324.0" y="84.0" text-anchor="middle"><tspan x="324.0" dy="0">结构化数据</tspan><tspan x="324.0" dy="20">约 20%</tspan></text></g>
+<g class="node hot"><rect x="240" y="240" width="168" height="56" rx="12"/><text x="324.0" y="264.0" text-anchor="middle"><tspan x="324.0" dy="0">非结构化数据</tspan><tspan x="324.0" dy="20">约 80%</tspan></text></g>
+<g class="node n"><rect x="500" y="60" width="220" height="56" rx="12"/><text x="610.0" y="84.0" text-anchor="middle"><tspan x="610.0" dy="0">块存储</tspan><tspan x="610.0" dy="20">数据库</tspan></text></g>
+<g class="node n"><rect x="500" y="150" width="220" height="56" rx="12"/><text x="610.0" y="174.0" text-anchor="middle"><tspan x="610.0" dy="0">文件存储</tspan><tspan x="610.0" dy="20">图纸 · 影像</tspan></text></g>
+<g class="node n"><rect x="500" y="260" width="220" height="56" rx="12"/><text x="610.0" y="284.0" text-anchor="middle"><tspan x="610.0" dy="0">对象存储</tspan><tspan x="610.0" dy="20">归档与 AI</tspan></text></g>
+</svg></div></figure><p class="p summary"><strong>本课一句话总结</strong>：存储是企业的仓库，非结构化数据占大头且涨最快，块、文件、对象是三种取货方式。</p><p class="p ask"><strong>客户可能会问</strong>：「我们有共享盘了，为什么还要专门的存储？」答法：共享盘解决几个人存文件，解决不了几亿个文件、几百人同时读写、机器坏了数据不丢。规模上去了，就需要企业级存储。</p><nav class="sec-nav"><span></span><a class="next" href="#s2">第2课 传统存储为什么不够用了 →</a></nav></section><section class="lesson" id="s2">
+      <header class="lesson-head"><span class="lesson-kicker">第 2 / 10 课</span><h2 class="lesson-title">第2课 传统存储为什么不够用了</h2></header>
+      <h3 id="h4" class="subhead">数据涨得太快</h3><p class="p">课件 p.6 引 IDC 数据：到 2027 年全球数据总量 285ZB，非结构化占比 86%，中国增速最快。ZB 你不用记，记住结论就行：数据量在爆炸，而且爆的主要是非结构化数据——质检照片、监控视频、研发图纸、AI 训练素材。</p><h3 id="h5" class="subhead">痛点一：数据散得到处都是</h3><p class="p">课件 p.8 画得很形象：办公资料散在各部门的低端 NAS 和个人电脑里，附件存在阵列和超融合里，生产数据在产线设备里。后果是找不到、管不住、安不安全没人知道。员工离职带走资料、硬盘坏了丢文件，都是这么来的。</p><h3 id="h6" class="subhead">痛点二：扩容贵，还被绑住</h3><p class="p">传统阵列硬件溢价高，买的时候贵，维保更贵，扩容只能找原厂。课件 p.8 原话：阵列存储硬件溢价高，在高溢价硬件基础上收高额维保费，隐性成本高。用超融合多副本存附件也不划算，副本占空间，单位成本高。</p><h3 id="h7" class="subhead">痛点三：小文件又多又慢</h3><p class="p">质检照片、EDA 芯片设计文件，特点是单个不大但数量惊人，动辄上亿个。传统 NAS 处理亿级文件时性能极慢，搜索查询都卡（课件 p.13）。就像档案室只有一个人管，文件少时还行，堆到上亿份，找一份要翻半天。</p><h3 id="h8" class="subhead">痛点四：AI 来了，数据喂不饱</h3><p class="p">课件 p.31-32 讲 AI 时代的新瓶颈：传统业务要稳，AI 业务要快，数据却分散在块、文件、对象多套存储里。AI 要用数据，只能全量复制一份到自己的存储，搬运慢、副本多、还容易不一致。结果是昂贵的 GPU 算力在等数据，训练周期被拉长。课件原话：算力持续等待数据，GPU 利用率难以充分释放。</p><h3 id="h9" class="subhead">结论</h3><p class="p">传统存储不是不能用，是跟不上：数据量、文件数、AI 供给速度都超出了它当年的设计。课件 p.9 的数据：2024 年全国传统存储份额下降 1.7%，分布式存储增长 1.5%。市场正在从烟囱式架构转向分布式，这就是深信服入局的窗口。</p><p class="p summary"><strong>本课一句话总结</strong>：数据暴增、分散孤岛、扩容被绑、小文件慢、AI 喂不饱，五件事一起把传统存储逼到了墙角。</p><p class="p ask"><strong>客户可能会问</strong>：「我们现在的存储还能用，为什么要换？」答法：能用和跟得上是两回事。先看三个数：数据一年涨多少、文件有多少个、AI 或新业务有没有等数据的情况。有一项亮红灯，就该提前规划，而不是等爆了再救火。</p><nav class="sec-nav"><a class="prev" href="#s1">← 第1课 存储是干什么的</a><a class="next" href="#s3">第3课 深信服为什么做存储 →</a></nav></section><section class="lesson" id="s3">
+      <header class="lesson-head"><span class="lesson-kicker">第 3 / 10 课</span><h2 class="lesson-title">第3课 深信服为什么做存储</h2></header>
+      <p class="p">课件 p.4 开头就摆了三个疑问：传统存储市场这么成熟，为什么还要做？头部厂商都有存储，深信服凭什么赢？AI 时代做统一存储，跟友商的统一有什么不一样？这一课就是回答这三个问题。</p><h3 id="h10" class="subhead">阶段一：入局 SDS，抓住非结构化爆发</h3><p class="p">深信服起步用的是 Ceph。<strong>Ceph</strong> 是开源的分布式存储软件，免费、能用，很多人拿它做归档存储。相当于用现成的开源工具先开张，解决有没有的问题，主打归档类场景，课件 p.28 标注这个阶段约 1 亿体量。</p><p class="p">很快遇到天花板：课件 p.10 说 SDS 赛道同质化严重，大家都基于 Ceph 二次开发，底层同源，只能拼价格；质量问题频发，排查周期长；客户分不清各家区别，订单靠商务关系。用开源工具的人太多，做不出差异化。</p><h3 id="h11" class="subhead">阶段二：深耕文件存储，EDS 登场</h3><p class="p">深信服的判断是换个战场打：块存储有华为 Dorado、EMC 这样的巨头守着，硬刚没机会；对象存储市场小、门槛低，建不起壁垒；文件存储存量大、增量大、客户满意度低，是最有机会的战场（课件 p.12）。于是投入自研，做出高性能文件存储 EDS，底层是全自研的凤凰架构，下一课细讲。这个阶段课件标注约 10 亿体量，文件存储做到 IDC 第四。</p><h3 id="h12" class="subhead">阶段三：aStor 统一存储，面向 AI</h3><p class="p">文件存储打赢了，但新问题来了：课件 p.19 说方案不完整（只有混闪、没有全闪）、赛道太窄（只做文件）、AI 来了原有架构承接不了。于是升级为 aStor 统一存储：一套底座同时承载块、文件、对象，传统业务和 AI 业务共用，数据不用搬来搬去。课件 p.28 标注目标 50 亿体量，定位 AI 生产统一底座。</p><figure class="chart" tabindex="0" role="button" aria-label="放大查看：深信服存储三阶段演进" data-title="深信服存储三阶段演进"><figcaption><span>深信服存储三阶段演进</span><span class="zoom-hint">点击放大 ⤢</span></figcaption><div class="chart-body"><svg viewBox="0 0 880 300" role="img" aria-label="深信服存储三阶段演进流程图"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<path class="edge" d="M262,82 L318,82" marker-end="url(#arr)"/><path class="edge" d="M562,82 L618,82" marker-end="url(#arr)"/>
+<path class="edge" d="M141,118 L141,178" marker-end="url(#arr)"/><path class="edge" d="M441,118 L441,178" marker-end="url(#arr)"/><path class="edge" d="M741,118 L741,178" marker-end="url(#arr)"/>
+<g class="node n"><rect x="20" y="52" width="242" height="62" rx="12"/><text x="141.0" y="79.0" text-anchor="middle"><tspan x="141.0" dy="0">阶段一</tspan><tspan x="141.0" dy="20">Ceph 归档</tspan></text></g>
+<g class="node hot"><rect x="320" y="52" width="242" height="62" rx="12"/><text x="441.0" y="79.0" text-anchor="middle"><tspan x="441.0" dy="0">阶段二</tspan><tspan x="441.0" dy="20">EDS 文件存储</tspan></text></g>
+<g class="node root"><rect x="620" y="52" width="242" height="62" rx="12"/><text x="741.0" y="79.0" text-anchor="middle"><tspan x="741.0" dy="0">阶段三</tspan><tspan x="741.0" dy="20">aStor 统一存储</tspan></text></g>
+<g class="node sub"><rect x="51" y="180" width="180" height="52" rx="12"/><text x="141.0" y="212.0" text-anchor="middle"><tspan x="141.0" dy="0">解决有没有</tspan></text></g>
+<g class="node sub"><rect x="351" y="180" width="180" height="52" rx="12"/><text x="441.0" y="212.0" text-anchor="middle"><tspan x="441.0" dy="0">解决快不快</tspan></text></g>
+<g class="node sub"><rect x="651" y="180" width="180" height="52" rx="12"/><text x="741.0" y="212.0" text-anchor="middle"><tspan x="741.0" dy="0">解决全不全</tspan></text></g>
+</svg></div></figure><h3 id="h13" class="subhead">凭什么赢</h3><p class="p">课件的逻辑是三条：第一，非结构化数据爆发是真需求，赛道在增长；第二，深信服是软件厂商，分布式存储拼的是软件能力，有先天优势；第三，选文件存储这个友商集体做不好的细分战场切入，先立住再扩张。不是一上来跟巨头拼全线，而是单点突破、逐步升级。</p><p class="p summary"><strong>本课一句话总结</strong>：深信服做存储不是跟风，是看准非结构化爆发，从 Ceph 归档起步、靠 EDS 文件存储立足、向 aStor 统一存储升级的三步走。</p><p class="p ask"><strong>客户可能会问</strong>：「你们是做安全的，存储靠谱吗？」答法：不靠嘴说，靠三件事——自研架构不是套壳开源、文件存储已进市场第一梯队、累计交付超 80 万 TB 服务 1400 多家客户（课件 p.18、p.27 口径）。再用客户自己的业务做试用验证。</p><nav class="sec-nav"><a class="prev" href="#s2">← 第2课 传统存储为什么不够用了</a><a class="next" href="#s4">第4课 EDS 是什么 →</a></nav></section><section class="lesson" id="s4">
+      <header class="lesson-head"><span class="lesson-kicker">第 4 / 10 课</span><h2 class="lesson-title">第4课 EDS 是什么</h2></header>
+      <p class="p"><strong>EDS</strong> 是深信服的高性能文件存储产品，定位一句话：让海量文件存得下、找得快、读得快，尤其是小文件和混合负载场景。先理解它要解决的两个老问题。</p><h3 id="h14" class="subhead">老问题一：传统 NAS 扩展性差、高端太贵</h3><p class="p">课件 p.13 对比了三种老方案：服务器加本地盘共享，性能好成本低，但硬盘坏了数据没保护，容量最多几十 TB；服务器加 SAN 阵列，容量大些，但文件系统还是单机版，亿级文件就慢；传统 NAS 阵列，可靠性好，但容量满了只能再买一台，两个文件系统互不相通，容量越大成本越贵。共同毛病：要么不可靠，要么扩不动，要么贵。</p><p class="p"><strong>统一命名空间</strong>：不管底下有多少台机器，用户看到的永远是一个文件夹入口。相当于连锁仓库共用一个总台，扩建新仓不用换地址。传统 NAS 做不到这点，EDS 能。</p><h3 id="h15" class="subhead">老问题二：分布式 NAS 小文件性能差</h3><p class="p">分布式解决了扩展，但新问题是性能。课件 p.14 盘点了主要厂商，结论很直白：混合负载性能差、小文件性能一般，是业内共同难题。<strong>混合负载</strong>指大文件和小文件、读和写同时来的情况，比如一边传质检大图一边跑 EDA 小文件。<strong>EDA</strong> 是芯片设计用的工具软件，特点是海量小文件、高并发读写，是检验文件存储的硬骨头。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>课件 p.14 对华为、新华三、曙光、浪潮、XSKY、杉岩逐一点评，结论是国内分布式文件存储没有领导者，混合 IO 高性能是共同难题。竞品点评只供自己理解，对客户不要点名贬低。</p></blockquote><h3 id="h16" class="subhead">凤凰架构：全自研的底子</h3><p class="p">EDS 的底层叫<strong>凤凰架构</strong>，课件 p.15 的口径是两年、300 研发全投入、75000 人天。人话理解：别人用开源 Ceph 改一改，深信服自己从头写了一套，为高性能文件场景专门优化。架构分四层，你只需记住分工：协议层负责对外接待（CIFS、NFS、S3 等访问方式），服务层负责管目录和元数据，性能层负责缓存加速，存储层负责真正落盘。<strong>元数据</strong>就是文件的户口信息——名字、位置、大小，找文件先查它，查得快慢决定小文件体验。</p><p class="p"><strong>CIFS/NFS</strong>：两种共享文件夹的访问协议，Windows 常用 CIFS，Linux 常用 NFS。知道是打开共享盘的两种钥匙就行。</p><h3 id="h17" class="subhead">落地效果</h3><p class="p">课件 p.17 列了客户墙：医疗有浙江省肿瘤医院、湘雅医院、上海仁济等，AI 训练有影石创新，测绘有广东、四川、河北的地理信息机构，制造和 IC 设计有一串上市公司。p.18 市场成果：近 3 年复合增长率超 80%，2026 年第二季度以 10.1% 市占率位列中国文件存储市场第三，五年前排十多名。以上均为课件口径，对外引用前核实。</p><p class="p">课件 p.26 的性能实测也给了数字：小文件 IOPS、GB 级大文件读写对标国际一线。<strong>IOPS</strong> 是每秒能处理多少次读写，数字越大处理小文件越快。这类实测数字引用时要带测试条件，不要裸报。</p><p class="p summary"><strong>本课一句话总结</strong>：EDS 是深信服靠全自研凤凰架构打出的高性能文件存储，专治传统 NAS 扩不动、分布式 NAS 小文件慢。</p><p class="p ask"><strong>客户可能会问</strong>：「文件存储不就是共享盘吗，能有多大区别？」答法：文件少时没区别，文件上亿、几百人同时读写、还要保证机器坏了不丢数据时，区别就出来了。EDS 的价值在规模和性能同时上去的时候才显现。</p><nav class="sec-nav"><a class="prev" href="#s3">← 第3课 深信服为什么做存储</a><a class="next" href="#s5">第 5 课 aStor 统一存储是什么 →</a></nav></section><section class="lesson" id="s5">
+      <header class="lesson-head"><span class="lesson-kicker">第 5 / 10 课</span><h2 class="lesson-title">第 5 课 aStor 统一存储是什么</h2></header>
+      <p class="p">先用一句话记住：EDS 是把「文件存得快」这一件事做到极致，aStor 统一存储是把块、文件、对象、向量四种数据放进同一个底座，让传统业务和 AI 业务共用一套存储，不用各建一套、各搬一份。</p><p class="p">打个比方。过去企业像有好几个仓库：数据库一个仓、文件一个仓、图片视频一个仓，AI 来了还要再建一个仓。同一份影像，医生要看、模型要训练，就得在几个仓之间来回搬，搬一次等半天，还容易版本对不上。统一存储是把几个仓合并成一个大仓，里面分好区，门口一个总目录，谁要什么数据直接取，不用先搬家。课件 p.55 的原话就是这个意思：AI 时代数据不再沉睡，要跨部门、跨系统被调用，仓库越多，找货搬货的负担越重。</p><h2 id="h18" class="subhead">三个统一，记住「找得到、用得快、存得起」</h2><p class="p">课件 p.38 和 p.55 把产品讲成三个统一，对应客户的三句人话：</p><p class="p"><strong>统一承载各类业务，就是用得快、稳得住。</strong> 块、文件、对象、向量四种数据一个底座全接。块存储是给数据库、虚拟机用的，像给系统一块专属硬盘；文件存储是共享文件夹，图纸、文档放这里；对象存储是海量图片视频的仓库，按编号存取；向量存储是 AI 知识库的索引，帮智能体快速找相似内容。传统 ERP 要稳，AI 训练要快，一套底座两种都给，不用新业务一来就另起一套架构。</p><p class="p"><strong>统一治理全域数据，就是找得到。</strong> 数据可以分散在不同存储里，但有一个统一视图，也就是总目录：不用记住数据在哪，搜一下就能找到，还能把要用的数据临时预热到高速层。课件口径：3000 万个文件跨存储查找，从 32 分钟缩短到 5 秒（p.44）。存量老存储也能纳管进来，不必先全量搬迁才能看见数据。</p><p class="p"><strong>统一存储任意规模数据，就是存得起。</strong> 全闪和混闪可以按需组合、持续扩展。常用的热数据放高速层，不常用的冷数据放便宜的大容量层；要性能加性能，要容量加容量。从小规模起步，不用一开始就过度采购，旧投资也能保留。</p><figure class="chart" tabindex="0" role="button" aria-label="放大查看：aStor 统一存储：四种数据，一个底座" data-title="aStor 统一存储：四种数据，一个底座"><figcaption><span>aStor 统一存储：四种数据，一个底座</span><span class="zoom-hint">点击放大 ⤢</span></figcaption><div class="chart-body"><svg viewBox="0 0 920 430" role="img" aria-label="aStor统一存储底座流程图"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="arrhead"/></marker></defs>
+<path class="edge" d="M212,62 C280,62 290,200 358,205" marker-end="url(#arr)"/><path class="edge" d="M212,152 C280,152 290,208 358,212" marker-end="url(#arr)"/>
+<path class="edge" d="M212,242 C280,242 290,222 358,220" marker-end="url(#arr)"/><path class="edge" d="M212,332 C280,332 290,235 358,228" marker-end="url(#arr)"/>
+<path class="edge" d="M588,205 C640,205 645,82 698,82" marker-end="url(#arr)"/><path class="edge" d="M588,215 L698,215" marker-end="url(#arr)"/><path class="edge" d="M588,228 C640,228 645,348 698,348" marker-end="url(#arr)"/>
+<g class="node n"><rect x="20" y="34" width="192" height="56" rx="12"/><text x="116.0" y="58.0" text-anchor="middle"><tspan x="116.0" dy="0">块</tspan><tspan x="116.0" dy="20">数据库和虚拟机</tspan></text></g>
+<g class="node n"><rect x="20" y="124" width="192" height="56" rx="12"/><text x="116.0" y="148.0" text-anchor="middle"><tspan x="116.0" dy="0">文件</tspan><tspan x="116.0" dy="20">图纸和文档</tspan></text></g>
+<g class="node n"><rect x="20" y="214" width="192" height="56" rx="12"/><text x="116.0" y="238.0" text-anchor="middle"><tspan x="116.0" dy="0">对象</tspan><tspan x="116.0" dy="20">图片和视频</tspan></text></g>
+<g class="node hot"><rect x="20" y="304" width="192" height="56" rx="12"/><text x="116.0" y="328.0" text-anchor="middle"><tspan x="116.0" dy="0">向量</tspan><tspan x="116.0" dy="20">AI 知识库</tspan></text></g>
+<g class="node root"><rect x="360" y="178" width="228" height="76" rx="12"/><text x="474.0" y="212.0" text-anchor="middle"><tspan x="474.0" dy="0">aStor</tspan><tspan x="474.0" dy="20">统一存储底座</tspan></text></g>
+<g class="node sub"><rect x="700" y="54" width="200" height="56" rx="12"/><text x="800.0" y="78.0" text-anchor="middle"><tspan x="800.0" dy="0">找得到</tspan><tspan x="800.0" dy="20">统一视图</tspan></text></g>
+<g class="node sub"><rect x="700" y="187" width="200" height="56" rx="12"/><text x="800.0" y="211.0" text-anchor="middle"><tspan x="800.0" dy="0">用得快</tspan><tspan x="800.0" dy="20">高性能供给</tspan></text></g>
+<g class="node sub"><rect x="700" y="320" width="200" height="56" rx="12"/><text x="800.0" y="344.0" text-anchor="middle"><tspan x="800.0" dy="0">存得起</tspan><tspan x="800.0" dy="20">冷热分层扩展</tspan></text></g>
+</svg></div></figure><h2 id="h19" class="subhead">全闪和混闪有什么区别</h2><p class="p">两者都叫统一存储，是同一个产品名的两种形态，底层是同一套自研软件，只是适配的硬件不同（课件 p.24）。推统一存储不要求全闪混闪同时配，按客户需求选。</p><p class="p"><strong>全闪</strong>：全部用 NVMe 高速固态盘，单台双控制器形态，像跑车，贵但快。适合核心数据库、AI 训练、EDA 芯片设计这类等不起的业务。</p><p class="p"><strong>混闪</strong>：少量高速盘做缓存加大量机械硬盘存容量，通用服务器集群形态，像货车加一辆摩托开道，容量大、成本低。适合海量图片视频、备份归档、办公共享这类量大但不要求极致速度的数据。</p><p class="p">两者可以组合：热数据在全闪，冷数据自动流到混闪，这叫数据流动。课件 p.56 说明，数据流动依赖全闪作为入口做策略配置，没有全闪就没有流动能力，这一点跟客户谈方案时要说清。</p><h2 id="h20" class="subhead">2+3 架构怎么理解</h2><p class="p">课件 p.24 提出这个问题但没有逐字展开，结合 p.35 和 p.54 的说法，2+3 指两种起步形态：全闪 2 节点起步，单框双控制器，节点直连不用交换机；混闪 3 节点起步，配交换机组集群。两种形态容量和性能都能线性扩展，就是加节点就涨。这一条是按课件多页内容推断的，正式对客户讲之前建议跟老师确认口径。</p><h2 id="h21" class="subhead">和 EDS 是什么关系</h2><p class="p">是演进关系，不是两个并列产品。课件 p.28 的三阶段：第一阶段 Ceph 归档存储，第二阶段文件存储 EDS，主打文件高性能，在芯片设计、医疗影像、测绘等场景打开市场；第三阶段统一存储 aStor，从只管文件扩展到块、文件、对象、向量全管，定位从第二存储升级为 AI 时代的核心数据底座。跟客户讲的时候可以说：EDS 证明了我们文件存得快，aStor 是把这个能力扩展成全业务底座。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>课件 p.25、p.56 的竞品对比口径，包括与华为、NetApp、XSKY 的差异说法，属于内部话术，对外引用前核实，不要原样发给客户。</p></blockquote><p class="p summary"><strong>本课一句话总结</strong>：aStor 统一存储就是一个底座管四种数据，解决找得到、用得快、存得起，全闪管快、混闪管量、组合管性价比。</p><p class="p ask"><strong>客户可能会问</strong>：我们还没有 AI 业务，现在上统一存储是不是太早？答法：统一存储先承载传统业务，AI 来了平滑过渡不用推倒重来；现在买的是不被未来卡住，课件 p.56 也是这个口径。</p><nav class="sec-nav"><a class="prev" href="#s4">← 第4课 EDS 是什么</a><a class="next" href="#s6">第 6 课 核心能力人话版 →</a></nav></section><section class="lesson" id="s6">
+      <header class="lesson-head"><span class="lesson-kicker">第 6 / 10 课</span><h2 class="lesson-title">第 6 课 核心能力人话版</h2></header>
+      <p class="p">这一课把课件 p.39 到 p.54 的能力清单翻译成人话。每项先说它解决什么问题，再说客户得到什么。</p><h2 id="h22" class="subhead">性能：四种数据都快，不偏科</h2><p class="p">块存储单节点 100 万 IOPS，IOPS 就是每秒能处理多少次读写，数字越大数据库越不卡；小文件 40 万 OPS，设计图纸、质检图片这类小文件打开快；大文件和对象读吞吐 120GB/s、写 40GB/s，视频素材、训练数据搬运快。以上是课件 p.40、p.54 口径，标注为 F6000T-H 单框性能，对外引用要带条件。对象存储还做了目录桶、高速传输通道等优化，课件 p.41 口径对象读 160GB/s。跟客户讲不用报一串数字，讲结果：急诊 CT 调阅从 5 秒缩到 0.5 秒、基因组分析从 12 小时缩到 2 小时（课件 p.40 场景口径）。</p><h2 id="h23" class="subhead">协议互通：一份数据，两种读法</h2><p class="p">协议就是系统访问数据的规矩，文件协议像按文件夹路径找，对象协议像按编号取货。过去一份数据用文件方式存，AI 训练想用对象方式读，就得复制一份，费时费空间还容易不一致。协议互通让同一份数据两种方式都能直接读，性能还不打折。像一本书既有目录又有索引，怎么查都行，不用印两本。</p><h2 id="h24" class="subhead">对象目录桶和多版本：找得快，改得回</h2><p class="p">目录桶是给对象存储加了层级目录，海量文件里定位数据集更快，像仓库货架有了分区编号。多版本是给数据留历史状态：单对象多版本是主流能力，课件 p.46 强调深信服做的是数据集级多版本，多个团队可以像用代码分支一样，基于同一份数据开实验分支，零拷贝不占额外空间，改坏了回滚到确认过的版本。客户价值是少复制、快验证、变更可追溯。</p><h2 id="h25" class="subhead">向量存储：给 AI 知识库的索引</h2><p class="p">向量是把文本、图片转成一串数字坐标，意思相近的内容坐标也接近，AI 检索就是找坐标最近的。向量存储就是存这些坐标并快速检索的仓库，支撑知识库问答和智能体记忆。课件 p.43、p.54 口径：32GB 内存可管理 10 亿向量，支持 S3 Vector 兼容接口，可以和块文件对象在同一平台起步，后续分离扩容。跟客户讲：知识库不用再单独买一套向量数据库，底座自带。</p><h2 id="h26" class="subhead">冷热分层和纠删码：省钱的两招</h2><p class="p">冷热分层：热数据是天天用的，放全闪高速层；冷数据是偶尔查的，自动流到混闪大容量层。像常用工具放手边、过季衣服放储藏室。课件口径每 TB 存储总成本降低至少 60%（p.44、p.54），引用前核实测算条件。</p><p class="p">纠删码，英文 EC：一种省空间的数据保护算法。副本是把数据完整复制几份，3 份要占 3 倍空间；纠删码是把数据切块再算出少量校验块，坏几块能算回来，比如 8 份数据加 2 份校验，10 份空间存 8 份数据，得盘率 80%，课件 p.54 口径最高 91%。像把一本书拆开存，丢几页能靠公式补回来。代价是恢复时要计算，所以课件强调重建速度。</p><p class="p">统一命名空间：所有数据在一个目录体系下，全闪混闪和第三方存储在同一个视图里，业务不用关心数据实际在哪一层。像全公司一个总机号码，分机在哪栋楼不用管。</p><h2 id="h27" class="subhead">FAB 提炼成客户价值句</h2><p class="p">课件 p.54 的 FAB 表，翻译成五句能直接讲的话：</p><ul class="list"><li>一套底座接四种数据，传统业务和 AI 不用各建一套，少复制少搬家。</li><li>性能对标国际一线，核心业务和 AI 训练都等得起，GPU 不空转。</li><li>可靠性课件口径 99.999%，文件分钟级、对象秒级恢复点，数据损失风险低。注意这个数字与超融合课件的可用性口径不是一回事，不要混用。</li><li>数据全域可见，找数据从半小时变几秒，训练任务启动快。</li><li>小步起步弹性扩展，今天的投入未来继续用，不推倒重来。</li></ul><h2 id="h28" class="subhead">影石案例一句话</h2><p class="p">影石 Insta360 做智能影像，训练素材三年从 800TB 涨到 12PB，过去普通 NAS 容量只够两个月、性能卡顿让 GPU 空等；上了 2PB 全闪加混闪分层后，课件口径存储成本降低 30%、GPU 利用率提升 40%，p.51 另一处口径为利用率从 40% 多提升到 80% 多。两个口径并存，引用时选一个并注明课件出处，最好跟老师确认。</p><p class="p summary"><strong>本课一句话总结</strong>：核心能力就三件事，快、找得到、省钱，分别靠性能与协议互通、统一视图与多版本、分层与纠删码。</p><p class="p ask"><strong>客户可能会问</strong>：性能数字是实验室测的吧？答法：承认是特定配置实测，提出用客户自己的业务数据做 POC 验证，用结果说话。</p><nav class="sec-nav"><a class="prev" href="#s5">← 第 5 课 aStor 统一存储是什么</a><a class="next" href="#s7">第 7 课 四类业务场景 →</a></nav></section><section class="lesson" id="s7">
+      <header class="lesson-head"><span class="lesson-kicker">第 7 / 10 课</span><h2 class="lesson-title">第 7 课 四类业务场景</h2></header>
+      <p class="p">课件 p.58 到 p.72 把企业数据分成四类。讲场景的顺序是先认出客户属于哪类，再讲那类的痛，最后讲平台怎么帮。</p><h2 id="h29" class="subhead">一、研发设计：工程师等不起</h2><p class="p">场景：2D/3D 设计、工业仿真、AI 算法训练，设计师和算力服务器从存储读写素材。痛点：素材加载慢，工程师和 GPU 一起等；个人盘没配额、误删找不回；开源文件服务器坏盘修复慢。平台怎么帮：小文件高性能加多目录服务，配额和回收站，数据重建快，内置防勒索。案例一句：某客户 50 多名研发，4 到 5GB 素材目录打开从近 1 分钟缩到 40 到 50 秒，效率提升 16% 到 30%（课件 p.62 口径）。AI 训练案例：5 台 8 卡算力服务器被旧阵列 2GB/s 吞吐卡住，换 4 台 aStor 后读吞吐上限 8GB/s 以上（课件 p.64 口径）。</p><h2 id="h30" class="subhead">二、生产质检：图片海量，还要能追溯</h2><p class="p">场景：产线机台拍照判缺陷，AOI、X 光机台加 AI 复判，图片文本要长期留存供人工复检和质量回溯。痛点：机台多并发高，老机台系统旧只能无代理采集，数据增量大，过期要自动删，查询频次高。平台怎么帮：两种管理方式都支持，沿用 MES 的走文件存储对接，没有管理软件的用对象存储加内置元数据库做标签检索；压缩、纠删、过期删除降成本。案例在第 8 课销售场景展开，本课先记住：质检场景卖的是存得下、查得快、追溯得清。</p><h2 id="h31" class="subhead">三、办公共享与业务附件：量大、杂、成本敏感</h2><p class="p">场景：员工个人盘、部门共享、OA 和邮箱附件、PLM 图纸、MES 图片日志。痛点：个人盘要配额防误删，账号要对接域控，财务等关键部门要单独备份防勒索；附件增速远快于数据库表单，放在传统阵列或超融合上成本高，还会让超融合存算比失调，为扩存储被迫加算力节点。平台怎么帮：统一资源池管个人盘，配额、快照、回收站、防勒索齐全；附件从贵存储剥离到混闪大容量层。课件 p.69 还提到一个真实坑：员工装全盘扫描工具会把共享存储扫卡死，选型时要问清。</p><h2 id="h32" class="subhead">四、核心备份：关键数据要有后悔药</h2><p class="p">场景：给关键业务数据做备份或归档。痛点：备份窗口长、恢复慢、勒索病毒连备份一起加密。平台怎么帮：大容量混闪承接备份数据，纠删码省空间，文件分钟级、对象秒级恢复点（课件 p.39、p.54 口径），防勒索检测兜底。讲法上注意区分：副本防机器坏，备份防误删和勒索，两者分工不同。</p><h2 id="h33" class="subhead">销售一张图提炼</h2><p class="p">课件 p.72 的销售一张图，提炼成下表。客群和话术细节属于内部打法，标注内部参考。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>下表客群画像与匹配能力为课件内部销售指引，对外只讲客户价值部分。</p></blockquote><div class="table-wrap"><table><thead><tr><th>方案</th><th>卖给谁</th><th>客户的痛</th><th>我们匹配的能力</th><th>形态</th></tr></thead><tbody><tr><td data-label="方案">研发设计存储</td><td data-label="卖给谁">芯片设计、AI 训练、具身智能、基因测序、影视制作等</td><td data-label="客户的痛">大小文件处理慢，性能与成本矛盾，扩展难</td><td data-label="我们匹配的能力">小文件高 IOPS、大文件高吞吐，弹性扩展</td><td data-label="形态">全闪或混闪</td></tr><tr><td data-label="方案">产线质检存储</td><td data-label="卖给谁">PCB、锂电池、半导体、汽车与 3C 精密制造</td><td data-label="客户的痛">海量数据归档贵，追溯效率低，直存性能要求高</td><td data-label="我们匹配的能力">压缩与弹性纠删，标签检索，多维数据保护</td><td data-label="形态">混闪</td></tr><tr><td data-label="方案">非结构化统一存储</td><td data-label="卖给谁">上市企业、地市龙头、大型精密制造</td><td data-label="客户的痛">数据放传统阵列或超融合太贵，多套存储管理难</td><td data-label="我们匹配的能力">三节点起步一池多用，数据智能流动降成本</td><td data-label="形态">混闪</td></tr><tr><td data-label="方案">核心业务存储</td><td data-label="卖给谁">智慧工厂、专精特新、千人以上大企业</td><td data-label="客户的痛">老存储性能不足故障频发，满足不了未来规划</td><td data-label="我们匹配的能力">单节点百万 IOPS 双控高可靠，可承载 AI 演进</td><td data-label="形态">全闪</td></tr></tbody></table></div><p class="p">表中性能与成本数字均为课件 p.72 口径，引用前核实。</p><p class="p summary"><strong>本课一句话总结</strong>：四类场景对应四种痛，研发怕等、质检怕查不清、办公附件怕贵、备份怕恢复不了，认出客户的痛再讲对应的能力。</p><p class="p ask"><strong>客户可能会问</strong>：我们几类数据都有，是不是要买几套？答法：这正是统一存储的意义，一套底座分区承载，全闪混闪按数据热度组合，不用几套分开买分开管。</p><nav class="sec-nav"><a class="prev" href="#s6">← 第 6 课 核心能力人话版</a><a class="next" href="#s8">第 8 课 四个销售场景打法 →</a></nav></section><section class="lesson" id="s8">
+      <header class="lesson-head"><span class="lesson-kicker">第 8 / 10 课</span><h2 class="lesson-title">第 8 课 四个销售场景打法</h2></header>
+      <p class="p">前面几课讲产品，这课讲卖给谁、怎么开口。课件把客户分成四个场景，每个场景记住四件事：客户是谁、痛在哪、第一句话怎么切、拿哪个案例背书。案例数字均为课件口径，对外引用前核实授权。</p><h2 id="h34" class="subhead">场景一 研发设计存储（p.74-77）</h2><p class="p">客户画像一句话：芯片设计、AI 训练、具身智能、基因测序、影视制作、测绘遥感这类靠算力吃饭的团队，成百上千人同时读写同一套共享存储。</p><p class="p">痛点：大小文件混在一起最难伺候。GB 级大文件要吞吐，KB 级小文件要快，传统存储处理慢，研发进度被存储拖住；高端 NAS 性能行但贵，扩容和维保更贵；数据涨到 PB 级，传统架构扩不动。</p><p class="p">切入话术一句：「领导，咱研发用的共享存储现在多大、还剩多少，每年涨多少？高并发的时候卡不卡，卡起来会不会拖慢设计周期？」先摸底，再用同行案例引导。</p><p class="p">代表案例：江波龙（存储芯片）换掉原华为存储后小文件提升 1.5 倍、大文件提升 10 倍（p.74，课件口径）；影石创新 AI 训练单节点吞吐 2.5GB/s（p.74）。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>对 NetApp 打性价比和数据流动，对华为打小文件性能；客户被引导双活时，传递非结构化数据主流做法是灾备加异步复制（p.75）。</p></blockquote><h2 id="h35" class="subhead">场景二 产线质检存储（p.79-81）</h2><p class="p">客户画像一句话：PCB、锂电池、半导体、汽车和 3C 精密零部件、光伏、面板等精密制造工厂，产线用 AOI 自动光学检测拍照质检。</p><p class="p">痛点：机台每天产生百万甚至千万级质检图片，要长期保存，车规产品要存 15 年以上；图片找回来做质量追溯很慢；存这么多冷数据成本高；ADC 自动缺陷分类要秒级拿到图片分析，存储慢就拖产线。</p><p class="p">切入话术一句：「你们产线是人工质检还是 AOI 自动检测？质检图片要保存多少年，现在多大、每年涨多少？」</p><p class="p">代表案例：立讯精密交付 30PB，无损压缩让成本降低 70%（p.79，课件口径）；亿纬锂能 11PB，百亿数据秒级检索（p.79）。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>拓展优先级是先挖其他非结构化数据推统一存储，其次挖 AI 质检升级，最后才是单纯归档（p.80）。</p></blockquote><h2 id="h36" class="subhead">场景三 非结构化统一存储（p.83-85）</h2><p class="p">客户画像一句话：上市企业、地市龙头、大型精密制造，数据散在各部门各系统，办公共享、业务附件、研发、产线、备份五类数据都在涨。</p><p class="p">痛点：业务系统附件放传统阵列或超融合里太贵；办公共享数据暴增扩不动；研发生产数据涨得不可预测；买多套存储资源浪费、管理难、还有单点故障。</p><p class="p">切入话术一句：「您这边非结构化数据哪几类最多，现在各存在哪、每年涨多少？」开放式问题挖全五类，再封闭式查漏补缺。</p><p class="p">代表案例：深信服自己用 aStor 超 12PB，装 AI 数据、办公附件、网盘、研发测试、虚拟机备份（p.83）；小天才 500TB 承载 BPM、在线文档、财务、网盘、质检附件（p.83，案例表 p.85 标 900TB，口径不一引用前核实）。</p><h2 id="h37" class="subhead">场景四 核心业务存储（p.87-89）</h2><p class="p">客户画像一句话：千人以上大企业或智慧工厂，有 ERP、MES、BI 核心业务，还计划向 AI 演进。</p><p class="p">痛点：ERP 订单、MES 写入是高频小 IO，混闪扛不住就卡顿，订单提交慢、生产排程延误；BI 报表跑几小时，老板要数据等不起；老存储扩不动、维保贵，换低端全闪又怕刚换又卡。</p><p class="p">切入话术一句：「咱 ERP、MES、BI 用的什么存储？报表生成要多久，有没有老板临时要数据等几小时的情况？现有存储过保了没，续保贵不贵？」</p><p class="p">代表案例：力佳电机老戴尔存储故障导致 ERP 卡慢，换 aStor 全闪后性能提升 500%、订单响应提升 200%（p.87，课件口径）；上海璞泰来解决 ERP 月结卡慢，同时支撑 AI 业务（p.87）。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>对华为 Dorado 5 系打写性能和成本，对低端全闪打 NVMe 性能上限和未来演进，避免卷低价（p.88）。</p></blockquote><p class="p summary">本课一句话总结：四个场景就是四种客户处境，先判断客户处在哪种，再讲对应的痛和案例，不要把产品功能从头念。</p><nav class="sec-nav"><a class="prev" href="#s7">← 第 7 课 四类业务场景</a><a class="next" href="#s9">第 9 课 怎么找客户 →</a></nav></section><section class="lesson" id="s9">
+      <header class="lesson-head"><span class="lesson-kicker">第 9 / 10 课</span><h2 class="lesson-title">第 9 课 怎么找客户</h2></header>
+      <p class="p">产品再好，找不到对的客户也白搭。课件说拓展有两个障碍和三招破局。</p><h2 id="h38" class="subhead">两大障碍（p.91-92）</h2><p class="p">障碍一是找客户难：千行百业，真正有大体量生产级需求的客户稀缺，挨家拜访效率低，还容易陷入低端价格战。障碍二是摸底难：客户脑子里是传统存储认知，部门之间数据各管各的，单靠卖产品穿不透，需要先教育理念再谈方案。</p><h2 id="h39" class="subhead">招一 AI 商机助手：找对人、做对事（p.93-98）</h2><p class="p">找对人：把区域客户清单拿去总部评分，结合行业需求，筛出高价值客户，拜访前就知道这家值不值得敲门。做对事：AI Agent 根据客户数据识别机会点，自动匹配同行业案例和打法，销售进门就懂客户业务、出招有案例。课件用广西柳工举例：从重工龙头、智能工厂、仿真设计、万人办公等多个角度匹配案例，逐个击破（p.97）。渠道版已开放给合作伙伴，敏感订单数据脱敏（p.98）。</p><h2 id="h40" class="subhead">招二 大云联合与老客激活（p.100-104）</h2><p class="p">课件口径：八成产出在存量和大云联合。大云联合是借超融合、桌面云老客户的信任低门槛进场，备份、网盘、存算分离都是天然切入点；老客激活是从小切口入场、持续复购走向核心底座，比如浙江朗新从超融合备份扩到 14 台节点 1.5PB 统一存储（p.104）。HCI 加存储双轮有三大王牌方案：超融合加备份资源池、超融合加非结构化统一存储、超融合加统一存储存算分离（p.102）。</p><h2 id="h41" class="subhead">招三 区域造势三招（p.106-111）</h2><p class="p">一是声浪行动：区域活动重塑定位，讲清存储从信息化到数字化到 AI 时代的演进，浙江区请大华客户站台分享（p.107）。二是 AI 上下游活动：聚焦芯片半导体圈子，上海区用周末 CIO 小圈层拿到全闪大单和转介绍（p.109）。三是数智化底座样板点：让标杆客户现身说法，解决品牌认可不足、单场景价值有限、AI 需求偏少三个推广痛点（p.110-111）。</p><p class="p summary">本课一句话总结：先用 AI 工具找对人，再用案例做对事，老客户深耕复购，区域活动造势复制。</p><nav class="sec-nav"><a class="prev" href="#s8">← 第 8 课 四个销售场景打法</a><a class="next" href="#s10">第 10 课 客户常问 FAQ →</a></nav></section><section class="lesson" id="s10">
+      <header class="lesson-head"><span class="lesson-kicker">第 10 / 10 课</span><h2 class="lesson-title">第 10 课 客户常问 FAQ</h2></header>
+      <p class="p">课件 p.55-56 自带问答，改成人话如下，原意不变。</p><p class="p faq-q">问：客户为什么需要统一存储？ 答：过去每个部门各建一个仓库，一个应用配一套存储，数据各用各的。AI 时代数据不再沉睡，同一份影像既要给医生看也要给模型训练，同一批文档既要办公也要进知识库。仓库越多，跨仓找货、搬货、重复备货越成负担。客户要的不是再加一套 AI 存储，而是一套统一底座：不用重建大池子、不用频繁拷贝就能找到全量数据，找到后性能跟得上不让 GPU 干等，数据暴涨时成本还可控。</p><p class="p faq-q">问：统一存储到底统一在哪里？ 答：三件事。统一治理是给所有仓库建总目录，分散数据统一看见、统一检索，不用先全量搬迁；统一承载是同一套架构既跑数据库、虚拟化等传统业务，也跑 AI 训练；统一规模是全闪混闪按需组合，热数据用高性能、冷数据用经济容量，需要性能加性能、需要容量加容量。合起来就是找得到、用得快、存得起。</p><p class="p faq-q">问：客户 AI 还不成熟、数据量不大，怎么切入？ 答：现在是数字化到 AI 的过渡期，就像当年分布式存储替代传统阵列一样，方向不可逆，客户未来两三年一定往这走。先用传统业务切入，讲清趋势：这套底座现在承载传统业务，将来 AI 上线平滑过渡，不用推倒重来。</p><p class="p faq-q">问：和华为、NetApp、XSKY 比有什么区别？ 答：课件口径：对华为，性能可靠性对标之外，数据流动支持第三方、统一数据视图、平滑演进是差异；对 XSKY 等国内分布式，性能领先；对 NetApp，小文件性能全面对标且性价比更高。对外讲时落到演进价值，别只比参数。</p><blockquote class="internal"><span class="badge">⚠ 内部参考 · 不外发</span><p>以上竞品对比为课件口径，对外引用需核实，避免绝对化表述。</p></blockquote><p class="p faq-q">问：数据流动有哪些方案和场景？ 答：数据流动是把全闪当数据入口，热数据留在全闪、冷数据自动流到混闪或第三方存储。两个场景：一是客户既要大容量又要极致性能，用流动降成本，课件口径 TCO 降低 60%；二是老存储要替换，用纳管能力提升性能、无缝迁移，不用搬数据。注意没有全闪就没有流动能力。</p><p class="p faq-q">问：客户已有友商全闪和深信服混闪，怎么切入新全闪？ 答：本质是卖一台高性能存储，同时具备数据流动能力，用性能加流动的组合推动替换，而不是只拼硬件参数。</p><nav class="sec-nav"><a class="prev" href="#s9">← 第 9 课 怎么找客户</a><a class="next" href="#s11">附录一 人话小词典 →</a></nav></section><section class="lesson" id="s11">
+      <header class="lesson-head"><span class="lesson-kicker">附录</span><h2 class="lesson-title">附录一 人话小词典</h2></header>
+      <ul class="list"><li>结构化数据：有固定格式的数据，像表格里的订单、库存，一行一列整整齐齐。</li><li>非结构化数据：没固定格式的数据，像照片、视频、图纸、附件，仓库里各种形状的箱子。</li><li>块存储：把存储切成一块块裸空间给数据库、虚拟机用，像租毛坯房自己装修。</li><li>文件存储：按文件夹和文件存取，像共享网盘，适合办公和研发共享。</li><li>对象存储：每个文件当一个对象存，带标签好检索，适合海量图片和附件长期存。</li><li>NAS：网络附加存储，就是一台专门提供文件共享的设备，办公室共享盘的企业版。</li><li>SAN：存储区域网络，服务器和存储之间的高速专线，核心数据库常用。</li><li>SDS：软件定义存储，存储能力靠软件实现、装在通用服务器上，不绑定专用硬件。</li><li>分布式存储：多台机器组队共同存数据，一台坏了其他顶上，还能加机器扩容。</li><li>集中式存储：数据集中在一台专用阵列里，性能稳但扩容贵、怕单点。</li><li>全闪：全部用闪存盘，速度快成本高，适合核心业务和 AI 训练。</li><li>混闪：闪存加机械硬盘混合，热数据放闪存、冷数据放硬盘，性价比高。</li><li>NVMe：新一代闪存接口协议，速度比老接口快得多，全闪性能的地基。</li><li>IOPS：每秒能处理多少次读写请求，衡量小文件和数据库场景的快慢。</li><li>吞吐：每秒能搬多少数据，衡量大文件场景的快慢，单位 GB/s。</li><li>时延：一次读写等多久，越低越跟手，核心业务最敏感。</li><li>小文件性能：处理大量 KB 级小文件的速度，芯片设计、AI 训练的命门。</li><li>元数据：描述数据的数据，像图书的目录卡，找文件先查它。</li><li>纠删码（EC）：把数据切碎加校验分散存，坏几块能算回来，比多副本省空间。</li><li>得盘率：买的硬盘容量真正能用的比例，越高越不浪费。</li><li>数据流动：热数据自动留在高性能层、冷数据自动流到便宜层，不用人工搬。</li><li>冷热分层：按使用频率分开存放，常用的快存、不常用的便宜存。</li><li>协议互通：同一份数据能用文件和对象两种方式读，不用复制两份。</li><li>向量存储：存 AI 检索用的向量数据，支撑知识库问答这类应用。</li><li>RPO：出故障最多丢多久的数据，分钟级就是最多丢几分钟。</li><li>异步复制：数据事后同步到另一套存储做灾备，主备之间有时间差。</li><li>亚健康检测：硬盘还没坏先发现苗头，提前处理避免数据丢失。</li><li>AOI：自动光学检测，产线机器拍照检查产品缺陷，图片量巨大。</li><li>ADC：自动缺陷分类，用 AI 代替人工复检质检图片。</li><li>EDA：芯片设计软件，产生海量小文件，对存储小文件性能要求极高。</li><li>TCO：总拥有成本，买价加维保加扩容加人力的全部花费。</li></ul><nav class="sec-nav"><a class="prev" href="#s10">← 第 10 课 客户常问 FAQ</a><a class="next" href="#s12">附录二 数字别乱报 →</a></nav></section><section class="lesson" id="s12">
+      <header class="lesson-head"><span class="lesson-kicker">附录</span><h2 class="lesson-title">附录二 数字别乱报</h2></header>
+      <p class="p">以下均为课件口径，对外引用前核实条件和授权，不要脱离场景报数字。</p><div class="table-wrap"><table><thead><tr><th>数字</th><th>含义</th><th>页码</th></tr></thead><tbody><tr><td data-label="数字">单节点 100 万 IOPS</td><td data-label="含义">块存储性能</td><td data-label="页码">p.54、p.87</td></tr><tr><td data-label="数字">小文件 40 万 OPS，SPEC 比 NetApp A90 高 20%</td><td data-label="含义">小文件性能对标</td><td data-label="页码">p.54</td></tr><tr><td data-label="数字">大文件/对象吞吐 120GB/s、40GB/s</td><td data-label="含义">吞吐性能</td><td data-label="页码">p.54</td></tr><tr><td data-label="数字">可靠性 99.999%</td><td data-label="含义">整体可靠性宣称</td><td data-label="页码">p.54</td></tr><tr><td data-label="数字">每 TB TCO 降低至少 60%</td><td data-label="含义">分层加流动的成本宣称</td><td data-label="页码">p.44、p.54</td></tr><tr><td data-label="数字">1000 万文件加载 4 小时缩短至 2 分钟</td><td data-label="含义">数据预热效果</td><td data-label="页码">p.44、p.54</td></tr><tr><td data-label="数字">3000 万文件跨存储查找 32 分钟缩短至 5 秒</td><td data-label="含义">统一检索效果</td><td data-label="页码">p.54</td></tr><tr><td data-label="数字">得盘率最高 91%</td><td data-label="含义">大比例纠删码利用率</td><td data-label="页码">p.54</td></tr><tr><td data-label="数字">累计交付 818591 TB、服务 1400+ 客户</td><td data-label="含义">统一存储交付规模</td><td data-label="页码">p.27</td></tr><tr><td data-label="数字">市占率 10.1%、近 3 年复合增长超 80%</td><td data-label="含义">2026 年第二季度存储位次</td><td data-label="页码">p.18</td></tr><tr><td data-label="数字">影石成本降 30%、GPU 利用率提升 40%</td><td data-label="含义">AI 训练案例效果</td><td data-label="页码">p.50</td></tr><tr><td data-label="数字">立讯成本降低 70%</td><td data-label="含义">质检压缩加纠删效果</td><td data-label="页码">p.79</td></tr><tr><td data-label="数字">八成产出在大云联合与存量</td><td data-label="含义">订单结构判断</td><td data-label="页码">p.100</td></tr></tbody></table></div><nav class="sec-nav"><a class="prev" href="#s11">← 附录一 人话小词典</a><a class="next" href="#s13">附录三 案例一句话速查 →</a></nav></section><section class="lesson" id="s13">
+      <header class="lesson-head"><span class="lesson-kicker">附录</span><h2 class="lesson-title">附录三 案例一句话速查</h2></header>
+      <p class="p">均为课件口径，引用前核实授权。</p><ul class="list"><li>江波龙：芯片设计换存储后小文件提升 1.5 倍、大文件提升 10 倍（p.74）。</li><li>影石创新：2PB 全闪加混闪分层，素材三年从 800TB 涨到 12PB，成本降 30%（p.50-52）。</li><li>立讯精密：质检存储 30PB，无损压缩成本降 70%（p.79）。</li><li>亿纬锂能：质检存储 11PB，百亿数据秒级检索（p.79）。</li><li>深南电路：从 AOI 质检认可 aStor，扩到万人办公和 MES 附件（p.97）。</li><li>小天才：统一存储承载 BPM、文档、财务、网盘、质检附件（p.83）。</li><li>力佳电机：老存储故障致 ERP 卡慢，换全闪性能提升 500%（p.87）。</li><li>上海璞泰来：解决 ERP 月结卡慢，同时支撑 AI 业务（p.87）。</li><li>浙江朗新：从超融合备份扩到 14 节点 1.5PB 统一存储（p.104）。</li><li>中国汽车技术研究中心：三次复购，aStor 成数据中心核心底座（p.104）。</li><li>浙江大华：数十亿 MES 日志加万人办公加 AOI 质检统一承载（p.107）。</li><li>联邦制药：从 FC SAN 到超融合再到分布式存储的演进样板（p.111）。</li></ul><nav class="sec-nav"><a class="prev" href="#s12">← 附录二 数字别乱报</a><a class="next" href="#s14">附录四 页码覆盖索引 →</a></nav></section><section class="lesson" id="s14">
+      <header class="lesson-head"><span class="lesson-kicker">附录</span><h2 class="lesson-title">附录四 页码覆盖索引</h2></header>
+      <div class="table-wrap"><table><thead><tr><th>课</th><th>内容</th><th>课件页码</th></tr></thead><tbody><tr><td data-label="课">第 1 课</td><td data-label="内容">存储基础与数据类型</td><td data-label="课件页码">p.6-8 背景铺垫</td></tr><tr><td data-label="课">第 2 课</td><td data-label="内容">传统存储痛点</td><td data-label="课件页码">p.8、p.13-14、p.31-33</td></tr><tr><td data-label="课">第 3 课</td><td data-label="内容">深信服存储三阶段演进</td><td data-label="课件页码">p.3-28</td></tr><tr><td data-label="课">第 4 课</td><td data-label="内容">EDS 文件存储与凤凰架构</td><td data-label="课件页码">p.11-18</td></tr><tr><td data-label="课">第 5 课</td><td data-label="内容">aStor 统一存储三个统一</td><td data-label="课件页码">p.20-28、p.38-48</td></tr><tr><td data-label="课">第 6 课</td><td data-label="内容">核心能力</td><td data-label="课件页码">p.39-47、p.54</td></tr><tr><td data-label="课">第 7 课</td><td data-label="内容">四类业务场景</td><td data-label="课件页码">p.57-72</td></tr><tr><td data-label="课">第 8 课</td><td data-label="内容">四个销售场景打法</td><td data-label="课件页码">p.73-89</td></tr><tr><td data-label="课">第 9 课</td><td data-label="内容">怎么找客户</td><td data-label="课件页码">p.90-111</td></tr><tr><td data-label="课">第 10 课</td><td data-label="内容">客户常问 FAQ</td><td data-label="课件页码">p.55-56</td></tr><tr><td data-label="课">附录</td><td data-label="内容">词典、数字、案例、索引</td><td data-label="课件页码">全册汇总</td></tr><tr><td data-label="课">未展开</td><td data-label="内容">封面、目录、章节页、谢谢页</td><td data-label="课件页码">p.1、p.29、p.53、p.57、p.73、p.78、p.82、p.86、p.90、p.99、p.105、p.112</td></tr></tbody></table></div><nav class="sec-nav"><a class="prev" href="#s13">← 附录三 案例一句话速查</a><span></span></nav></section></article>
+    <footer>EDS学习 · 小白版<br>数字与案例均为课件口径，对外引用前请核实条件与授权；标「内部参考」的内容不外发。</footer>
+  </div>
+</main>
+</div>
+<button id="menuBtn" aria-label="打开目录">☰ 目录</button>
+<div id="modal" role="dialog" aria-modal="true" aria-label="流程图放大">
+  <div class="modal-box">
+    <div class="modal-head"><b id="modalTitle"></b>
+      <button id="zoomOut" aria-label="缩小">−</button>
+      <button id="zoomIn" aria-label="放大">＋</button>
+      <button id="modalClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+/* theme */
+var themeBtn=document.getElementById('themeBtn');
+function syncThemeLabel(){
+  var dark=root.dataset.theme?root.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  themeBtn.textContent=dark?'☀️ 浅色':'🌙 深色';
+}
+themeBtn.addEventListener('click',function(){
+  var dark=root.dataset.theme?root.dataset.theme==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme=dark?'light':'dark';syncThemeLabel();
+});
+syncThemeLabel();
+/* font size */
+var fs=17;
+function setFs(v){fs=Math.max(14,Math.min(21,v));root.style.setProperty('--fs',fs+'px');}
+document.getElementById('fontMinus').addEventListener('click',function(){setFs(fs-1);});
+document.getElementById('fontPlus').addEventListener('click',function(){setFs(fs+1);});
+/* drawer */
+var menuBtn=document.getElementById('menuBtn');
+var sidebar=document.getElementById('sidebar');
+var mq=window.matchMedia('(max-width:900px)');
+function syncDrawer(){
+  if(mq.matches&&!document.body.classList.contains('drawer-open')){sidebar.setAttribute('inert','');}
+  else{sidebar.removeAttribute('inert');}
+}
+function setDrawer(open){document.body.classList.toggle('drawer-open',open);syncDrawer();}
+menuBtn.addEventListener('click',function(){setDrawer(true);});
+document.getElementById('scrim').addEventListener('click',function(){setDrawer(false);});
+if(mq.addEventListener)mq.addEventListener('change',syncDrawer);
+syncDrawer();
+/* toc expand */
+document.querySelectorAll('.chev').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.closest('.toc-item');var open=item.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+});
+document.querySelectorAll('nav.toc a').forEach(function(a){
+  a.addEventListener('click',function(){setDrawer(false);});
+});
+/* progress + active toc */
+var progress=document.getElementById('progress');
+var lessons=Array.prototype.slice.call(document.querySelectorAll('.lesson'));
+var tocItems={};
+document.querySelectorAll('.toc-item').forEach(function(it){tocItems[it.dataset.sec]=it;});
+function onScroll(){
+  var h=document.documentElement;
+  var max=h.scrollHeight-h.clientHeight;
+  progress.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  var y=h.scrollTop+140,current=lessons[0];
+  lessons.forEach(function(s){if(s.offsetTop<=y)current=s;});
+  Object.keys(tocItems).forEach(function(k){tocItems[k].classList.toggle('active',current&&k===current.id);});
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* subhead current */
+var subLinks={};
+document.querySelectorAll('.toc-sub a').forEach(function(a){subLinks[a.dataset.target]=a;});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        Object.keys(subLinks).forEach(function(k){subLinks[k].classList.toggle('current',k===e.target.id);});
+        var item=e.target.closest('.lesson');
+        if(item&&tocItems[item.id]&&!tocItems[item.id].classList.contains('open')){
+          tocItems[item.id].classList.add('open');
+          var c=tocItems[item.id].querySelector('.chev');if(c)c.setAttribute('aria-expanded','true');
+        }
+      }
+    });
+  },{rootMargin:'-15% 0px -70% 0px'});
+  document.querySelectorAll('.subhead').forEach(function(h){io.observe(h);});
+}
+/* search */
+var article=document.getElementById('article');
+var hero=document.querySelector('.hero');
+var info=document.getElementById('searchInfo');
+var marks=[],curIdx=-1;
+function clearMarks(){
+  marks.forEach(function(m){
+    var p=m.parentNode;if(!p)return;
+    p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();
+  });
+  marks=[];curIdx=-1;
+}
+function highlight(q){
+  clearMarks();
+  if(!q){info.textContent='';return;}
+  var walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      if(!n.nodeValue||n.nodeValue.indexOf(q)<0)return NodeFilter.FILTER_REJECT;
+      var p=n.parentNode;
+      if(!p||p.closest('svg')||p.closest('script')||p.closest('style'))return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    var frag=document.createDocumentFragment();var text=n.nodeValue;var pos=0,idx;
+    while((idx=text.indexOf(q,pos))>=0){
+      frag.appendChild(document.createTextNode(text.slice(pos,idx)));
+      var m=document.createElement('mark');m.textContent=q;frag.appendChild(m);marks.push(m);
+      pos=idx+q.length;
+    }
+    frag.appendChild(document.createTextNode(text.slice(pos)));
+    n.parentNode.replaceChild(frag,n);
+  });
+  if(!marks.length){info.textContent='没找到「'+q+'」';return;}
+  info.innerHTML='<span>'+marks.length+' 处</span><button type="button" id="prevHit" aria-label="上一处">↑</button><button type="button" id="nextHit" aria-label="下一处">↓</button>';
+  document.getElementById('prevHit').addEventListener('click',function(){go(curIdx-1);});
+  document.getElementById('nextHit').addEventListener('click',function(){go(curIdx+1);});
+  go(0);
+}
+function go(i){
+  if(!marks.length)return;
+  curIdx=(i+marks.length)%marks.length;
+  marks.forEach(function(m,j){m.classList.toggle('cur',j===curIdx);});
+  marks[curIdx].scrollIntoView({behavior:'instant',block:'center'});
+  var span=info.querySelector('span');
+  if(span)span.textContent=(curIdx+1)+' / '+marks.length+' 处';
+  setDrawer(false);
+}
+document.getElementById('searchForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  highlight(document.getElementById('searchInput').value.trim());
+});
+/* chart modal */
+var modal=document.getElementById('modal'),modalBody=document.getElementById('modalBody'),
+    modalTitle=document.getElementById('modalTitle'),scale=1;
+function applyScale(){
+  var svg=modalBody.querySelector('svg');if(!svg)return;
+  svg.style.width=(scale*100)+'%';
+}
+document.querySelectorAll('.chart').forEach(function(fig){
+  function open(){
+    modalTitle.textContent=fig.dataset.title||'流程图';
+    modalBody.innerHTML='';
+    modalBody.appendChild(fig.querySelector('svg').cloneNode(true));
+    scale=window.innerWidth<700?1.9:1;applyScale();modal.classList.add('open');modalBody.scrollLeft=modalBody.scrollWidth/4;
+  }
+  fig.addEventListener('click',open);
+  fig.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+document.getElementById('modalClose').addEventListener('click',function(){modal.classList.remove('open');});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){modal.classList.remove('open');setDrawer(false);}});
+document.getElementById('zoomIn').addEventListener('click',function(){scale=Math.min(3,scale+0.3);applyScale();});
+document.getElementById('zoomOut').addEventListener('click',function(){scale=Math.max(0.6,scale-0.3);applyScale();});
+})();
+</script>
+</body>
+</html>
